@@ -2523,7 +2523,14 @@ function nhCardApply() {
   const idx = cardNhIndex(true);
   state.deals.forEach(d => {
     const nh = nhCalc(idx, d);
-    if (nh.compared) d.nh = nh;
+    if (!nh.compared) return;
+    d.nh = nh;
+    /* 신고가면 배지를 자동으로 달고, 아니면(자동으로 단 것만) 되돌린다 */
+    if (nh.isNewHigh) {
+      if (d.badge === "없음") { d.badge = "평형신고가"; d.__nhAutoBadge = true; }
+    } else if (d.__nhAutoBadge && d.badge === "평형신고가") {
+      d.badge = "없음"; d.__nhAutoBadge = false;
+    }
   });
   refresh();
 }
@@ -4406,7 +4413,7 @@ function sMakeCard() {
     });
     if (nh && nh.compared) {
       d.nh = nh;
-      if (nh.isNewHigh) d.badge = "평형신고가";
+      if (nh.isNewHigh) { d.badge = "평형신고가"; d.__nhAutoBadge = true; }
     }
     return d;
   });
@@ -5108,7 +5115,7 @@ function aMakeCard() {
     d.name = r.__cmplx;   // 아실 단지명 그대로 (카드 생성기의 자동 이름 정규화로 다른 단지가 되지 않게)
     if (nh && nh.compared) {
       d.nh = nh;
-      if (nh.isNewHigh) d.badge = "평형신고가";
+      if (nh.isNewHigh) { d.badge = "평형신고가"; d.__nhAutoBadge = true; }
     }
     return d;
   });
