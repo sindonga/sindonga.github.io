@@ -2144,7 +2144,7 @@ function drawRankCard(ctx, W, H, dealsIn) {
   const panelTop = titleBase + Math.round(H * 0.040);
   const footerTop = H - Math.round(H * 0.055) - Math.round(H * 0.052);
   const panelBottomMax = footerTop - Math.round(H * 0.012);
-  const headSize = clamp(Math.round(W * 0.0158), 12, 19);
+  const headSize = clamp(Math.round(W * 0.0148), 11, 17);
   const headH = clamp(Math.round(H * 0.034), 30, 48);
   const innerPadX = Math.round(W * 0.0205);
   const innerX = panelX + innerPadX;
@@ -2159,9 +2159,9 @@ function drawRankCard(ctx, W, H, dealsIn) {
   const rs = {
     name: clamp(Math.round(rowH * 0.255), 15, 31),
     sub: clamp(Math.round(rowH * 0.150), 9, 17),
-    price: clamp(Math.round(rowH * 0.290), 17, 34),
-    diff: clamp(Math.round(rowH * 0.150), 9, 18),
-    col: clamp(Math.round(rowH * 0.168), 10, 19),
+    price: clamp(Math.round(rowH * 0.275), 16, 32),
+    diff: clamp(Math.round(rowH * 0.145), 9, 17),
+    col: clamp(Math.round(rowH * 0.155), 10, 18),
     rank: clamp(Math.round(rowH * 0.240), 13, 28),
     area: clamp(Math.round(rowH * 0.215), 12, 24),
     floor: clamp(Math.round(rowH * 0.175), 9, 19),
@@ -2188,13 +2188,13 @@ function drawRankCard(ctx, W, H, dealsIn) {
   });
 
   /* 열 너비 — 실제 글자 폭을 재서 겹치지 않게 맞춘다 */
-  const gC = Math.round(W * 0.011);
+  const gC = Math.round(W * 0.021);
   const rankW = Math.round(W * 0.040);
   const mw = (font, arr) => {
     ctx.save(); ctx.font = font; let w = 0;
     (arr || []).forEach(t => { w = Math.max(w, ctx.measureText(String(t == null ? "" : t)).width); });
     ctx.restore();
-    return w;
+    return w * 1.03;   // 글꼴 메트릭 오차 여유
   };
   let colSize = rs.col, priceSize = rs.price, cols = null;
   for (let guard = 0; guard < 16; guard++) {
