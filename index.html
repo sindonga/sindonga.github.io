@@ -2885,7 +2885,10 @@ function saveLocal() {
       api: { code: $("#apiCode").value, ym: $("#apiYm").value, months: $("#apiMonths").value, kw: $("#apiKw").value, from: $("#apiFromYm").value, to: $("#apiToYm").value },
       deals: state.deals.slice(0, MAX_DEALS).map(d => ({
         name: d.name, dong: d.dong, aptDong: d.aptDong, floor: d.floor,
-        area: d.area, amount: d.amount, date: d.date, badge: d.badge, selected: d.selected
+        area: d.area, amount: d.amount, date: d.date, badge: d.badge, selected: d.selected,
+        buildYear: d.buildYear || "",
+        /* 화면을 다시 열어도 카드의 평형 신고가가 그대로 보이게 선택된 건만 기억한다 */
+        nh: d.selected && d.nh ? d.nh : null
       }))
     }));
   } catch (e) {}
