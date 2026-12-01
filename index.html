@@ -415,6 +415,43 @@
   .arow[data-deal="전세"] .a-price{color:#B91C1C}
   .arow[data-deal="월세"] .a-deal{color:#059669}
   .arow[data-deal="월세"] .a-price{color:#047857}
+  /* ---------- 🔥 평형 신고가 · 🏆 순위 표 ---------- */
+  .tag.nh{background:#E8483A; color:#fff}
+  .nh-badge{display:inline-block; font-size:10px; font-weight:800; background:#E8483A; color:#fff; border-radius:5px; padding:1px 5px; white-space:nowrap; line-height:1.5}
+  .nh-badge.sm{font-size:9.5px; padding:0 4px; margin-left:5px; vertical-align:1px}
+  .c-name .nh-badge{margin-left:5px}
+  .arow .a-price .nh-badge{margin-left:5px; vertical-align:1px}
+  /* 실거래 조회(국토부) 표 — 신고가 3열 추가 */
+  .slist-wrap.trade .slist-head, .slist-wrap.trade .srow{grid-template-columns:22px 50px minmax(0,1fr) 74px 40px 104px 62px 52px 92px 80px 58px}
+  .srow .c-tmax{text-align:right; font-size:11.5px; font-weight:700; color:#334155; white-space:nowrap}
+  .srow .c-ratio{text-align:right; font-size:11.5px; font-weight:800; color:#475569; white-space:nowrap; line-height:1.25}
+  .srow .c-ratio.up{color:#E8483A}
+  .srow .c-ratio em{display:block; font-style:normal; font-size:10px; font-weight:800; color:#E8483A}
+  .srow .c-nh3{text-align:right; font-size:11.5px; color:#475569; white-space:nowrap}
+  /* 아실 표 — 신고가 3열 추가 */
+  .atable-head,.arow{grid-template-columns:24px 54px 42px 52px 76px 84px 44px 100px 46px minmax(96px,1fr) 92px 76px 50px; min-width:880px}
+  .atable-wrap.all .atable-head,.atable-wrap.all .arow{grid-template-columns:24px minmax(96px,1.1fr) 54px 42px 52px 76px 84px 44px 100px 46px minmax(96px,1fr) 92px 76px 50px; min-width:980px}
+  .arow .a-tmax{text-align:right; font-size:11.5px; font-weight:700; color:#334155; white-space:nowrap}
+  .arow .a-ratio{text-align:right; font-size:11.5px; font-weight:800; color:#475569; white-space:nowrap; line-height:1.25}
+  .arow .a-ratio.up{color:#E8483A}
+  .arow .a-ratio em{display:block; font-style:normal; font-size:10px; font-weight:800; color:#E8483A}
+  .arow .a-nh3{text-align:right; font-size:11.5px; color:#475569; white-space:nowrap}
+  .atable-head > span:nth-last-child(-n+3){text-align:right}
+  /* 카드 디자인 — 순위 표 견본 */
+  .themes{grid-template-columns:repeat(5,1fr)}
+  .sw-rank{background:#F0F1F3; padding:8px 9px}
+  .sw-rank .b1{background:#3B4048; height:4px; width:26px}
+  .sw-rank .b2{background:#111318; height:8px; width:82%}
+  .sw-rank .b3{background:#fff; height:22px; width:100%; border-radius:5px; opacity:1}
+  .sw-rank .b4{background:#E8483A; height:5px; width:24px; border-radius:3px; margin-top:auto}
+  @media (max-width:760px){
+    .srow .c-tmax, .srow .c-ratio, .srow .c-nh3{display:none}
+    .arow .a-tmax, .arow .a-ratio, .arow .a-nh3{order:9; flex:none; font-size:11px; min-width:58px}
+    .arow .a-ratio em{display:inline; margin-left:3px}
+  }
+  @media (max-width:1080px){
+    .themes{grid-template-columns:repeat(4,1fr)}
+  }
   @media (max-width:900px){
     .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
@@ -575,6 +612,19 @@
             <button class="btn primary" id="btnFetch" style="height:38px">불러오기</button>
             <button class="btn ghost" id="btnStopFetch" type="button" style="height:38px" hidden>중단</button>
           </div>
+          <div class="row">
+            <div class="f" style="width:172px">
+              <label class="lbl">🔥 평형 신고가 비교</label>
+              <select id="nhMonths">
+                <option value="0" selected>불러온 기간 기준</option>
+                <option value="36">최근 3년</option>
+                <option value="60">최근 5년</option>
+                <option value="120">최근 10년</option>
+              </select>
+            </div>
+            <button class="btn ghost" id="btnNhCalc" type="button" style="height:38px">신고가 계산</button>
+            <span class="mini" id="nhCardNote">같은 단지·같은 평형의 <b>직전 최고가</b>와 비교합니다. 더 긴 기간과 비교하려면 3·5·10년을 고르고 <b>신고가 계산</b>을 누르세요(과거 개월 추가 조회).</span>
+          </div>
           <div class="range-hint" id="rangeHint" hidden></div>
           <div class="status" id="apiStatus"></div>
           <div class="note" style="margin-top:9px">
@@ -659,6 +709,7 @@
         <button class="btn sm ghost" id="btnSelAll">전체 선택</button>
         <button class="btn sm ghost" id="btnSelTop">상위 6건</button>
         <button class="btn sm ghost" id="btnSelMax">평형별 최고가</button>
+        <button class="btn sm ghost" id="btnSelNh" aria-pressed="false" title="평형별 신고가를 넘은 거래만 골라 보여 줍니다">🔥 평형신고가만</button>
         <button class="btn sm ghost" id="btnSelNone">선택 해제</button>
       </div>
       <div class="card-b">
@@ -705,7 +756,12 @@
             <div class="sw sw-dark"><div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div></div>
             <div class="theme-name">다크</div>
           </button>
+          <button class="theme" data-theme="rank" aria-pressed="false" title="평형 신고가를 한눈에 보는 순위 표">
+            <div class="sw sw-rank"><div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div></div>
+            <div class="theme-name">🏆 순위 표</div>
+          </button>
         </div>
+        <div class="note" style="margin-top:8px" id="themeNote">🏆 <b>순위 표</b>는 금액 높은 순으로 번호를 매기고, 평형 신고가(직전 최고 · 상승액 · 대비 · 석 달 거래)를 함께 보여 줍니다. 세로(1080×1350)에 가장 잘 맞습니다.</div>
 
         <div class="sec-title">제목 · 사무소<span class="line"></span></div>
         <div class="row">
@@ -915,6 +971,9 @@
               <select id="aDong" aria-label="동"><option value="all">전체동</option></select>
             </div>
             <div class="af">
+              <label class="chkline" title="같은 단지·같은 평형의 직전 최고가를 넘은 매매만 봅니다"><input type="checkbox" id="aNhOnly"> 🔥 평형신고가만</label>
+            </div>
+            <div class="af">
               <span class="lbl">정렬</span>
               <select id="aSort" aria-label="정렬">
                 <option value="date">최근순</option>
@@ -1016,6 +1075,18 @@
         <button class="btn primary" id="sRun" style="height:38px">불러오기</button>
         <button class="btn ghost" id="sStop" type="button" style="height:38px" hidden>중단</button>
       </div>
+      <div class="row" style="margin-top:10px">
+        <div class="f" style="width:150px">
+          <label class="lbl">🔥 평형 신고가 비교</label>
+          <select id="sNhMonths">
+            <option value="0">비교 안 함</option>
+            <option value="36" selected>최근 3년 (기본)</option>
+            <option value="60">최근 5년</option>
+            <option value="120">최근 10년</option>
+          </select>
+        </div>
+        <span class="mini" id="sNhNote">매매에서 같은 단지·평형의 <b>직전 최고가</b>와 비교해 신고가·상승액·대비·석 달 거래를 보여 줍니다. 표시 기간보다 긴 기간을 고르면 <b>과거 개월을 추가로 불러옵니다</b>(1개월 = 1회 호출 · 중단 가능).</span>
+      </div>
       <div class="range-hint" id="sRangeHint" hidden></div>
       <div class="status" id="sStatus"></div>
       <div class="note" style="margin-top:9px">
@@ -1044,6 +1115,7 @@
           <div class="note-line" style="margin-top:7px">ⓘ 전월세는 국토부 정책상 동 정보가 제공되지 않습니다. 그래서 동별 필터 대신 <b>계약구분</b>으로 봅니다.</div>
         </div>
         <div class="chipbar" id="sBandBar"></div>
+        <label class="chkline" id="sNhOnlyLine" style="margin-top:2px"><input type="checkbox" id="sNhOnly"> 🔥 평형신고가만 보기<span class="mini" id="sNhCount"></span></label>
         <div class="row" style="margin-top:2px">
           <div class="f" style="width:160px">
             <label class="lbl">정렬</label>
@@ -1241,6 +1313,8 @@ function mkDeal(o) {
     area: Number(o.area) || 0,
     amount: Math.round(Number(o.amount) || 0),
     date: o.date || "",
+    buildYear: o.buildYear ? String(o.buildYear).trim() : "",
+    nh: o.nh || null,
     badge: o.badge || "없음",
     selected: !!o.selected,
     selOrder: Number(o.selOrder) || (o.selected ? nextSelOrder() : 0)
@@ -1323,7 +1397,8 @@ const state = {
   deals: [],
   savedFilters: [],   // [{label, kw}] — localStorage에 별도 보관
   bands: [],          // 선택된 공급평형대 (빈 배열 = 전체)
-  apiPool: []         // 마지막으로 불러온 전체 거래 (필터 재적용용)
+  nhOnly: false,      // 🔥 평형신고가만 보기
+  apiPool: []         // 마지막으로 불러온 전체 거래 (필터 재적용·신고가 계산용)
 };
 
 /* ============================ 포맷 유틸 ============================ */
@@ -1441,6 +1516,120 @@ function parseDate(raw) {
 }
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/* ============================ 🔥 평형 신고가 ============================
+   같은 단지명 + 같은 전용면적(±1㎡)을 한 '평형'으로 묶고, 대상 거래일 이전 같은 평형의
+   최고 매매가(prevMax)와 비교해 평형신고가·상승액·최고가 대비%·석 달 거래 건수를 구합니다. */
+const NH_AREA_TOL = 1.0;     // 같은 평형으로 묶는 전용면적 허용 오차(㎡)
+const NH_RECENT_DAYS = 90;   // '석 달 거래' 기준(일)
+
+function nhNameKey(name) { return String(name == null ? "" : name).replace(/\s+/g, "").toLowerCase(); }
+function nhR1(v) { return Math.round((Number(v) || 0) * 10) / 10; }
+function nhPctText(p) { return (p == null || !isFinite(p)) ? "-" : `${Number(p).toFixed(1)}%`; }
+function nhDiffUp(diff) { return `▲ ${wonText(Math.abs(Math.round(Number(diff) || 0)))}`; }
+function nhDaysBefore(date, days) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ""));
+  if (!m) return "";
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]) - Number(days) * 86400000;
+  const d = new Date(t);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+/* 매매 거래 목록 → 단지·평형 인덱스 */
+function nhIndex(items) {
+  const map = new Map();
+  (items || []).forEach(raw => {
+    if (!raw || (raw.kind && raw.kind !== "trade")) return;
+    const area = Number(raw.area) || 0, amount = Math.round(Number(raw.amount) || 0);
+    const nk = nhNameKey(raw.name);
+    if (!nk || area <= 0 || amount <= 0) return;
+    let c = map.get(nk);
+    if (!c) { c = { name: raw.name, areas: [], clusters: [], trades: [] }; map.set(nk, c); }
+    c.areas.push(area);
+    c.trades.push({ id: raw.id || "", name: raw.name, area, amount, date: String(raw.date || ""), dong: String(raw.dong || "") });
+  });
+  map.forEach(c => {
+    const uniq = Array.from(new Set(c.areas.map(nhR1))).sort((a, b) => a - b);
+    uniq.forEach(a => {
+      const last = c.clusters[c.clusters.length - 1];
+      if (last && a - last.max <= NH_AREA_TOL) { last.max = a; last.areas.push(a); }
+      else c.clusters.push({ rep: a, max: a, areas: [a], trades: [] });
+    });
+    c.pick = (area) => {
+      const a = nhR1(area);
+      let cl = null, bd = Infinity;
+      c.clusters.forEach(x => x.areas.forEach(v => { const d = Math.abs(v - a); if (d < bd) { bd = d; cl = x; } }));
+      return bd <= NH_AREA_TOL ? cl : null;
+    };
+    c.trades.forEach(t => { t.cl = c.pick(t.area); if (t.cl) t.cl.trades.push(t); });
+    c.clusters.forEach(cl => cl.trades.sort((x, y) => String(x.date).localeCompare(String(y.date)) || x.amount - y.amount));
+  });
+  return map;
+}
+/* 한 거래의 평형 신고가 계산 — prevMax(직전 최고)·isNewHigh·diff·ratioPct·recent3mCount */
+function nhCalc(idx, deal) {
+  const out = { prevMax: null, isNewHigh: false, diff: 0, ratioPct: null, recent3mCount: 0, group: "", area: Number(deal && deal.area) || 0, compared: false };
+  if (!idx || !deal) return out;
+  const amount = Math.round(Number(deal.amount) || 0);
+  const date = String(deal.date || "");
+  if (!(out.area > 0) || !(amount > 0) || !date) return out;
+  const c = idx.get(nhNameKey(deal.name));
+  if (!c || !c.pick) return out;
+  const cl = c.pick(out.area);
+  if (!cl) return out;
+  out.group = `${c.name}|${cl.rep}`;
+  const same = (t) => {
+    if (deal.id && t.id && t.id === deal.id) return true;
+    return t.date === date && t.amount === amount && nhR1(t.area) === nhR1(out.area) && String(t.dong || "") === String(deal.dong || "");
+  };
+  const d90 = nhDaysBefore(date, NH_RECENT_DAYS);
+  let prev = null, cnt = 0, hasSelf = false;
+  cl.trades.forEach(t => {
+    if (same(t)) hasSelf = true;
+    if (t.date < date && (prev == null || t.amount > prev)) prev = t.amount;
+    if (d90 && t.date >= d90 && t.date <= date) cnt++;
+  });
+  if (!hasSelf && d90 && date >= d90) cnt++;
+  out.compared = true;
+  out.prevMax = prev;
+  out.isNewHigh = prev != null && amount > prev;
+  out.diff = out.isNewHigh ? amount - prev : 0;
+  out.ratioPct = prev ? Math.round((amount / prev) * 1000) / 10 : null;
+  out.recent3mCount = cnt;
+  return out;
+}
+/* 국토부 월별 추가 조회 (신고가 비교 기간 채우기) — 완전히 받은 달만 인정 */
+async function nhFetchTradeMonths(code, yms, opt) {
+  opt = opt || {};
+  const key = getApiKey();
+  const rows = [], done = [], failed = [];
+  let stopped = false;
+  for (let i = 0; i < yms.length; i++) {
+    if (opt.shouldStop && opt.shouldStop()) { stopped = true; break; }
+    const ym = yms[i];
+    if (opt.onProgress) opt.onProgress(i, yms.length, ym, rows.length);
+    const monthRows = [];
+    let ok = false;
+    try {
+      let page = 1, got = 0, tot = 0, again = true;
+      while (again && page <= 6) {
+        if (opt.shouldStop && opt.shouldStop()) { stopped = true; break; }
+        const p = await sFetchPage("trade", code, ym, page, key);
+        monthRows.push(...p.rows);
+        got += p.count || p.rows.length;
+        tot = p.total || got;
+        again = (p.count || p.rows.length) > 0 && got < tot;
+        page++;
+        ok = true;
+      }
+    } catch (e) {
+      failed.push(ym);
+      if (e instanceof TypeError) { stopped = true; break; }
+    }
+    if (stopped && !ok) break;
+    if (ok && !stopped) { rows.push(...monthRows); done.push(ym); }
+  }
+  return { rows, done, failed, stopped };
+}
+
 /* ============================ 테마 ============================ */
 const THEMES = {
   basic: {
@@ -1536,6 +1725,14 @@ const THEMES = {
       r2.addColorStop(1, "rgba(70,110,180,0)");
       ctx.fillStyle = r2; ctx.fillRect(0, 0, W, H);
     }
+  },
+  /* 🏆 순위 표 — 자체 렌더러(drawRankCard)를 쓴다. 여기 값은 미리보기 라벨용. */
+  rank: {
+    label: "🏆 순위 표", rank: true, pad: 56, fontTitle: FONT_SANS, fontBody: FONT_SANS, fontPrice: FONT_NUM,
+    bg: "#F0F1F3", title: "#111318", subtitle: "#6C7280", kicker: "#3B4048",
+    name: "#111318", sub: "#6C7280", price: "#111318", divider: "#ECEDF0",
+    footerLine: "#E4E6EA", footerText: "#6C7280", chips: {},
+    bgPaint(ctx, W, H) { ctx.fillStyle = "#F0F1F3"; ctx.fillRect(0, 0, W, H); }
   }
 };
 
@@ -1845,7 +2042,308 @@ function drawFooter(ctx, W, H, T, pad) {
   return baseY - 82;
 }
 
+/* ============================ 🏆 순위 표 카드 ============================ */
+const RANK_C = {
+  bg: "#F0F1F3", panel: "#FFFFFF", ink: "#111318", sub: "#6C7280", line: "#ECEDF0",
+  head: "#9AA0AB", badge: "#E8483A", up: "#E8483A", rank: "#B4B9C1", col: "#3C424B"
+};
+
+/* 금액 높은 순으로 줄 세우고 1,2,3… 번호를 매긴다 */
+function rankDeals(list) {
+  return (list || []).slice().sort((a, b) => (b.amount - a.amount) || String(b.date || "").localeCompare(String(a.date || "")));
+}
+/* 단지명 아래 작은 줄 — 법정동 · 준공연도 · 동 */
+function rankSubLine(d) {
+  const bits = [];
+  if (d.dong) bits.push(String(d.dong));
+  if (d.buildYear) bits.push(`${d.buildYear}년`);
+  if (d.aptDong) bits.push(String(d.aptDong));
+  return bits.join(" · ");
+}
+function rankPriceFit(ctx, text, size, maxW) {
+  let s = size;
+  ctx.font = `900 ${s}px ${FONT_NUM}`;
+  while (s > 14 && ctx.measureText(text).width > maxW) { s -= 1; ctx.font = `900 ${s}px ${FONT_NUM}`; }
+  return s;
+}
+
+function drawRankFooter(ctx, W, H, padX) {
+  const C = RANK_C;
+  const foot = (state.footer || "").trim();
+  const parts = foot.split(/\s*[·|,]\s*/).filter(Boolean);
+  const phone = parts.find(p => /\d{2,4}-\d{3,4}-\d{4}/.test(p)) || "";
+  let name = parts.find(p => p !== phone) || "신동아공인중개사사무소";
+  const y = H - Math.round(H * 0.055);
+  const s = Math.round(W * 0.040);
+  const ix = padX, iy = y - s * 0.98;
+  ctx.save();
+  ctx.strokeStyle = "#22262C"; ctx.lineWidth = Math.max(2.4, W * 0.003); ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(ix, iy + s * 0.42);
+  ctx.lineTo(ix + s * 0.5, iy);
+  ctx.lineTo(ix + s, iy + s * 0.42);
+  ctx.moveTo(ix + s * 0.12, iy + s * 0.36);
+  ctx.lineTo(ix + s * 0.12, iy + s);
+  ctx.lineTo(ix + s * 0.88, iy + s);
+  ctx.lineTo(ix + s * 0.88, iy + s * 0.36);
+  ctx.stroke();
+  ctx.restore();
+  const tx = ix + s + Math.round(W * 0.017);
+  const phoneW = phone ? Math.round(W * 0.20) : 0;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = `800 ${Math.round(W * 0.0245)}px ${FONT_SANS}`;
+  ctx.fillStyle = "#15181D";
+  ctx.fillText(fitText(ctx, name, W - padX - tx - phoneW), tx, y);
+  if (phone) {
+    ctx.textAlign = "right";
+    ctx.font = `800 ${Math.round(W * 0.0285)}px ${FONT_SANS}`;
+    ctx.fillText(phone, W - padX, y);
+    ctx.textAlign = "left";
+  }
+  void C;
+}
+
+function drawRankCard(ctx, W, H, dealsIn) {
+  const C = RANK_C;
+  const deals = rankDeals(dealsIn);
+  const n = deals.length;
+  const padX = Math.round(W * 0.052);
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+  /* 상단 작은 라벨 */
+  ctx.font = `800 ${Math.round(W * 0.0215)}px ${FONT_SANS}`;
+  ctx.fillStyle = C.col;
+  ctx.fillText("아파트 실거래가", padX, Math.round(H * 0.055));
+
+  /* 제목 + 우측 날짜 */
+  const now = new Date();
+  const dateTxt = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+  const dateSize = Math.round(W * 0.0195);
+  ctx.font = `500 ${dateSize}px ${FONT_SANS}`;
+  const dateW = ctx.measureText(dateTxt).width;
+  const title = (state.title || "").trim() || "아파트 실거래가 한눈에";
+  const titleMaxW = W - padX * 2 - dateW - Math.round(W * 0.026);
+  let tSize = Math.round(W * 0.062);
+  ctx.font = `900 ${tSize}px ${FONT_SANS}`;
+  while (tSize > 24 && ctx.measureText(title).width > titleMaxW) { tSize -= 2; ctx.font = `900 ${tSize}px ${FONT_SANS}`; }
+  const titleBase = Math.round(H * 0.132);
+  ctx.fillStyle = C.ink;
+  setLetterSpacing(ctx, -1.4);
+  ctx.fillText(fitText(ctx, title, titleMaxW), padX, titleBase);
+  setLetterSpacing(ctx, 0);
+  ctx.font = `500 ${dateSize}px ${FONT_SANS}`;
+  ctx.fillStyle = C.col;
+  ctx.textAlign = "right";
+  ctx.fillText(dateTxt, W - padX, titleBase);
+  ctx.textAlign = "left";
+
+  /* 표 영역 */
+  const panelX = padX;
+  const panelW = W - padX * 2;
+  const panelTop = titleBase + Math.round(H * 0.040);
+  const footerTop = H - Math.round(H * 0.055) - Math.round(H * 0.052);
+  const panelBottomMax = footerTop - Math.round(H * 0.012);
+  const headSize = clamp(Math.round(W * 0.0158), 12, 19);
+  const headH = clamp(Math.round(H * 0.034), 30, 48);
+  const innerPadX = Math.round(W * 0.0205);
+  const innerX = panelX + innerPadX;
+  const innerW = panelW - innerPadX * 2;
+
+  /* 열 너비 */
+  const rankW = Math.round(W * 0.042);
+  const areaW = Math.round(W * 0.090);
+  const dateW2 = Math.round(W * 0.072);
+  const priceW = Math.round(W * 0.184);
+  const tmaxW = Math.round(W * 0.106);
+  const ratioW = Math.round(W * 0.084);
+  const recentW = Math.round(W * 0.064);
+  const nameW = Math.max(120, innerW - (rankW + areaW + dateW2 + priceW + tmaxW + ratioW + recentW));
+  let cx = innerX;
+  const xRank = cx; cx += rankW;
+  const xName = cx; cx += nameW;
+  const xAreaR = cx + areaW; cx += areaW;
+  const xDateR = cx + dateW2; cx += dateW2;
+  const xPriceR = cx + priceW; cx += priceW;
+  const xTmaxR = cx + tmaxW; cx += tmaxW;
+  const xRatioR = cx + ratioW; cx += ratioW;
+  const xRecentR = cx + recentW;
+
+  const availH = panelBottomMax - panelTop - headH - Math.round(H * 0.016);
+  const rowH = n ? clamp(Math.floor(availH / n), 48, Math.round(H * 0.098)) : 0;
+  const panelH = headH + Math.round(H * 0.010) + rowH * n + Math.round(H * 0.008);
+
+  /* 흰 표 패널 */
+  ctx.save();
+  ctx.shadowColor = "rgba(16,24,40,0.07)"; ctx.shadowBlur = Math.round(W * 0.016); ctx.shadowOffsetY = Math.round(H * 0.004);
+  roundRect(ctx, panelX, panelTop, panelW, Math.max(panelH, headH + 40), Math.round(W * 0.026));
+  ctx.fillStyle = C.panel; ctx.fill();
+  ctx.restore();
+
+  /* 머리글 */
+  const headBase = panelTop + Math.round(H * 0.010) + Math.round(headH * 0.62);
+  ctx.font = `700 ${headSize}px ${FONT_SANS}`;
+  ctx.fillStyle = C.head;
+  ctx.textAlign = "left";
+  ctx.fillText("단지", xName, headBase);
+  ctx.textAlign = "right";
+  ctx.fillText("면적 · 층", xAreaR, headBase);
+  ctx.fillText("계약일", xDateR, headBase);
+  ctx.fillText("거래가", xPriceR, headBase);
+  ctx.fillText("타입 최고", xTmaxR, headBase);
+  ctx.fillText("최고가 대비", xRatioR, headBase);
+  ctx.fillText("석 달 거래", xRecentR, headBase);
+  ctx.textAlign = "left";
+
+  if (!n) {
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = C.sub; ctx.font = `700 ${Math.round(W * 0.028)}px ${FONT_SANS}`;
+    ctx.fillText("카드에 넣을 거래를 선택하세요", panelX + panelW / 2, panelTop + panelH / 2 - 6);
+    ctx.font = `500 ${Math.round(W * 0.020)}px ${FONT_SANS}`;
+    ctx.fillText("왼쪽 목록에서 체크하면 순위 표에 바로 반영됩니다", panelX + panelW / 2, panelTop + panelH / 2 + Math.round(W * 0.028));
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    if (state.showFooter) drawRankFooter(ctx, W, H, padX);
+    return;
+  }
+
+  const rs = {
+    name: clamp(Math.round(rowH * 0.255), 15, 31),
+    sub: clamp(Math.round(rowH * 0.150), 9, 17),
+    price: clamp(Math.round(rowH * 0.290), 17, 34),
+    diff: clamp(Math.round(rowH * 0.150), 9, 18),
+    col: clamp(Math.round(rowH * 0.168), 10, 19),
+    rank: clamp(Math.round(rowH * 0.240), 13, 28),
+    area: clamp(Math.round(rowH * 0.215), 12, 24),
+    floor: clamp(Math.round(rowH * 0.175), 9, 19),
+    date: clamp(Math.round(rowH * 0.195), 11, 21),
+    badge: clamp(Math.round(rowH * 0.140), 8, 15)
+  };
+  const rowTop = panelTop + Math.round(H * 0.010) + headH;
+  const nameMax = nameW - Math.round(W * 0.010);
+
+  deals.forEach((d, i) => {
+    const top = rowTop + i * rowH;
+    const cy = top + rowH / 2;
+    const nh = dealNh(d);
+    const isNew = !!(nh && nh.isNewHigh) || d.badge === "평형신고가";
+    const prevMax = nh && nh.prevMax != null ? nh.prevMax : null;
+
+    /* 순위 */
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${rs.rank}px ${FONT_SANS}`;
+    ctx.fillStyle = C.rank;
+    ctx.fillText(String(i + 1), xRank, cy);
+
+    /* 단지명 + 부제 + 배지 — 행 높이에 맞춰 글자 크기를 줄여 겹침을 막는다 */
+    const subH = rs.sub * 1.20;
+    const badgeH = isNew ? Math.round(rs.badge * 1.62) : 0;
+    const capH = rowH - Math.round(rowH * 0.06);
+    let nameSize = rs.name, lines = [], lineH = 0;
+    for (;;) {
+      ctx.font = `800 ${nameSize}px ${FONT_SANS}`;
+      lines = (rowH >= 78 && nameSize >= 17) ? wrapText(ctx, d.name, nameMax, 2) : [fitText(ctx, d.name, nameMax)];
+      if (!lines.length) lines = [""];
+      lineH = nameSize * 1.16;
+      const blockH = lines.length * lineH + (rowH >= 70 ? subH : 0) + (isNew ? Math.round(rs.badge * 0.42) + badgeH : 0);
+      if (blockH <= capH || nameSize <= 16) break;
+      nameSize -= 1;
+    }
+    const blockH = lines.length * lineH + (rowH >= 70 ? subH : 0) + (isNew ? Math.round(rs.badge * 0.42) + badgeH : 0);
+    let by = cy - blockH / 2;
+    ctx.fillStyle = C.ink;
+    setLetterSpacing(ctx, -0.4);
+    lines.forEach((ln, k) => {
+      ctx.font = `800 ${nameSize}px ${FONT_SANS}`;
+      ctx.fillText(ln, xName, by + lineH * (k + 0.5));
+    });
+    setLetterSpacing(ctx, 0);
+    by += lines.length * lineH;
+    const subLine = rankSubLine(d);
+    if (rowH >= 70 && subLine) {
+      ctx.font = `500 ${rs.sub}px ${FONT_SANS}`;
+      ctx.fillStyle = C.sub;
+      ctx.fillText(fitText(ctx, subLine, nameMax), xName, by + subH * 0.5);
+    }
+    by += rowH >= 70 ? subH : 0;
+    if (isNew) {
+      by += Math.round(rs.badge * 0.42);
+      ctx.font = `800 ${rs.badge}px ${FONT_SANS}`;
+      const lbl = "평형신고가";
+      const bw = ctx.measureText(lbl).width + rs.badge * 1.45;
+      roundRect(ctx, xName, by, bw, badgeH, Math.max(3, rs.badge * 0.32));
+      ctx.fillStyle = C.badge; ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+      ctx.fillText(lbl, xName + bw / 2, by + badgeH / 2 + 0.5);
+      ctx.textAlign = "left";
+    }
+
+    /* 면적 · 층 */
+    ctx.textAlign = "right";
+    const hasFloor = !!String(d.floor || "").trim();
+    ctx.font = `800 ${rs.area}px ${FONT_SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(d.area ? `${Math.round(d.area)}㎡` : "-", xAreaR, cy - (hasFloor ? rs.floor * 0.58 : 0));
+    if (hasFloor) {
+      ctx.font = `500 ${rs.floor}px ${FONT_SANS}`;
+      ctx.fillStyle = C.sub;
+      ctx.fillText(`${String(d.floor).trim()}층`, xAreaR, cy + rs.area * 0.64);
+    }
+
+    /* 계약일 */
+    ctx.font = `600 ${rs.date}px ${FONT_SANS}`;
+    ctx.fillStyle = C.col;
+    ctx.fillText(d.date ? dateShort(d.date) : "-", xDateR, cy);
+
+    /* 거래가 (+ 상승액) */
+    const pTxt = wonText(d.amount);
+    const pSize = rankPriceFit(ctx, pTxt, rs.price, priceW - Math.round(W * 0.008));
+    ctx.font = `900 ${pSize}px ${FONT_NUM}`;
+    ctx.fillStyle = C.ink;
+    setLetterSpacing(ctx, -0.6);
+    ctx.fillText(pTxt, xPriceR, cy - (isNew ? rs.diff * 0.58 : 0));
+    setLetterSpacing(ctx, 0);
+    if (isNew && nh && nh.diff > 0) {
+      ctx.font = `800 ${rs.diff}px ${FONT_SANS}`;
+      ctx.fillStyle = C.up;
+      ctx.fillText(nhDiffUp(nh.diff), xPriceR, cy + pSize * 0.66);
+    }
+
+    /* 타입 최고 */
+    ctx.font = `600 ${rs.col}px ${FONT_SANS}`;
+    ctx.fillStyle = C.col;
+    ctx.fillText(prevMax != null ? wonText(prevMax) : "-", xTmaxR, cy);
+
+    /* 최고가 대비 */
+    ctx.font = `800 ${rs.col}px ${FONT_SANS}`;
+    ctx.fillStyle = isNew ? C.up : C.col;
+    ctx.fillText(nh && nh.ratioPct != null ? nhPctText(nh.ratioPct) : "-", xRatioR, cy);
+
+    /* 석 달 거래 */
+    ctx.font = `600 ${rs.col}px ${FONT_SANS}`;
+    ctx.fillStyle = C.col;
+    ctx.fillText(nh && nh.compared ? `${nh.recent3mCount}건` : "-", xRecentR, cy);
+
+    /* 줄 */
+    if (i < n - 1) {
+      const ly = top + rowH;
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(innerX, ly); ctx.lineTo(innerX + innerW, ly); ctx.stroke();
+    }
+  });
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  if (state.showFooter) drawRankFooter(ctx, W, H, padX);
+}
+
 /* ============================ 카드 렌더 ============================ */
+function syncPreview(cv, W, H, n, label) {
+  const pImg = $("#previewImg");
+  if (pImg) { try { pImg.src = cv.toDataURL("image/png"); } catch (_) {} }
+  const meta = $("#previewMeta");
+  if (meta) meta.textContent = `${W} × ${H} · ${n}건 · 저장 ${state.scale || 2}배(${W * (state.scale || 2)}px)`;
+  const theme = $("#previewTheme");
+  if (theme) theme.textContent = label || "";
+}
+
 function renderCard() {
   const T = THEMES[state.theme] || THEMES.basic;
   const W = 1080;
@@ -1860,6 +2358,13 @@ function renderCard() {
 
   const deals = getSelectedDeals();
   const n = deals.length;
+
+  /* 🏆 순위 표는 자체 렌더러 */
+  if (T.rank) {
+    drawRankCard(ctx, W, H, deals);
+    syncPreview(cv, W, H, n, T.label);
+    return cv;
+  }
 
   // 배경
   T.bgPaint(ctx, W, H, T);
@@ -1928,10 +2433,7 @@ function renderCard() {
   if (state.showFooter) drawFooter(ctx, W, H, T, pad);
 
   // 메타 갱신 & 우클릭 복사용 이미지 동기화
-  const pImg = $("#previewImg");
-  if (pImg) { try { pImg.src = cv.toDataURL("image/png"); } catch (_) {} }
-  $("#previewMeta").textContent = `${W} × ${H} · ${n}건 · 저장 ${s}배(${W * s}px)`;
-  $("#previewTheme").textContent = T.label;
+  syncPreview(cv, W, H, n, T.label);
   return cv;
 }
 
@@ -1940,6 +2442,37 @@ function badgeTag(badge) {
   if (!badge || badge === "없음") return "";
   const cls = badge === "신고가" ? "" : (badge === "평형신고가" ? "pt" : "direct");
   return `<span class="tag ${cls}">${esc(badge)}</span>`;
+}
+
+/* ---------- 카드 생성기: 평형 신고가 ---------- */
+let cardNhIdxCache = null, cardNhIdxKey = "";
+function cardNhPool() {
+  if (state.apiPool && state.apiPool.length) return state.apiPool;
+  return state.deals || [];
+}
+function cardNhIndex(force) {
+  const pool = cardNhPool();
+  const key = `${pool.length}|${(state.deals || []).length}|${pool[0] ? (pool[0].id || "") : ""}|${state.deals[0] ? (state.deals[0].id || "") : ""}`;
+  if (!force && cardNhIdxCache && cardNhIdxKey === key) return cardNhIdxCache;
+  cardNhIdxKey = key;
+  cardNhIdxCache = nhIndex(pool);
+  return cardNhIdxCache;
+}
+/* 조회 화면에서 계산해 넘긴 값(d.nh)이 있으면 그대로 쓰고, 없으면 불러온 데이터로 계산한다 */
+function dealNh(d) {
+  if (!d) return null;
+  if (d.nh) return d.nh;
+  if (!state.apiPool || !state.apiPool.length) return null;
+  return nhCalc(cardNhIndex(), d);
+}
+function nhCardApply() {
+  if (!state.deals || !state.deals.length) { refresh(); return; }
+  const idx = cardNhIndex(true);
+  state.deals.forEach(d => {
+    const nh = nhCalc(idx, d);
+    if (nh.compared) d.nh = nh;
+  });
+  refresh();
 }
 
 /* ---------- 공급평형대 필터 ---------- */
@@ -1978,6 +2511,7 @@ function sortedDeals() {
   let arr = state.deals.slice();
   if (kw) arr = arr.filter(d => (d.name + " " + d.dong).includes(kw));
   arr = bandFiltered(arr);
+  if (state.nhOnly) arr = arr.filter(d => { const nh = dealNh(d); return !!(nh && nh.isNewHigh) || d.badge === "평형신고가"; });
   arr.sort((a, b) => {
     if (by === "selected") {
       if (a.selected !== b.selected) return b.selected - a.selected;
@@ -1996,24 +2530,34 @@ function renderList() {
   const ul = $("#dealList");
   const arr = sortedDeals();
   const selN = state.deals.filter(d => d.selected).length;
+  const nhBtn = $("#btnSelNh");
+  if (nhBtn) nhBtn.setAttribute("aria-pressed", String(!!state.nhOnly));
   $("#selCount").textContent = `${selN} / 8 선택`;
   const shownN = Math.min(arr.length, listCap);
   $("#listCount").textContent = arr.length > shownN
     ? `· ${arr.length.toLocaleString("ko-KR")}건 중 ${shownN.toLocaleString("ko-KR")}건 표시`
     : `· ${arr.length.toLocaleString("ko-KR")}건 표시`;
   if (!arr.length) {
-    ul.innerHTML = state.bands.length
+    ul.innerHTML = state.nhOnly
+      ? `<li class="empty">조건에 맞는 <b>평형신고가</b> 거래가 없습니다.<br>‘🔥 평형신고가만’을 끄거나 비교 기간을 넓혀 보세요.</li>`
+      : state.bands.length
       ? `<li class="empty">선택한 평형대에 해당하는 거래가 없습니다.<br>다른 평형대를 고르거나 ‘전체’를 눌러 주세요.</li>`
       : `<li class="empty">불러온 거래가 없습니다.<br>위에서 API로 불러오거나 붙여넣기·직접 입력으로 추가하세요.</li>`;
     return;
   }
   const shown = arr.slice(0, listCap);
-  ul.innerHTML = shown.map(d => `
+  ul.innerHTML = shown.map(d => {
+    const nh = dealNh(d);
+    const nhTag = nh && nh.isNewHigh && d.badge !== "평형신고가" ? `<span class="nh-badge sm">평형신고가</span>` : "";
+    const nhBits = nh && nh.compared
+      ? `${nh.prevMax != null ? ` · 타입 최고 ${wonText(nh.prevMax)}` : ""}${nh.ratioPct != null ? ` (${nhPctText(nh.ratioPct)})` : ""} · 3개월 ${nh.recent3mCount}건`
+      : "";
+    return `
     <li class="deal ${d.selected ? "on" : ""}" data-id="${d.id}">
       <label class="chk"><input type="checkbox" ${d.selected ? "checked" : ""} data-act="toggle"></label>
       <div class="d-main">
-        <div class="d-name">${esc(d.name)} ${badgeTag(d.badge)}</div>
-        <div class="d-sub">${esc(areaLabel(d))}${state.showFloor && d.floor ? " · " + esc(d.floor) + "층" : ""}${d.date ? " · " + esc(dateLong(d.date)) : ""}${d.dong ? " · " + esc(d.dong) : ""}</div>
+        <div class="d-name">${esc(d.name)} ${badgeTag(d.badge)}${nhTag}</div>
+        <div class="d-sub">${esc(areaLabel(d))}${state.showFloor && d.floor ? " · " + esc(d.floor) + "층" : ""}${d.date ? " · " + esc(dateLong(d.date)) : ""}${d.dong ? " · " + esc(d.dong) : ""}${esc(nhBits)}</div>
       </div>
       <div class="d-price">${wonText(d.amount)}</div>
       <select class="badge-sel" data-act="badge" title="배지">
@@ -2023,7 +2567,8 @@ function renderList() {
         <button class="icobtn" data-act="edit" title="수정">✎</button>
         <button class="icobtn" data-act="del" title="삭제">✕</button>
       </div>
-    </li>`).join("") + (arr.length > shown.length
+    </li>`;
+  }).join("") + (arr.length > shown.length
       ? `<li class="more-row"><button class="btn sm ghost" id="btnMoreRows" type="button">목록 더 보기 (${(arr.length - shown.length).toLocaleString("ko-KR")}건 남음)</button></li>`
       : "");
 }
@@ -2177,6 +2722,14 @@ function selectMaxByPyeongInView() {
 
 let editingId = null;
 function refresh() {
+  /* 🏆 순위 표: 제목을 ‘지역 N곳 한눈에’로 자동 제안 (직접 고친 제목은 유지) */
+  if (state.theme === "rank" && autoTitleOn) {
+    const sel = getSelectedDeals();
+    if (sel.length) {
+      const place = titlePlace(state.title) || (PRESETS.find(p => p.code === ($("#apiCode").value || "").trim()) || {}).name?.replace("시 ", " ") || "";
+      setAutoTitle(`${place ? place + " " : ""}${sel.length}곳 한눈에`);
+    }
+  }
   renderList();
   renderBandBar();
   renderCard();
@@ -2197,26 +2750,37 @@ function buildSNS(kind) {
   if (kind === "kakao") {
     const lines = sel.map(d => {
       const meta = [d.floor ? `${d.floor}층` : "", d.date ? dateShort(d.date) : ""].filter(Boolean).join(" · ");
-      return `· ${d.name} ${areaStr(d)}${meta ? " · " + meta : ""}\n  ${wonText(d.amount)}`;
+      const nh = dealNh(d);
+      const nhTxt = nh && nh.isNewHigh
+        ? `\n  🔥 평형신고가 · 직전 최고 ${wonText(nh.prevMax)} → ${nhDiffUp(nh.diff)} (${nhPctText(nh.ratioPct)})`
+        : "";
+      return `· ${d.name} ${areaStr(d)}${meta ? " · " + meta : ""}\n  ${wonText(d.amount)}${nhTxt}`;
     });
+    const nhN = sel.reduce((n, d) => { const nh = dealNh(d); return n + (nh && nh.isNewHigh ? 1 : 0); }, 0);
     return [
       `🏢 ${title}`,
       sub,
+      nhN ? `🔥 평형 신고가 ${nhN}건` : "",
       "",
       ...lines,
       "",
       `문의 ${foot}`,
       "※ 국토교통부 실거래가 공개자료 기준"
-    ].filter(x => x !== undefined && x !== null).join("\n").replace(/\n{3,}/g, "\n\n");
+    ].filter(x => x !== undefined && x !== null && x !== "").join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
   if (kind === "blog") {
     const blocks = sel.map(d => {
+      const nh = dealNh(d);
+      const nhRow = nh && nh.isNewHigh
+        ? `- 🔥 평형신고가 — 타입 최고 ${wonText(nh.prevMax)} → ${nhDiffUp(nh.diff)} (${nhPctText(nh.ratioPct)} · 석 달 ${nh.recent3mCount}건)`
+        : (nh && nh.compared && nh.prevMax ? `- 타입 최고 ${wonText(nh.prevMax)} (대비 ${nhPctText(nh.ratioPct)})` : "");
       const rows = [
         `- 공급 ${supplyPyeongText(d.name, d.area)} / 전용 ${m2Text1(d.area)}㎡`,
         d.floor ? `- ${d.floor}층${d.aptDong ? " (" + d.aptDong + "동)" : ""}` : "",
         d.date ? `- 계약일 ${dateLong(d.date)}` : "",
-        `- 거래금액 ${wonText(d.amount)}${d.badge && d.badge !== "없음" ? " (" + d.badge + ")" : ""}`
+        `- 거래금액 ${wonText(d.amount)}${d.badge && d.badge !== "없음" ? " (" + d.badge + ")" : ""}`,
+        nhRow
       ].filter(Boolean).join("\n");
       return `■ ${d.name}${d.dong ? " (" + d.dong + ")" : ""}\n${rows}`;
     });
@@ -2242,7 +2806,11 @@ function buildSNS(kind) {
   if (/만안구/.test(title)) tags.push("#만안구");
   dongs.forEach(x => tags.push("#" + x.replace(/\s/g, "")));
   sel.slice(0, 3).forEach(d => tags.push("#" + d.name.replace(/[()\s·]/g, "")));
-  const lines = sel.map(d => `▫️ ${d.name} ${areaStr(d)} · ${wonText(d.amount)}`);
+  const lines = sel.map(d => {
+    const nh = dealNh(d);
+    const hot = nh && nh.isNewHigh ? ` 🔥신고가(${nhPctText(nh.ratioPct)})` : "";
+    return `▫️ ${d.name} ${areaStr(d)} · ${wonText(d.amount)}${hot}`;
+  });
   return [
     `${title} ✨`,
     sub,
@@ -2352,6 +2920,7 @@ function parseXMLDeals(text) {
       area: parseFloat(g("excluUseAr")) || 0,
       amount: parseAmount(g("dealAmount")),
       date,
+      buildYear: g("buildYear"),
       badge: dealing === "직거래" ? "직거래" : "없음",
       selected: false,
       _canceled: canceled
@@ -2474,6 +3043,8 @@ const MAX_RANGE_MONTHS = 120;  // 한 번에 조회할 수 있는 최대 기간(
 const RANGE_PRESETS = [3, 12, 36, 60, 120];
 let sStop = false;             // 조회 화면(2번 탭) 중단 요청
 let apiStop = false;           // 카드 생성기 조회 중단 요청
+let apiMonthsDone = new Set(); // 카드 생성기에서 이미 불러온 계약년월
+let stateLastRangeEnd = "";    // 카드 생성기 마지막 조회의 끝월
 /* 개월 수를 읽기 좋은 이름으로: 12 → 1년, 36 → 3년 */
 function ymSpanName(n) {
   const fixed = { 1: "1개월", 3: "3개월", 6: "6개월", 12: "1년", 24: "2년", 36: "3년", 60: "5년", 120: "10년" };
@@ -2656,6 +3227,9 @@ async function fetchApi() {
   }
 
   state.apiPool = all.slice();
+  /* 신고가 비교용: 이미 불러온 달 기록 (추가 조회 때 다시 부르지 않는다) */
+  apiMonthsDone = new Set(range.list.filter(m => !failed.includes(m)));
+  stateLastRangeEnd = range.to;
   const list = filterByKw(all, kw);
   if (!list.length) {
     setStatus("#apiStatus", `‘${esc(kw)}’가 들어간 단지를 찾지 못했습니다. 전체 ${all.length}건 중에서 검색했습니다.`, "err");
@@ -2679,6 +3253,62 @@ async function fetchApi() {
   if (failed.length) parts.push(`<br>${failed.length}개월(${failed.map(ymLabelShort).join(", ")})은 응답을 받지 못했${skipped.length ? `고, 네트워크 문제로 남은 ${skipped.length}개월은 건너뛰었` : ""}습니다.`);
   if (range.stopped) parts.push(`<br><b>중단했습니다.</b> 중단 전까지 받은 ${all.length.toLocaleString("ko-KR")}건으로 표를 만들었습니다.`);
   setStatus("#apiStatus", parts.join(""), failed.length || list.length > MAX_DEALS ? "err" : (range.stopped ? "info" : "ok"));
+  /* 🔥 평형 신고가 — 불러온 기간 안에서 바로 계산 */
+  nhCardApply();
+}
+
+/* 🔥 카드 생성기: 선택한 비교 기간까지 과거 개월을 추가로 불러와 신고가를 다시 계산한다 */
+async function nhCardCalc() {
+  if (!state.apiPool || !state.apiPool.length) {
+    setStatus("#apiStatus", "먼저 <b>불러오기</b>로 거래를 불러와 주세요.", "err");
+    return;
+  }
+  const months = Number(($("#nhMonths") && $("#nhMonths").value) || 0);
+  if (!months) {
+    nhCardApply();
+    setStatus("#apiStatus", `🔥 신고가 비교: 불러온 <b>${state.apiPool.length.toLocaleString("ko-KR")}건</b> 기준으로 계산했습니다.`, "ok");
+    return;
+  }
+  const code = ($("#apiCode").value || "").trim();
+  const key = getApiKey();
+  const end = stateLastRangeEnd || ($("#apiYm").value || "").trim();
+  if (!/^\d{5}$/.test(code) || !/^\d{6}$/.test(end)) {
+    setStatus("#apiStatus", "지역코드와 계약년월이 필요합니다. <b>불러오기</b>로 한 번 조회한 뒤 눌러 주세요.", "err");
+    return;
+  }
+  if (!key) { setStatus("#apiStatus", "API 키를 먼저 저장해 주세요.", "err"); openKeyModal("fetch"); return; }
+  const want = [];
+  for (let i = months - 1; i >= 0; i--) want.push(numYm(ymNum(end) - i));
+  const todo = want.filter(m => !apiMonthsDone.has(m));
+  if (!todo.length) {
+    nhCardApply();
+    setStatus("#apiStatus", `🔥 신고가 비교: 이미 최근 ${ymSpanName(months)}치를 모두 불러왔습니다.`, "ok");
+    return;
+  }
+  const btn = $("#btnNhCalc"), fetchBtn = $("#btnFetch"), stopBtn = $("#btnStopFetch");
+  apiStop = false;
+  if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
+  if (fetchBtn) fetchBtn.disabled = true;
+  if (stopBtn) { stopBtn.hidden = false; stopBtn.disabled = false; }
+  const place = placeLabel(code) || code;
+  const res = await nhFetchTradeMonths(code, todo, {
+    shouldStop: () => apiStop,
+    onProgress: (i, total, ym, got) => setStatus("#apiStatus",
+      `🔥 신고가 비교용 과거 실거래 불러오는 중… <b>${ymLabel(ym)}</b> (${i + 1}/${total})${got ? ` · 지금까지 ${got.toLocaleString("ko-KR")}건` : ""}`, "info")
+  });
+  if (btn) { btn.disabled = false; btn.textContent = "신고가 계산"; }
+  if (fetchBtn) fetchBtn.disabled = false;
+  if (stopBtn) stopBtn.hidden = true;
+  if (res.rows.length) {
+    res.rows.forEach(r => { r.id = "d" + (uidSeq++); });
+    state.apiPool = state.apiPool.concat(res.rows);
+  }
+  res.done.forEach(m => apiMonthsDone.add(m));
+  nhCardApply();
+  const bits = [`🔥 신고가 비교 <b>최근 ${ymSpanName(months)}</b> · 과거 ${res.done.length}개월 추가${res.rows.length ? ` (${res.rows.length.toLocaleString("ko-KR")}건)` : ""}`];
+  if (res.failed.length) bits.push(`실패 ${res.failed.length}개월`);
+  if (res.stopped) bits.push("중단함");
+  setStatus("#apiStatus", `${place} · ${bits.join(" · ")}`, res.failed.length || res.stopped ? "err" : "ok");
 }
 
 /* ============================ PNG / 복사 ============================ */
@@ -2941,6 +3571,22 @@ function bind() {
     else if (n < 6) toast(`표시된 거래가 ${n}건뿐이라 ${n}건을 선택했습니다`);
   });
   $("#btnSelMax").addEventListener("click", selectMaxByPyeongInView);
+  $("#btnSelNh").addEventListener("click", () => {
+    state.nhOnly = !state.nhOnly;
+    $("#btnSelNh").setAttribute("aria-pressed", String(state.nhOnly));
+    resetListCap();
+    renderList();
+    if (state.nhOnly) {
+      const c = sortedDeals().length;
+      toast(c ? `평형신고가 ${c}건만 보입니다` : "평형신고가 거래가 없습니다 — 비교 기간을 넓혀 보세요");
+    }
+  });
+  $("#nhMonths").addEventListener("change", () => {
+    const v = $("#nhMonths").value;
+    if (v !== "0") setStatus("#apiStatus", `신고가 비교를 <b>${ymSpanName(Number(v))}</b>로 넓힙니다. <b>신고가 계산</b>을 누르면 과거 개월을 추가로 불러옵니다.`, "info");
+    else setStatus("#apiStatus", "신고가 비교: 불러온 기간의 거래만으로 계산합니다.", "info");
+  });
+  $("#btnNhCalc").addEventListener("click", nhCardCalc);
   $("#sortBy").addEventListener("change", renderList);
   $("#listFilter").addEventListener("input", () => { resetListCap(); renderList(); });
   $("#btnSample").addEventListener("click", loadSample);
@@ -2950,7 +3596,7 @@ function bind() {
     const b = e.target.closest(".theme"); if (!b) return;
     state.theme = b.dataset.theme;
     $$(".theme").forEach(t => t.setAttribute("aria-pressed", String(t === b)));
-    renderCard(); saveLocal();
+    refresh();
   });
   const bindText = (sel, key) => $(sel).addEventListener("input", e => {
     state[key] = e.target.value;
@@ -3021,11 +3667,80 @@ const S_RANGE_IDS = { months: "#sMonths", ym: "#sYm", from: "#sFromYm", to: "#sT
 const sstate = {
   type: "trade", kind: "", code: "41173", ym: "", months: "3", from: "", to: "",
   kw: "", dong: "", withNoDong: true, band: "all", sort: "date", contract: "",
+  nhMonths: "36", nhOnly: false,
   rows: [], sel: [], cap: 300, apts: DEFAULT_APTS.map(x => ({ label: x.label, kw: x.kw })),
-  place: "", rangeLabel: "", subtitle: ""
+  place: "", rangeLabel: "", subtitle: "",
+  /* 신고가 비교용 과거 거래(표시 기간보다 긴 기간) */
+  nh: { pool: [], done: new Set(), end: "", months: "36" }
 };
 let sIdSeq = 1;
 const sIsRent = () => sstate.type !== "trade";
+
+/* ---------- molit: 평형 신고가 ---------- */
+let sNhIdxCache = null, sNhIdxKey = "";
+function sNhOn() { return !sIsRent() && Number(sstate.nhMonths) > 0; }
+function sNhPoolRows() { return (sstate.rows || []).concat((sstate.nh && sstate.nh.pool) || []); }
+function sNhIndex() {
+  const pool = sNhPoolRows();
+  const key = `${sstate.code}|${pool.length}|${(sstate.nh && sstate.nh.pool ? sstate.nh.pool.length : 0)}|${(sstate.nh && sstate.nh.done ? sstate.nh.done.size : 0)}`;
+  if (sNhIdxCache && sNhIdxKey === key) return sNhIdxCache;
+  sNhIdxKey = key;
+  sNhIdxCache = nhIndex(pool);
+  return sNhIdxCache;
+}
+function sNhOf(r) {
+  if (!r || r.kind !== "trade" || !sNhOn()) return null;
+  if (r.__nh && r.__nhVer === sNhIdxKey) return r.__nh;
+  r.__nh = nhCalc(sNhIndex(), { id: r.id, name: r.name, area: r.area, amount: r.amount, date: r.date, dong: r.dong });
+  r.__nhVer = sNhIdxKey;
+  return r.__nh;
+}
+function sNhCountNow() {
+  if (!sNhOn() || !sstate.rows.length) return 0;
+  let arr = sContractRows(sDongRows(sPoolRows()));
+  if (sstate.band !== "all") arr = arr.filter(r => sBandOf(r) === sstate.band);
+  return arr.reduce((n, r) => { const nh = sNhOf(r); return n + (nh && nh.isNewHigh ? 1 : 0); }, 0);
+}
+/* 선택한 비교 기간까지 과거 개월을 추가 조회해 신고가를 다시 계산 */
+async function sNhHistory(range) {
+  const months = Number(sstate.nhMonths) || 0;
+  sstate.nh.months = months;
+  if (!months) { sstate.nh.pool = []; return ""; }
+  const end = (range && range.to) || sstate.nh.end || sstate.ym || thisMonth();
+  if (!/^\d{6}$/.test(end)) return "";
+  sstate.nh.end = end;
+  const want = [];
+  for (let i = months - 1; i >= 0; i--) want.push(numYm(ymNum(end) - i));
+  const todo = want.filter(m => !sstate.nh.done.has(m));
+  if (!todo.length) return `🔥 신고가 비교: 최근 ${ymSpanName(months)} 기준 · 평형신고가 <b>${sNhCountNow()}건</b>`;
+  const key = getApiKey();
+  if (!key) return "🔥 신고가 비교를 하려면 API 키가 필요합니다.";
+  const btn = $("#sRun"), stopBtn = $("#sStop");
+  sStop = false;
+  if (btn) btn.disabled = true;
+  if (stopBtn) { stopBtn.hidden = false; stopBtn.disabled = false; }
+  const res = await nhFetchTradeMonths(sstate.code, todo, {
+    shouldStop: () => sStop,
+    onProgress: (i, total, ym, got) => {
+      if (btn) btn.textContent = total > 1 ? `불러오는 중 ${i + 1}/${total}` : "불러오는 중";
+      setStatus("#sStatus", `🔥 신고가 비교용 과거 실거래 불러오는 중… <b>${ymLabel(ym)}</b> (${i + 1}/${total})${got ? ` · 지금까지 ${got.toLocaleString("ko-KR")}건` : ""}`, "info");
+    }
+  });
+  if (btn) { btn.disabled = false; btn.textContent = "불러오기"; }
+  if (stopBtn) stopBtn.hidden = true;
+  sStop = false;
+  if (res.rows.length) {
+    res.rows.forEach(r => { r.id = "h" + (sIdSeq++); });
+    sstate.nh.pool = sstate.nh.pool.concat(res.rows).slice(0, MAX_DEALS);
+  }
+  res.done.forEach(m => sstate.nh.done.add(m));
+  sRender();
+  const bits = [`🔥 신고가 비교: 최근 ${ymSpanName(months)} 기준`, `과거 ${res.done.length}개월 추가${res.rows.length ? ` (${res.rows.length.toLocaleString("ko-KR")}건)` : ""}`];
+  if (res.failed.length) bits.push(`실패 ${res.failed.length}개월`);
+  if (res.stopped) bits.push("중단함");
+  bits.push(`평형신고가 <b>${sNhCountNow()}건</b>`);
+  return bits.join(" · ");
+}
 
 function sText(v) { return String(v == null ? "" : v).replace(/\u00a0/g, " ").trim(); }
 function sNum(v) { const s = sText(v); return s ? parseAmount(s) : 0; }
@@ -3087,6 +3802,7 @@ function parseTradeXml(text) {
       jibun: sText(g("jibun")), roadNm: sText(g("roadNm")), roadBonbun: sText(g("roadNmBonbun")),
       floor: sText(g("floor")), area: parseFloat(sText(g("excluUseAr"))) || 0,
       amount: sNum(g("dealAmount")), deposit: 0, rent: 0,
+      buildYear: sText(g("buildYear")),
       type: sText(g("dealingGbn")) === "직거래" ? "직거래" : "중개",
       rgst: sText(g("rgstDate")), date,
       contractType: "", preDeposit: null, preRent: null, useRR: false, term: "", aptSeq: sText(g("aptSeq"))
@@ -3168,7 +3884,9 @@ function sSortRows(arr) {
 function sFilteredRows() {
   let arr = sContractRows(sDongRows(sPoolRows()));
   if (sstate.band !== "all") arr = arr.filter(r => sBandOf(r) === sstate.band);
-  return sSortRows(arr);
+  arr = sSortRows(arr);
+  if (sNhOn() && sstate.nhOnly) arr = arr.filter(r => { const nh = sNhOf(r); return !!(nh && nh.isNewHigh); });
+  return arr;
 }
 
 /* ---------- 화면 그리기 ---------- */
@@ -3190,6 +3908,7 @@ function sCondText() {
     const b = SBANDS.find(x => x.key === sstate.band);
     if (b) bits.push(b.label);
   }
+  if (sNhOn()) bits.push(`🔥 신고가 ${ymSpanName(Number(sstate.nhMonths))} 비교`);
   return bits.filter(Boolean).join(" · ");
 }
 function sRenderSum() {
@@ -3220,9 +3939,10 @@ function sRenderSum() {
   const dongN = new Set(arr.map(r => r.aptDong).filter(Boolean)).size;
   const noDongN = arr.filter(r => !r.aptDong).length;
   const won = arr.filter(r => r.type === "직거래").length;
+  const nhN = sNhOn() ? arr.reduce((n, r) => { const nh = sNhOf(r); return n + (nh && nh.isNewHigh ? 1 : 0); }, 0) : 0;
   box.innerHTML =
     sumCell("건수", `${arr.length.toLocaleString("ko-KR")}건`,
-      [dongN ? `${dongN}개 동` : "", noDongN ? `동 미공개 ${noDongN.toLocaleString("ko-KR")}건` : "", `직거래 ${won}건`].filter(Boolean).join(" · "), true) +
+      [dongN ? `${dongN}개 동` : "", noDongN ? `동 미공개 ${noDongN.toLocaleString("ko-KR")}건` : "", `직거래 ${won}건`, nhN ? `🔥 평형신고가 ${nhN}건` : ""].filter(Boolean).join(" · "), true) +
     sumCell("최근 거래가", wonText(latest.amount), `${dateLong(latest.date)} · ${latest.name}`, true) +
     sumCell("최고가", wonText(max.amount), where(max)) +
     sumCell("최저가", wonText(min.amount), where(min));
@@ -3274,19 +3994,27 @@ function sRenderBandBar() {
 function sTradeRow(r) {
   const on = sstate.sel.includes(r.id);
   const py = supplyPyeongText(r.name, r.area) || "-";
+  const nh = sNhOf(r);
+  const isNew = !!(nh && nh.isNewHigh);
+  const nhBadge = isNew ? `<span class="nh-badge sm">평형신고가</span>` : "";
+  const nhMeta = isNew ? `🔥 평형신고가 · 직전 최고 ${wonText(nh.prevMax)} → ${nhDiffUp(nh.diff)} (${nhPctText(nh.ratioPct)})` : "";
   const meta = [
     dateLong(r.date), r.aptDong || "동 미공개", `${py} (전용 ${m2Text1(r.area)}㎡)`,
-    r.floor ? `${r.floor}층` : "", r.type, r.rgst ? "등기완료" : "등기전"
+    r.floor ? `${r.floor}층` : "", r.type, r.rgst ? "등기완료" : "등기전", nhMeta,
+    nh && nh.compared ? `3개월 ${nh.recent3mCount}건` : ""
   ].filter(Boolean).join(" · ");
   return `<li class="srow${on ? " on" : ""}" data-id="${r.id}">
     <span class="c-chk"><input type="checkbox" data-pick="${r.id}" ${on ? "checked" : ""} aria-label="${esc(r.name)} ${esc(r.aptDong)} 선택"></span>
     <span class="c-date">${esc(dateShort(r.date))}</span>
-    <span class="c-name" title="${esc(r.name)} (${esc(r.dong)})"><b>${esc(r.name)}</b>${r.aptDong ? `<em class="tg">${esc(r.aptDong)}</em>` : `<em class="tg no">동 미공개</em>`}</span>
+    <span class="c-name" title="${esc(r.name)} (${esc(r.dong)})"><b>${esc(r.name)}</b>${nhBadge}${r.aptDong ? `<em class="tg">${esc(r.aptDong)}</em>` : `<em class="tg no">동 미공개</em>`}</span>
     <span class="c-py" title="공급 ${esc(py)} · 전용 ${esc(m2Text1(r.area))}㎡${supplyInfo(r.name, r.area).exact ? "" : " (추정)"}"><b>${esc(py)}</b><em>${esc(m2Text1(r.area))}㎡</em></span>
     <span class="c-floor">${r.floor ? esc(r.floor) + "층" : "-"}</span>
     <span class="c-amt">${wonText(r.amount)}</span>
     <span class="c-type">${r.type === "직거래" ? `<span class="tag direct">직거래</span>` : "중개"}</span>
     <span class="c-reg">${r.rgst ? `<span class="pill ok" title="등기일 ${esc(r.rgst)}">등기</span>` : `<span class="pill dim" title="등기 전(최근 계약)">미등기</span>`}</span>
+    <span class="c-tmax">${nh && nh.prevMax != null ? wonText(nh.prevMax) : "-"}</span>
+    <span class="c-ratio${isNew ? " up" : ""}">${nh && nh.ratioPct != null ? nhPctText(nh.ratioPct) : "-"}${isNew ? `<em>${nhDiffUp(nh.diff)}</em>` : ""}</span>
+    <span class="c-nh3">${nh && nh.compared ? `${nh.recent3mCount}건` : "-"}</span>
     <span class="c-mob">${esc(meta)}</span>
   </li>`;
 }
@@ -3322,7 +4050,7 @@ function sRenderList() {
   const head = $("#sHead");
   if (head) head.innerHTML = rent
     ? `<span></span><span>계약일</span><span>단지명</span><span>구분</span><span>평형</span><span>층</span><span>보증금 / 월세</span><span>계약구분</span>`
-    : `<span></span><span>계약일</span><span>단지명</span><span>평형</span><span>층</span><span>거래금액</span><span>거래유형</span><span>등기</span>`;
+    : `<span></span><span>계약일</span><span>단지명</span><span>평형</span><span>층</span><span>거래금액</span><span>거래유형</span><span>등기</span><span>타입 최고</span><span>최고가 대비</span><span>석 달 거래</span>`;
   if (!sstate.rows.length) {
     ul.innerHTML = `<li class="empty">아직 불러온 거래가 없습니다.<br>위에서 지역·기간을 고르고 <b>불러오기</b>를 눌러 주세요.</li>`;
     return;
@@ -3357,6 +4085,10 @@ function sRender() {
   const dw = $("#sDongWrap"); if (dw) dw.hidden = rent;
   const rw = $("#sRentWrap"); if (rw) rw.hidden = !rent;
   const th = $("#sTypeHint"); if (th) th.textContent = rent ? "국토교통부 전월세 실거래가" : "국토교통부 매매 실거래가";
+  const nhLine = $("#sNhOnlyLine"); if (nhLine) nhLine.hidden = rent || !Number(sstate.nhMonths);
+  const nhChk = $("#sNhOnly"); if (nhChk) nhChk.checked = !!(sstate.nhOnly && sNhOn());
+  const nhCnt = $("#sNhCount");
+  if (nhCnt) nhCnt.textContent = rent ? "" : (sNhOn() ? ` · ${sNhCountNow()}건` : " · 비교 안 함");
   sRenderSum();
   sRenderDongChips();
   sRenderContractBar();
@@ -3392,7 +4124,8 @@ function saveSearch() {
     localStorage.setItem(SRCH_STORE, JSON.stringify({
       type: sstate.type, code: sstate.code, ym: sstate.ym, months: sstate.months,
       from: sstate.from, to: sstate.to, kw: sstate.kw, dong: sstate.dong,
-      withNoDong: sstate.withNoDong, band: sstate.band, sort: sstate.sort, contract: sstate.contract
+      withNoDong: sstate.withNoDong, band: sstate.band, sort: sstate.sort, contract: sstate.contract,
+      nhMonths: sstate.nhMonths
     }));
   } catch (e) {}
 }
@@ -3420,6 +4153,7 @@ function loadSearch() {
       if (SBANDS.some(b => b.key === o.band)) sstate.band = o.band;
       if (["date", "price-desc", "price-asc", "dong-floor"].includes(o.sort)) sstate.sort = o.sort;
       if (["", "신규", "갱신"].includes(o.contract)) sstate.contract = o.contract || "";
+      if (["0", "36", "60", "120"].includes(String(o.nhMonths))) sstate.nhMonths = String(o.nhMonths);
     }
   } catch (e) {}
 }
@@ -3556,6 +4290,9 @@ async function sRun() {
   all.forEach(r => { r.id = "s" + (sIdSeq++); });
   sstate.rows = all.slice(0, MAX_DEALS);
   sstate.sel = [];
+  sstate.nh.pool = [];
+  sstate.nh.done = new Set(range.list.filter(m => !failed.includes(m)));
+  sstate.nh.end = range.to;
   sstate.kind = kind;
   const preset = PRESETS.find(p => p.code === code);
   sstate.place = preset ? preset.name : code;
@@ -3570,9 +4307,12 @@ async function sRun() {
   if (truncated) notes.push(`${truncated.toLocaleString("ko-KR")}건은 한도로 못 받음`);
   if (failed.length) notes.push(`${failed.length}개월 실패(${failed.map(ymLabelShort).join(", ")})`);
   if (stopped) notes.push("중단함");
-  setStatus("#sStatus",
-    `<b>${all.length.toLocaleString("ko-KR")}건</b>을 불러왔습니다${notes.length ? ` (${notes.join(" · ")})` : ""}.` +
-    (sIsRent() ? " 전월세는 동 정보가 없어 <b>계약구분</b>으로 봅니다." : " 위 <b>동</b> 칩으로 동별 시세를 볼 수 있습니다."),
+  const baseMsg = `<b>${all.length.toLocaleString("ko-KR")}건</b>을 불러왔습니다${notes.length ? ` (${notes.join(" · ")})` : ""}.` +
+    (sIsRent() ? " 전월세는 동 정보가 없어 <b>계약구분</b>으로 봅니다." : " 위 <b>동</b> 칩으로 동별 시세를 볼 수 있습니다.");
+  /* 🔥 평형 신고가 — 비교 기간까지 과거 개월 추가 조회 */
+  let nhMsg = "";
+  if (!sIsRent() && Number(sstate.nhMonths) > 0) nhMsg = await sNhHistory(range);
+  setStatus("#sStatus", baseMsg + (nhMsg ? `<br>${nhMsg}` : ""),
     failed.length || truncated ? "err" : (stopped ? "info" : "ok"));
 }
 
@@ -3597,11 +4337,19 @@ function sMakeCard() {
   if (sIsRent()) { toast("카드 만들기는 매매 조회에서 쓸 수 있습니다"); return; }
   const rows = sstate.sel.map(id => sstate.rows.find(r => r.id === id)).filter(Boolean).slice(0, 8);
   if (!rows.length) { toast("카드로 만들 거래를 먼저 체크하세요"); return; }
-  const deals = rows.map(r => mkDeal({
-    name: r.name, dong: r.dong, aptDong: r.aptDong, jibun: r.jibun, roadNm: r.roadNm, roadBonbun: r.roadBonbun,
-    floor: r.floor, area: r.area, amount: r.amount, date: r.date,
-    badge: r.type === "직거래" ? "직거래" : "없음", selected: true
-  }));
+  const deals = rows.map(r => {
+    const nh = sNhOf(r);
+    const d = mkDeal({
+      name: r.name, dong: r.dong, aptDong: r.aptDong, jibun: r.jibun, roadNm: r.roadNm, roadBonbun: r.roadBonbun,
+      floor: r.floor, area: r.area, amount: r.amount, date: r.date, buildYear: r.buildYear,
+      badge: r.type === "직거래" ? "직거래" : "없음", selected: true
+    });
+    if (nh && nh.compared) {
+      d.nh = nh;
+      if (nh.isNewHigh) d.badge = "평형신고가";
+    }
+    return d;
+  });
   state.deals = deals;
   state.bands = [];
   // 제목 자동 제안 — 지역 + 단지명 필터 (직접 고친 제목은 유지)
@@ -3743,6 +4491,27 @@ function sBind() {
     saveSearch();
   });
   $("#sSort").addEventListener("change", () => { sstate.sort = $("#sSort").value; sRender(); saveSearch(); });
+  const nhSel = $("#sNhMonths");
+  if (nhSel) nhSel.addEventListener("change", async () => {
+    sstate.nhMonths = nhSel.value;
+    if (!Number(sstate.nhMonths)) sstate.nhOnly = false;
+    saveSearch();
+    if (!sstate.rows.length) {
+      setStatus("#sStatus", `🔥 신고가 비교를 <b>${Number(sstate.nhMonths) ? ymSpanName(Number(sstate.nhMonths)) : "안 함"}</b>으로 바꿨습니다. <b>불러오기</b>를 누르면 이 조건으로 조회합니다.`, "info");
+      sPulseRun();
+      return;
+    }
+    if (sIsRent()) { sRender(); return; }
+    const msg = await sNhHistory({ to: sstate.nh.end || sstate.ym || thisMonth() });
+    sRender();
+    if (msg) setStatus("#sStatus", msg, "ok");
+  });
+  const nhChkEl = $("#sNhOnly");
+  if (nhChkEl) nhChkEl.addEventListener("change", () => {
+    sstate.nhOnly = nhChkEl.checked;
+    sstate.cap = 300;
+    sRender();
+  });
   $("#sRun").addEventListener("click", sRun);
   const sStopBtn = $("#sStop");
   if (sStopBtn) sStopBtn.addEventListener("click", () => {
@@ -3777,6 +4546,8 @@ function sInit() {
   if (sstate.to) $("#sToYm").value = ymToInput(sstate.to);
   $("#sKw").value = sstate.kw;
   $("#sSort").value = sstate.sort;
+  const nhSel = $("#sNhMonths");
+  if (nhSel) nhSel.value = sstate.nhMonths;
   $("#sWithNoDong").checked = sstate.withNoDong !== false;
   $$("#sType button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.type === sstate.type)));
   sBind();
@@ -3796,8 +4567,26 @@ const ASIL_SORTS = ["date", "date-asc", "dong-floor", "price-desc"];
 const astate = {
   data: null, rows: [], order: [], cmplx: "",
   deals: new Set(ASIL_DEALS), from: "", to: "", period: "12", area: "all", dong: "all", sort: "date",
-  sel: [], cap: LIST_CHUNK, busy: false, unlocked: false, restored: false
+  sel: [], cap: LIST_CHUNK, busy: false, unlocked: false, restored: false, nhOnly: false
 };
+
+/* ---------- 아실: 평형 신고가 (보유한 10년치 데이터로 즉시 계산) ---------- */
+let aNhIdxCache = null, aNhIdxKey = "";
+function aNhIndex() {
+  const key = astate.data ? `${astate.data.collected_at || astate.data.updated_at || ""}|${astate.rows.length}` : "";
+  if (aNhIdxCache && aNhIdxKey === key) return aNhIdxCache;
+  aNhIdxKey = key;
+  aNhIdxCache = nhIndex(astate.rows.filter(r => r.deal === "매매").map(r => ({
+    id: r.__id, name: r.__cmplx, area: r.__area, amount: r.__amount, date: r.__date, dong: r.dong
+  })));
+  return aNhIdxCache;
+}
+function aNhOf(r) {
+  if (!r || r.deal !== "매매") return null;
+  if (r.__nh) return r.__nh;
+  r.__nh = nhCalc(aNhIndex(), { id: r.__id, name: r.__cmplx, area: r.__area, amount: r.__amount, date: r.__date, dong: r.dong });
+  return r.__nh;
+}
 
 function aPyNum(py) { const m = /(\d+)/.exec(String(py == null ? "" : py)); return m ? parseInt(m[1], 10) : 0; }
 function aNum(v) { const m = /(\d+)/.exec(String(v == null ? "" : v)); return m ? parseInt(m[1], 10) : 0; }
@@ -3938,7 +4727,7 @@ function aSaveView() {
   try {
     localStorage.setItem(ASIL_VIEW_STORE, JSON.stringify({
       cmplx: astate.cmplx, deals: Array.from(astate.deals), sort: astate.sort,
-      area: astate.area, dong: astate.dong
+      area: astate.area, dong: astate.dong, nhOnly: astate.nhOnly
     }));
   } catch (e) {}
 }
@@ -3955,6 +4744,7 @@ function aLoadView() {
     if (ASIL_SORTS.includes(o.sort)) astate.sort = o.sort;
     if (typeof o.area === "string") astate.area = o.area;
     if (typeof o.dong === "string") astate.dong = o.dong;
+    if (typeof o.nhOnly === "boolean") astate.nhOnly = o.nhOnly;
   } catch (e) {}
 }
 
@@ -4073,6 +4863,7 @@ function aFiltered() {
   if (astate.to) rows = rows.filter(r => r.__ym && r.__ym <= astate.to);
   if (astate.area !== "all") rows = rows.filter(r => String(r.py || "-") === astate.area);
   if (astate.dong !== "all") rows = rows.filter(r => String(r.dong || "-") === astate.dong);
+  if (astate.nhOnly) rows = rows.filter(r => { const nh = aNhOf(r); return !!(nh && nh.isNewHigh); });
   return aSortRows(rows);
 }
 function aSortRows(rows) {
@@ -4141,6 +4932,7 @@ function aRenderSum() {
   const arr = aFiltered();
   const byDeal = { "매매": 0, "전세": 0, "월세": 0 };
   arr.forEach(r => { if (byDeal[r.deal] != null) byDeal[r.deal]++; });
+  const nhN = arr.reduce((n, r) => { const nh = aNhOf(r); return n + (nh && nh.isNewHigh ? 1 : 0); }, 0);
   const latest = arr.slice().sort((a, b) => (b.__date || "").localeCompare(a.__date || "") || b.__amount - a.__amount)[0];
   const cond = $("#aCond");
   if (cond) {
@@ -4150,7 +4942,7 @@ function aRenderSum() {
     cond.textContent = bits.join(" · ");
   }
   box.innerHTML =
-    sumCell("건수", `${arr.length.toLocaleString("ko-KR")}건`, `매매 ${byDeal["매매"]} · 전세 ${byDeal["전세"]} · 월세 ${byDeal["월세"]}`, true) +
+    sumCell("건수", `${arr.length.toLocaleString("ko-KR")}건`, `매매 ${byDeal["매매"]} · 전세 ${byDeal["전세"]} · 월세 ${byDeal["월세"]}${nhN ? ` · 🔥 신고가 ${nhN}` : ""}`, true) +
     sumCell("최근 거래", latest && latest.__date ? dateLong(latest.__date) : "-",
       latest ? `${latest.__cmplx} ${aDongLabel(latest.dong)} · ${latest.deal} ${latest.price}` : "조건에 맞는 거래가 없습니다", true) +
     sumCell("업데이트", aStamp(astate.data.collected_at || astate.data.updated_at), "아실 가맹점 실거래가") +
@@ -4161,7 +4953,7 @@ function aRenderHead() {
   if (!head) return;
   head.innerHTML = `<span title="카드로 만들 매매 거래를 체크합니다">✓</span>` +
     (astate.cmplx ? "" : "<span>단지</span>") +
-    "<span>동</span><span>층</span><span>면적(평)</span><span>면적(㎡)</span><span>계약일</span><span>구분</span><span>계약기간</span><span>거래</span><span>체결가격</span>";
+    "<span>동</span><span>층</span><span>면적(평)</span><span>면적(㎡)</span><span>계약일</span><span>구분</span><span>계약기간</span><span>거래</span><span>체결가격</span><span>타입 최고</span><span>최고가 대비</span><span>석 달 거래</span>";
 }
 function aRowHtml(r) {
   const picked = astate.sel.includes(r.__id);
@@ -4175,6 +4967,9 @@ function aRowHtml(r) {
   const ago = days == null ? "" : `<span class="a-ago${days <= 7 ? " new" : ""}" title="계약일로부터 ${days}일">${days > 99 ? "99+" : days}</span>`;
   const floor = r.floor && r.floor !== "-" ? (/층$/.test(r.floor) ? r.floor : r.floor + "층") : "-";
   const term = r.contract_period && r.contract_period !== "-" ? r.contract_period : "-";
+  const nh = r.deal === "매매" ? aNhOf(r) : null;
+  const isNew = !!(nh && nh.isNewHigh);
+  const nhBadge = isNew ? `<span class="nh-badge">평형신고가</span>` : "";
   return `<li class="arow${picked ? " on" : ""}" data-id="${r.__id}" data-deal="${esc(r.deal)}">
     <span class="a-chk">${chk}</span>${astate.cmplx ? "" : `<span class="a-cmplx" title="${esc(r.__cmplx)}">${esc(r.__cmplx)}</span>`}
     <span class="a-dong${!r.dong || r.dong === "-" ? " no" : ""}" title="${esc(aDongLabel(r.dong))}">${esc(aDongLabel(r.dong))}</span>
@@ -4185,7 +4980,10 @@ function aRowHtml(r) {
     ${gb}
     <span class="a-term${term === "-" ? " n" : ""}">${esc(term)}</span>
     <span class="a-deal">${esc(r.deal)}</span>
-    <span class="a-price">${esc(r.price)}</span>
+    <span class="a-price">${esc(r.price)}${nhBadge}</span>
+    <span class="a-tmax">${nh && nh.prevMax != null ? wonText(nh.prevMax) : "-"}</span>
+    <span class="a-ratio${isNew ? " up" : ""}">${nh && nh.ratioPct != null ? nhPctText(nh.ratioPct) : "-"}${isNew ? `<em>${nhDiffUp(nh.diff)}</em>` : ""}</span>
+    <span class="a-nh3">${nh && nh.compared ? `${nh.recent3mCount}건` : "-"}</span>
   </li>`;
 }
 function aRenderList() {
@@ -4213,6 +5011,8 @@ function aRenderAction() {
 }
 function aRender() {
   if (!astate.data) return;
+  const nhChk = $("#aNhOnly");
+  if (nhChk) nhChk.checked = !!astate.nhOnly;
   aRenderCmplx();
   aRenderFilters();
   aRenderSelName();
@@ -4237,6 +5037,7 @@ function aMakeCard() {
   const rows = astate.sel.map(id => astate.rows.find(r => r.__id === id)).filter(Boolean).slice(0, 8);
   if (!rows.length) { toast("카드로 만들 매매 거래를 먼저 체크하세요"); return; }
   const deals = rows.map(r => {
+    const nh = aNhOf(r);
     const d = mkDeal({
       name: r.__cmplx, dong: "", aptDong: r.dong && r.dong !== "-" ? r.dong : "",
       jibun: "", roadNm: "", roadBonbun: "",
@@ -4245,6 +5046,10 @@ function aMakeCard() {
       badge: "없음", selected: true
     });
     d.name = r.__cmplx;   // 아실 단지명 그대로 (카드 생성기의 자동 이름 정규화로 다른 단지가 되지 않게)
+    if (nh && nh.compared) {
+      d.nh = nh;
+      if (nh.isNewHigh) d.badge = "평형신고가";
+    }
     return d;
   });
   state.deals = deals;
@@ -4465,6 +5270,8 @@ function aInit() {
   if (dong) dong.addEventListener("change", () => { astate.dong = dong.value; astate.cap = LIST_CHUNK; aSaveView(); aRender(); });
   const sort = $("#aSort");
   if (sort) sort.addEventListener("change", () => { astate.sort = sort.value; astate.cap = LIST_CHUNK; aSaveView(); aRender(); });
+  const aNhChk = $("#aNhOnly");
+  if (aNhChk) aNhChk.addEventListener("change", () => { astate.nhOnly = aNhChk.checked; astate.cap = LIST_CHUNK; aSaveView(); aRender(); });
   const list = $("#aList");
   if (list) {
     list.addEventListener("change", e => {
@@ -4490,6 +5297,7 @@ function aReset() {
   astate.area = "all";
   astate.dong = "all";
   astate.sort = "date";
+  astate.nhOnly = false;
   astate.sel = [];
   astate.cap = LIST_CHUNK;
   astate.period = "12";
@@ -4692,7 +5500,12 @@ window.__app = {
   aOrderOpen, aOrderClose, aOrderSave, aOrderDefault, aOrderMove, aOrderDraft: () => aOrderDraft.slice(),
   aRawOrder, aSavedOrder, aMergeOrder, aApplyOrder, aWriteOrder, aClearOrder, ASIL_ORDER_STORE,
   placeLabel, filterLabel, autoCardTitle, setAutoTitle, titlePlace, titleCity,
-  autoTitleState: () => ({ autoTitle, autoTitleOn })
+  autoTitleState: () => ({ autoTitle, autoTitleOn }),
+  /* 🔥 평형 신고가 · 🏆 순위 표 */
+  nhIndex, nhCalc, nhPctText, nhDiffUp, nhDaysBefore, NH_AREA_TOL,
+  dealNh, cardNhIndex, nhCardApply, nhCardCalc, drawRankCard, rankDeals, rankSubLine,
+  aNhIndex, aNhOf, sNhOf, sNhIndex, sNhHistory, sNhCountNow, nhFetchTradeMonths,
+  apiMonths: () => Array.from(apiMonthsDone)
 };
 
 document.addEventListener("DOMContentLoaded", init);
