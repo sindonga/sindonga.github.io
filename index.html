@@ -2153,7 +2153,7 @@ function drawRankCard(ctx, W, H, dealsIn) {
   /* 행 높이 */
   const availH = panelBottomMax - panelTop - headH - Math.round(H * 0.016);
   const rowH = n ? clamp(Math.floor(availH / n), 48, Math.round(H * 0.098)) : 0;
-  const panelH = headH + Math.round(H * 0.010) + rowH * n + Math.round(H * 0.008);
+  const panelH = headH + Math.round(H * 0.010) + rowH * n + Math.round(H * 0.018);
 
   /* 행 글자 크기 (행 높이 기준) */
   const rs = {
@@ -3726,19 +3726,23 @@ const sIsRent = () => sstate.type !== "trade";
 let sNhIdxCache = null, sNhIdxKey = "";
 function sNhOn() { return !sIsRent() && Number(sstate.nhMonths) > 0; }
 function sNhPoolRows() { return (sstate.rows || []).concat((sstate.nh && sstate.nh.pool) || []); }
+/* 지금 계산에 쓰는 자료의 지문 — 표시 행·과거 풀·받은 달이 바뀌면 값이 달라진다 */
+function sNhPoolKey() {
+  return `${sstate.code}|${(sstate.rows || []).length}|${(sstate.nh && sstate.nh.pool ? sstate.nh.pool.length : 0)}|${(sstate.nh && sstate.nh.done ? sstate.nh.done.size : 0)}`;
+}
 function sNhIndex() {
-  const pool = sNhPoolRows();
-  const key = `${sstate.code}|${pool.length}|${(sstate.nh && sstate.nh.pool ? sstate.nh.pool.length : 0)}|${(sstate.nh && sstate.nh.done ? sstate.nh.done.size : 0)}`;
+  const key = sNhPoolKey();
   if (sNhIdxCache && sNhIdxKey === key) return sNhIdxCache;
   sNhIdxKey = key;
-  sNhIdxCache = nhIndex(pool);
+  sNhIdxCache = nhIndex(sNhPoolRows());
   return sNhIdxCache;
 }
 function sNhOf(r) {
   if (!r || r.kind !== "trade" || !sNhOn()) return null;
-  if (r.__nh && r.__nhVer === sNhIdxKey) return r.__nh;
+  const key = sNhPoolKey();
+  if (r.__nh && r.__nhVer === key) return r.__nh;
   r.__nh = nhCalc(sNhIndex(), { id: r.id, name: r.name, area: r.area, amount: r.amount, date: r.date, dong: r.dong });
-  r.__nhVer = sNhIdxKey;
+  r.__nhVer = key;
   return r.__nh;
 }
 function sNhCountNow() {
