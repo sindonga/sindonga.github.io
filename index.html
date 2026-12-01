@@ -2150,28 +2150,84 @@ function drawRankCard(ctx, W, H, dealsIn) {
   const innerX = panelX + innerPadX;
   const innerW = panelW - innerPadX * 2;
 
-  /* 열 너비 */
-  const rankW = Math.round(W * 0.042);
-  const areaW = Math.round(W * 0.090);
-  const dateW2 = Math.round(W * 0.072);
-  const priceW = Math.round(W * 0.184);
-  const tmaxW = Math.round(W * 0.106);
-  const ratioW = Math.round(W * 0.084);
-  const recentW = Math.round(W * 0.064);
-  const nameW = Math.max(120, innerW - (rankW + areaW + dateW2 + priceW + tmaxW + ratioW + recentW));
-  let cx = innerX;
-  const xRank = cx; cx += rankW;
-  const xName = cx; cx += nameW;
-  const xAreaR = cx + areaW; cx += areaW;
-  const xDateR = cx + dateW2; cx += dateW2;
-  const xPriceR = cx + priceW; cx += priceW;
-  const xTmaxR = cx + tmaxW; cx += tmaxW;
-  const xRatioR = cx + ratioW; cx += ratioW;
-  const xRecentR = cx + recentW;
-
+  /* 행 높이 */
   const availH = panelBottomMax - panelTop - headH - Math.round(H * 0.016);
   const rowH = n ? clamp(Math.floor(availH / n), 48, Math.round(H * 0.098)) : 0;
   const panelH = headH + Math.round(H * 0.010) + rowH * n + Math.round(H * 0.008);
+
+  /* 행 글자 크기 (행 높이 기준) */
+  const rs = {
+    name: clamp(Math.round(rowH * 0.255), 15, 31),
+    sub: clamp(Math.round(rowH * 0.150), 9, 17),
+    price: clamp(Math.round(rowH * 0.290), 17, 34),
+    diff: clamp(Math.round(rowH * 0.150), 9, 18),
+    col: clamp(Math.round(rowH * 0.168), 10, 19),
+    rank: clamp(Math.round(rowH * 0.240), 13, 28),
+    area: clamp(Math.round(rowH * 0.215), 12, 24),
+    floor: clamp(Math.round(rowH * 0.175), 9, 19),
+    date: clamp(Math.round(rowH * 0.195), 11, 21),
+    badge: clamp(Math.round(rowH * 0.140), 8, 15)
+  };
+
+  /* 줄마다 쓸 문자열 */
+  const rowV = deals.map(d => {
+    const nh = dealNh(d);
+    const isNew = !!(nh && nh.isNewHigh) || d.badge === "평형신고가";
+    return {
+      nh, isNew,
+      prevMax: nh && nh.prevMax != null ? nh.prevMax : null,
+      price: wonText(d.amount),
+      diff: isNew && nh && nh.diff > 0 ? nhDiffUp(nh.diff) : "",
+      tmax: nh && nh.prevMax != null ? wonText(nh.prevMax) : "-",
+      pct: nh && nh.ratioPct != null ? nhPctText(nh.ratioPct) : "-",
+      recent: nh && nh.compared ? `${nh.recent3mCount}건` : "-",
+      date: d.date ? dateShort(d.date) : "-",
+      area: d.area ? `${Math.round(d.area)}㎡` : "-",
+      floor: String(d.floor || "").trim() ? `${String(d.floor).trim()}층` : ""
+    };
+  });
+
+  /* 열 너비 — 실제 글자 폭을 재서 겹치지 않게 맞춘다 */
+  const gC = Math.round(W * 0.011);
+  const rankW = Math.round(W * 0.040);
+  const mw = (font, arr) => {
+    ctx.save(); ctx.font = font; let w = 0;
+    (arr || []).forEach(t => { w = Math.max(w, ctx.measureText(String(t == null ? "" : t)).width); });
+    ctx.restore();
+    return w;
+  };
+  let colSize = rs.col, priceSize = rs.price, cols = null;
+  for (let guard = 0; guard < 16; guard++) {
+    const fHdr = `700 ${headSize}px ${FONT_SANS}`;
+    const fCol = `600 ${colSize}px ${FONT_SANS}`;
+    const fPrice = `900 ${priceSize}px ${FONT_NUM}`;
+    const fDiff = `800 ${rs.diff}px ${FONT_SANS}`;
+    const fDate = `600 ${rs.date}px ${FONT_SANS}`;
+    const fArea = `800 ${rs.area}px ${FONT_SANS}`;
+    const areaW = Math.max(mw(fHdr, ["면적 · 층"]), mw(fArea, rowV.map(r => r.area))) + gC;
+    const dateW2 = Math.max(mw(fHdr, ["계약일"]), mw(fDate, rowV.map(r => r.date))) + gC;
+    const priceW = Math.max(mw(fHdr, ["거래가"]), mw(fPrice, rowV.map(r => r.price)), mw(fDiff, rowV.map(r => r.diff))) + gC;
+    const tmaxW = Math.max(mw(fHdr, ["타입 최고"]), mw(fCol, rowV.map(r => r.tmax))) + gC;
+    const ratioW = Math.max(mw(fHdr, ["최고가 대비"]), mw(fCol, rowV.map(r => r.pct))) + gC;
+    const recentW = Math.max(mw(fHdr, ["석 달 거래"]), mw(fCol, rowV.map(r => r.recent))) + gC;
+    const nameW = innerW - (rankW + areaW + dateW2 + priceW + tmaxW + ratioW + recentW);
+    cols = { areaW, dateW2, priceW, tmaxW, ratioW, recentW, nameW };
+    if (nameW >= Math.max(140, innerW * 0.20) || (colSize <= 10 && priceSize <= 15)) break;
+    colSize = Math.max(10, colSize - 1);
+    priceSize = Math.max(15, priceSize - 1);
+  }
+  const areaW = cols.areaW, dateW2 = cols.dateW2, priceW = cols.priceW;
+  const tmaxW = cols.tmaxW, ratioW = cols.ratioW, recentW = cols.recentW;
+  const nameW = Math.max(110, cols.nameW);
+  let cx = innerX;
+  const xRank = cx; cx += rankW;
+  const xName = cx; cx += nameW;
+  const xAreaR = cx + areaW - gC; cx += areaW;
+  const xDateR = cx + dateW2 - gC; cx += dateW2;
+  const xPriceR = cx + priceW - gC; cx += priceW;
+  const xTmaxR = cx + tmaxW - gC; cx += tmaxW;
+  const xRatioR = cx + ratioW - gC; cx += ratioW;
+  const xRecentR = cx + recentW - gC;
 
   /* 흰 표 패널 */
   ctx.save();
@@ -2206,27 +2262,16 @@ function drawRankCard(ctx, W, H, dealsIn) {
     return;
   }
 
-  const rs = {
-    name: clamp(Math.round(rowH * 0.255), 15, 31),
-    sub: clamp(Math.round(rowH * 0.150), 9, 17),
-    price: clamp(Math.round(rowH * 0.290), 17, 34),
-    diff: clamp(Math.round(rowH * 0.150), 9, 18),
-    col: clamp(Math.round(rowH * 0.168), 10, 19),
-    rank: clamp(Math.round(rowH * 0.240), 13, 28),
-    area: clamp(Math.round(rowH * 0.215), 12, 24),
-    floor: clamp(Math.round(rowH * 0.175), 9, 19),
-    date: clamp(Math.round(rowH * 0.195), 11, 21),
-    badge: clamp(Math.round(rowH * 0.140), 8, 15)
-  };
   const rowTop = panelTop + Math.round(H * 0.010) + headH;
   const nameMax = nameW - Math.round(W * 0.010);
 
   deals.forEach((d, i) => {
     const top = rowTop + i * rowH;
     const cy = top + rowH / 2;
-    const nh = dealNh(d);
-    const isNew = !!(nh && nh.isNewHigh) || d.badge === "평형신고가";
-    const prevMax = nh && nh.prevMax != null ? nh.prevMax : null;
+    const v = rowV[i];
+    const nh = v.nh;
+    const isNew = v.isNew;
+    const prevMax = v.prevMax;
 
     /* 순위 */
     ctx.textAlign = "left"; ctx.textBaseline = "middle";
@@ -2279,49 +2324,47 @@ function drawRankCard(ctx, W, H, dealsIn) {
 
     /* 면적 · 층 */
     ctx.textAlign = "right";
-    const hasFloor = !!String(d.floor || "").trim();
+    const hasFloor = !!v.floor;
     ctx.font = `800 ${rs.area}px ${FONT_SANS}`;
     ctx.fillStyle = C.ink;
-    ctx.fillText(d.area ? `${Math.round(d.area)}㎡` : "-", xAreaR, cy - (hasFloor ? rs.floor * 0.58 : 0));
+    ctx.fillText(v.area, xAreaR, cy - (hasFloor ? rs.floor * 0.58 : 0));
     if (hasFloor) {
       ctx.font = `500 ${rs.floor}px ${FONT_SANS}`;
       ctx.fillStyle = C.sub;
-      ctx.fillText(`${String(d.floor).trim()}층`, xAreaR, cy + rs.area * 0.64);
+      ctx.fillText(v.floor, xAreaR, cy + rs.area * 0.64);
     }
 
     /* 계약일 */
     ctx.font = `600 ${rs.date}px ${FONT_SANS}`;
     ctx.fillStyle = C.col;
-    ctx.fillText(d.date ? dateShort(d.date) : "-", xDateR, cy);
+    ctx.fillText(v.date, xDateR, cy);
 
     /* 거래가 (+ 상승액) */
-    const pTxt = wonText(d.amount);
-    const pSize = rankPriceFit(ctx, pTxt, rs.price, priceW - Math.round(W * 0.008));
-    ctx.font = `900 ${pSize}px ${FONT_NUM}`;
+    ctx.font = `900 ${priceSize}px ${FONT_NUM}`;
     ctx.fillStyle = C.ink;
     setLetterSpacing(ctx, -0.6);
-    ctx.fillText(pTxt, xPriceR, cy - (isNew ? rs.diff * 0.58 : 0));
+    ctx.fillText(v.price, xPriceR, cy - (isNew ? rs.diff * 0.58 : 0));
     setLetterSpacing(ctx, 0);
-    if (isNew && nh && nh.diff > 0) {
+    if (v.diff) {
       ctx.font = `800 ${rs.diff}px ${FONT_SANS}`;
       ctx.fillStyle = C.up;
-      ctx.fillText(nhDiffUp(nh.diff), xPriceR, cy + pSize * 0.66);
+      ctx.fillText(v.diff, xPriceR, cy + priceSize * 0.66);
     }
 
     /* 타입 최고 */
-    ctx.font = `600 ${rs.col}px ${FONT_SANS}`;
+    ctx.font = `600 ${colSize}px ${FONT_SANS}`;
     ctx.fillStyle = C.col;
-    ctx.fillText(prevMax != null ? wonText(prevMax) : "-", xTmaxR, cy);
+    ctx.fillText(v.tmax, xTmaxR, cy);
 
     /* 최고가 대비 */
-    ctx.font = `800 ${rs.col}px ${FONT_SANS}`;
+    ctx.font = `800 ${colSize}px ${FONT_SANS}`;
     ctx.fillStyle = isNew ? C.up : C.col;
-    ctx.fillText(nh && nh.ratioPct != null ? nhPctText(nh.ratioPct) : "-", xRatioR, cy);
+    ctx.fillText(v.pct, xRatioR, cy);
 
     /* 석 달 거래 */
-    ctx.font = `600 ${rs.col}px ${FONT_SANS}`;
+    ctx.font = `600 ${colSize}px ${FONT_SANS}`;
     ctx.fillStyle = C.col;
-    ctx.fillText(nh && nh.compared ? `${nh.recent3mCount}건` : "-", xRecentR, cy);
+    ctx.fillText(v.recent, xRecentR, cy);
 
     /* 줄 */
     if (i < n - 1) {
