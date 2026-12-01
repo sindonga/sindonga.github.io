@@ -2218,16 +2218,26 @@ function drawRankCard(ctx, W, H, dealsIn) {
   }
   const areaW = cols.areaW, dateW2 = cols.dateW2, priceW = cols.priceW;
   const tmaxW = cols.tmaxW, ratioW = cols.ratioW, recentW = cols.recentW;
+  /* 건수가 적어 단지 칸이 너무 넓어지면 남는 폭을 숫자 열 사이 간격으로 나눈다 */
+  const nameCap = Math.round(innerW * (n <= 3 ? 0.42 : 1));
+  if (cols.nameW > nameCap) {
+    const extra = (cols.nameW - nameCap) / 6;
+    cols.areaW += extra; cols.dateW2 += extra; cols.priceW += extra;
+    cols.tmaxW += extra; cols.ratioW += extra; cols.recentW += extra;
+    cols.nameW = nameCap;
+  }
+  const areaW2 = cols.areaW, dateW3 = cols.dateW2, priceW2 = cols.priceW;
+  const tmaxW2 = cols.tmaxW, ratioW2 = cols.ratioW, recentW2 = cols.recentW;
   const nameW = Math.max(110, cols.nameW);
   let cx = innerX;
   const xRank = cx; cx += rankW;
   const xName = cx; cx += nameW;
-  const xAreaR = cx + areaW - gC; cx += areaW;
-  const xDateR = cx + dateW2 - gC; cx += dateW2;
-  const xPriceR = cx + priceW - gC; cx += priceW;
-  const xTmaxR = cx + tmaxW - gC; cx += tmaxW;
-  const xRatioR = cx + ratioW - gC; cx += ratioW;
-  const xRecentR = cx + recentW - gC;
+  const xAreaR = cx + areaW2 - gC; cx += areaW2;
+  const xDateR = cx + dateW3 - gC; cx += dateW3;
+  const xPriceR = cx + priceW2 - gC; cx += priceW2;
+  const xTmaxR = cx + tmaxW2 - gC; cx += tmaxW2;
+  const xRatioR = cx + ratioW2 - gC; cx += ratioW2;
+  const xRecentR = cx + recentW2 - gC;
 
   /* 흰 표 패널 */
   ctx.save();
