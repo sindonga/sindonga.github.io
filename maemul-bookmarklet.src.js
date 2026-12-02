@@ -1,7 +1,8 @@
 /* 매물안내표 북마클릿 (source) — 네이버 부동산 매물 상세 → 12칸 JSON 클립보드 복사
-   수정 후에는 이 파일을 한 줄로 눌러 index.html의 #mmBm 링크 href 에 넣는다.
-   지원: 구버전 PC(new.land.naver.com) / 신버전(fin.land.naver.com)
-   금액 단위는 만원. 면적 단위가 '㎡'(기본)일 때 정확하다. */
+   수정 후에는 build-bookmarklet.py 로 한 줄로 눌러 index.html의 #mmBm 링크 href 에 넣는다.
+   지원: 구버전 PC(new.land.naver.com) / 신버전(fin.land.naver.com), 거래유형 월세·전세·매매
+   금액 단위는 만원. 면적 단위가 '㎡'(기본)일 때 정확하다.
+   12칸 순서: 단지, 동/층, 금액(보증금·전세금·매매가), 월세, 관리비, 공급㎡, 전용㎡, 구조, 향, 입주, 특징, 비고 */
 javascript:(function () {
   'use strict';
   function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -146,6 +147,16 @@ javascript:(function () {
     };
   }
 
+  /* ---------- 거래유형 판별 ---------- */
+  function dealOf(o) {
+    var t = clean(o.type || '');
+    var pr = clean(o.price || '');
+    if (/매매/.test(t) || /매매/.test(pr)) return '매매';
+    if (/전세/.test(t) || /전세/.test(pr)) return '전세';
+    if (/월세|임대|반전세/.test(t) || /월세/.test(pr)) return '월세';
+    return '월세';
+  }
+
   /* ---------- 12칸으로 ---------- */
   function toRow(o) {
     var m = String(o.name || '').match(/^(.*?)\s*(\d+동|\d+호)$/);
@@ -155,13 +166,21 @@ javascript:(function () {
     var fl = toFloor(fp[0]);
     var tt = clean(String(fp[1] || '').replace(/\(.*?\)/g, ''));
     var dh = (dong ? dong + ' ' : '') + fl + (tt ? ' / ' + tt : '');
+    var deal = dealOf(o);
     var pr = String(o.price || '').split('/');
     var dep = toMan(pr[0]);
     var mraw = pr.length > 1 ? clean(pr[1]) : '';
-    var mon = mraw ? (toMan(mraw) || (/^-/.test(mraw) ? '-' : '0')) : (dep ? '0' : '');
+    var mon = deal === '월세'
+      ? (mraw ? (toMan(mraw) || (/^-/.test(mraw) ? '-' : '0')) : (dep ? '0' : ''))
+      : '0';
     return [cx, clean(dh), dep, mon, o.fee ? toFee(o.fee) : '-', o.sup || '', o.ex || '',
       toStruct(o.st), toDir(o.dir), toMove(o.move), clean(o.feat),
-      (/월세/.test(o.type || '') || !o.type) ? '' : o.type];
+      deal === '월세' ? '' : deal];
+  }
+
+  function comma(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[,\s]/g, ''));
+    return isFinite(n) && n > 0 ? n.toLocaleString('ko-KR') : String(v == null || v === '' ? '-' : v);
   }
 
   var panel = document.querySelector('.detail_contents.is-article');
@@ -172,9 +191,15 @@ javascript:(function () {
     return;
   }
   var row = toRow(o);
+  var deal = row[11] || '월세';
   var json = JSON.stringify([row]);
-  var head = '✅ 매물 1건 복사 완료 (' + (o.type || '') + ')\n' + row[0] + ' ' + row[1] + '\n' +
-    '보증금 ' + (row[2] || '-') + ' / 월세 ' + (row[3] || '-') + ' (만원)\n\n' +
+  var line = deal === '월세'
+    ? '보증금 ' + comma(row[2]) + ' / 월세 ' + comma(row[3]) + ' (만원)'
+    : (row[2]
+      ? (deal === '매매' ? '매매가 ' : '전세금 ') + comma(row[2]) + '만원'
+      : '금액을 읽지 못했습니다. 12칸에서 직접 채워 주세요');
+  var head = '✅ 매물 1건 복사 완료 (' + deal + ')\n' + row[0] + ' ' + row[1] + '\n' +
+    line + '\n\n' +
     '신동아 도구함 → 📋 매물안내표 에서 [붙여넣기로 불러오기] 를 누르고 붙여넣으세요.';
   function fallback() { window.prompt('자동 복사가 막혔습니다. 아래 내용을 복사하세요.', json); }
   try {
