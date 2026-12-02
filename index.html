@@ -562,11 +562,12 @@
   #view-maemul a.mm-bm-link{cursor:grab; text-decoration:none}
   #view-maemul .mm-wrap{overflow-x:auto; margin-top:16px; padding:0 0 14px}
   #view-maemul #mmSheet{width:277mm; min-height:190mm; margin:0 auto; background:#fff; color:#1C2430; padding:12mm 11mm 9mm; box-shadow:0 1px 8px rgba(0,0,0,.14); font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-  #mmSheet header{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--mm-navy); padding-bottom:6px}
-  #mmSheet h2{margin:0; font-size:26px; color:var(--mm-navy); letter-spacing:-.5px; line-height:1.25}
+  #mmSheet header{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; border-bottom:3px solid var(--mm-navy); padding-bottom:6px}
+  #mmSheet h2{margin:0; min-width:0; font-size:26px; color:var(--mm-navy); letter-spacing:-.5px; line-height:1.25}
   #mmSheet h2 small{font-size:15px; color:#556; font-weight:500; margin-left:8px}
-  #mmSheet .mm-office{text-align:right; font-size:13px; line-height:1.5}
-  #mmSheet .mm-office b{font-size:15px}
+  #mmSheet .mm-office{flex:none; text-align:right; font-size:13px; line-height:1.45}
+  #mmSheet .mm-office b{font-size:22.5px; line-height:1.3}
+  #mmSheet .mm-office .mm-tel{display:inline-block; font-size:19.5px; font-weight:700; line-height:1.3; white-space:nowrap}
   #mmSheet .mm-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:11px}
   #mmSheet .mm-card{border:1px solid var(--mm-line); border-top:5px solid var(--mm-navy); border-radius:7px; padding:9px 11px; background:#fff; break-inside:avoid; position:relative}
   #mmSheet .mm-no{position:absolute; top:8px; right:10px; font-size:12px; color:#8A94A3; font-weight:700}
@@ -1524,7 +1525,7 @@
     }).join("");
     var cntHead = (m !== "auto" ? esc(m) + " · " : "") + "총 " + rows.length + "건";
     el.innerHTML = "<header><h2>" + esc(title) + "<small>" + cntHead + "</small></h2>" +
-      '<div class="mm-office"><b>' + esc(office) + "</b><br>☎ " + esc(tel) + "<br>" + esc(date) + " 확인 기준</div></header>" +
+      '<div class="mm-office"><b>' + esc(office) + '</b><br><span class="mm-tel">☎ ' + esc(tel) + "</span><br>" + esc(date) + " 확인 기준</div></header>" +
       (rows.length ? '<div class="mm-grid">' + cards + "</div>" : '<div class="mm-empty">매물을 추가하면 여기에 카드가 그려집니다.</div>') +
       '<div class="mm-foot">* 위 내용은 ' + esc(date) + " 확인 기준이며, 조건은 집주인 사정에 따라 변동될 수 있습니다. 자세한 사항은 전화 주세요. (" + esc(tel) + ")</div>";
     var cnt = $("mmCnt");
