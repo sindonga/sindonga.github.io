@@ -1257,6 +1257,7 @@
       <button class="btn sm ghost" id="mmImport" type="button">붙여넣기로 불러오기</button>
       <button class="btn sm ghost mm-danger" id="mmClear" type="button" title="등록된 매물을 모두 지웁니다">전체 삭제</button>
       <button class="btn sm primary" id="mmPng" type="button">이미지(PNG) 저장</button>
+      <button class="btn sm primary" id="mmCopy" type="button" title="안내표 이미지를 클립보드에 복사해 카톡·문서에 Ctrl+V로 붙여넣습니다">이미지 복사</button>
       <button class="btn sm primary" id="mmPrint" type="button">인쇄 (A4 1페이지)</button>
     </div>
     <div class="mm-bm">
@@ -1608,6 +1609,47 @@
     });
   }
 
+  /* ---------- 이미지 복사(클립보드) ----------
+     PNG 저장과 같은 html2canvas 렌더링 결과를 ClipboardItem으로 복사합니다.
+     window.isSecureContext(https·localhost)에서만 동작하고, 막히면 안내 후 PNG 저장을 권합니다. */
+  function copyImage() {
+    var btn = $("mmCopy");
+    var label = btn.textContent;
+    function restore() { btn.disabled = false; btn.textContent = label; }
+    function guide(msg) {
+      toast(msg);
+      restore();
+    }
+    var hint = "[이미지(PNG) 저장]을 이용해 주세요";
+    if (!navigator.clipboard || !navigator.clipboard.write || !window.ClipboardItem) {
+      guide("이 브라우저는 이미지 복사를 지원하지 않습니다. " + hint);
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "복사 중…";
+    sheet();
+    loadH2C().then(function (h2c) {
+      return h2c($("mmSheet"), { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+    }).then(function (canvas) {
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) {
+          if (!blob) { reject(new Error("toBlob failed")); return; }
+          try { resolve(new ClipboardItem({ "image/png": blob })); }
+          catch (e) { reject(e); }
+        }, "image/png");
+      });
+    }).then(function (item) {
+      return navigator.clipboard.write([item]);
+    }).then(function () {
+      toast("이미지를 클립보드에 복사했습니다 (Ctrl+V로 붙여넣기)");
+      restore();
+    }).catch(function (err) {
+      var why = (err && err.name === "NotAllowedError") ? "브라우저가 클립보드 사용을 막았습니다. " : "이미지를 클립보드에 복사하지 못했습니다. ";
+      guide(why + hint);
+      try { console.warn("[maemul] image copy failed:", err); } catch (e) {}
+    });
+  }
+
   /* ---------- 이벤트 ---------- */
   function bind() {
     if (bound) return;
@@ -1673,6 +1715,8 @@
     });
     $("mmPrint").addEventListener("click", function () { sheet(); window.print(); });
     $("mmPng").addEventListener("click", savePng);
+    var copyBtn = $("mmCopy");
+    if (copyBtn) copyBtn.addEventListener("click", copyImage);
   }
 
   /* ---------- 시작 ---------- */
