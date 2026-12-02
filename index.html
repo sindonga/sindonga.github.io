@@ -525,6 +525,71 @@
     .card-h .topbar-sp{display:none}
     .tabs{margin:0 12px}
   }
+  /* ============================ 📋 매물안내표 ============================ */
+  #view-maemul{--mm-navy:#1F3A5F; --mm-line:#D8DEE7}
+  #view-maemul .mm-app{max-width:1500px; margin:0 auto; padding:18px 20px 44px}
+  #view-maemul .mm-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+  #view-maemul .mm-bar h1{font-size:17px; margin:0 auto 0 0; color:var(--mm-navy); letter-spacing:-.3px; font-weight:800}
+  #view-maemul .mm-meta{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12.5px; margin-bottom:12px}
+  #view-maemul .mm-meta label{display:flex; gap:6px; align-items:center; font-weight:700; color:var(--muted)}
+  #view-maemul .mm-meta input{border:1px solid var(--mm-line); border-radius:8px; padding:6px 9px; font-size:12.5px; font-weight:600; color:var(--ink); background:#fff; min-width:104px; width:auto}
+  #view-maemul .mm-meta input:focus{outline:none; border-color:#9DBBFB; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  #view-maemul .mm-editor{background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow-x:auto}
+  #view-maemul table.mm-ed{border-collapse:collapse; width:100%; min-width:1120px; font-size:12.5px}
+  #view-maemul table.mm-ed th,#view-maemul table.mm-ed td{border-bottom:1px solid #EEF1F6; padding:2px 3px; text-align:left}
+  #view-maemul table.mm-ed th{background:#F7F9FC; color:#475569; font-size:11.5px; font-weight:800; padding:8px 6px; white-space:nowrap}
+  #view-maemul table.mm-ed tbody tr:last-child td{border-bottom:0}
+  #view-maemul table.mm-ed input{width:100%; min-width:52px; border:0; background:transparent; padding:7px 5px; border-radius:6px; font-size:12.5px}
+  #view-maemul table.mm-ed input:focus{outline:none; background:#F7FAFF; box-shadow:0 0 0 2px rgba(37,99,235,.16)}
+  #view-maemul table.mm-ed td.mm-x{width:46px; text-align:center}
+  #view-maemul .mm-del{border:0; background:transparent; color:#B42318; font-weight:800; font-size:11.5px; padding:6px; border-radius:6px; cursor:pointer}
+  #view-maemul .mm-del:hover{background:#FEF2F2}
+  #view-maemul .mm-hint{font-size:11.5px; color:var(--muted); line-height:1.55; margin:9px 2px 0}
+  #view-maemul .mm-hint.warn{color:#B42318; font-weight:800}
+  #view-maemul .mm-hint.warn:empty{display:none}
+  #view-maemul .mm-scroll-note{display:none}
+  #view-maemul .mm-wrap{overflow-x:auto; margin-top:16px; padding:0 0 14px}
+  #view-maemul #mmSheet{width:277mm; min-height:190mm; margin:0 auto; background:#fff; color:#1C2430; padding:12mm 11mm 9mm; box-shadow:0 1px 8px rgba(0,0,0,.14); font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  #mmSheet header{display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--mm-navy); padding-bottom:6px}
+  #mmSheet h2{margin:0; font-size:26px; color:var(--mm-navy); letter-spacing:-.5px; line-height:1.25}
+  #mmSheet h2 small{font-size:15px; color:#556; font-weight:500; margin-left:8px}
+  #mmSheet .mm-office{text-align:right; font-size:13px; line-height:1.5}
+  #mmSheet .mm-office b{font-size:15px}
+  #mmSheet .mm-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:11px}
+  #mmSheet .mm-card{border:1px solid var(--mm-line); border-top:5px solid var(--mm-navy); border-radius:7px; padding:9px 11px; background:#fff; break-inside:avoid; position:relative}
+  #mmSheet .mm-no{position:absolute; top:8px; right:10px; font-size:12px; color:#8A94A3; font-weight:700}
+  #mmSheet .mm-cx{font-size:15px; font-weight:700; color:var(--mm-navy); padding-right:24px; line-height:1.3}
+  #mmSheet .mm-dh{font-size:12.5px; color:#556; margin-top:1px}
+  #mmSheet .mm-pr{margin:7px 0 6px; padding:6px 8px; background:#EEF3FA; border-radius:5px; font-size:20px; font-weight:800; color:var(--mm-navy); letter-spacing:-.5px}
+  #mmSheet .mm-pr small{font-size:11px; font-weight:500; color:#556; margin-left:5px; letter-spacing:0}
+  #mmSheet .mm-card dl{margin:0; display:grid; grid-template-columns:62px 1fr; row-gap:2px; font-size:12.5px}
+  #mmSheet .mm-card dt{color:#7A8594}
+  #mmSheet .mm-card dd{margin:0; font-weight:500}
+  #mmSheet .mm-ft{margin-top:6px; padding-top:5px; border-top:1px dashed var(--mm-line); font-size:12.5px; line-height:1.4}
+  #mmSheet .mm-warn{display:block; margin-top:3px; color:#B42318; font-weight:700}
+  #mmSheet .mm-foot{margin-top:10px; padding-top:6px; border-top:1px solid var(--mm-line); font-size:11.5px; color:#667; line-height:1.5}
+  #mmSheet .mm-empty{padding:24px 0; text-align:center; color:#8A94A3; font-size:13px}
+  @media (max-width:720px){
+    #view-maemul .mm-app{padding:14px 12px 30px}
+    #view-maemul .mm-scroll-note{display:block}
+  }
+  /* 인쇄: 매물안내표 화면일 때만 상단·편집 UI를 감추고 시트만 A4 가로 1페이지로 */
+  @media print{
+    @page{size:A4 landscape; margin:0}
+    body.mm-on{background:#fff}
+    body.mm-on > header.appbar,
+    body.mm-on > .view:not(#view-maemul),
+    body.mm-on > .toast,
+    body.mm-on #keyModal,
+    body.mm-on #view-maemul .mm-bar,
+    body.mm-on #view-maemul .mm-meta,
+    body.mm-on #view-maemul .mm-editor,
+    body.mm-on #view-maemul .mm-hint{display:none !important}
+    body.mm-on #view-maemul .mm-app{max-width:none; margin:0; padding:0}
+    body.mm-on #view-maemul .mm-wrap{overflow:visible; margin:0; padding:0}
+    body.mm-on #view-maemul #mmSheet{box-shadow:none; width:297mm; height:209mm; min-height:0; margin:0; padding:12mm 11mm 9mm; overflow:hidden}
+    body.mm-on #view-maemul #mmSheet .mm-grid{gap:7px}
+  }
 </style>
 </head>
 <body>
@@ -542,6 +607,7 @@
     <nav class="nav" role="tablist" aria-label="도구 전환">
       <button class="navbtn" role="tab" data-view="cardmaker" aria-selected="true">📊 실거래가 카드 생성기</button>
       <button class="navbtn" role="tab" data-view="search" aria-selected="false">🔍 실거래 조회</button>
+      <button class="navbtn" role="tab" data-view="maemul" aria-selected="false">📋 매물안내표</button>
       <button class="navbtn" role="tab" data-view="coming" aria-selected="false">➕ 준비 중인 도구<span class="soon">예정</span></button>
     </nav>
     <button class="keybtn off" id="btnKeyOpen" title="공공데이터포털 인증키를 저장합니다"><span class="dot"></span><span class="kb-txt" id="keyBtnLabel">🔑 API 키 설정</span></button>
@@ -1161,9 +1227,38 @@
           <div class="coming-item"><b>🏠 임장 노트</b><span class="mini">준비 중</span></div>
           <div class="coming-item"><b>✍️ 전자계약 체크리스트</b><span class="mini">준비 중</span></div>
         </div>
-        <p class="note" style="margin-top:14px">지금 쓰는 도구: <b>📊 실거래가 카드 생성기</b> — 국토교통부 실거래가로 카톡·블로그용 카드 이미지와 글을 만듭니다. · <b>🔍 실거래 조회</b> — 매매·전월세를 동별·평형별로 조회합니다(조회 결과에서 골라 바로 카드로).</p>
+        <p class="note" style="margin-top:14px">지금 쓰는 도구: <b>📊 실거래가 카드 생성기</b> — 국토교통부 실거래가로 카톡·블로그용 카드 이미지와 글을 만듭니다. · <b>🔍 실거래 조회</b> — 매매·전월세를 동별·평형별로 조회합니다(조회 결과에서 골라 바로 카드로). · <b>📋 매물안내표</b> — 매물 목록을 3열 카드로 정리해 PNG·A4 인쇄로 뽑습니다.</p>
       </div>
     </div>
+  </div>
+</main>
+
+<main class="view" id="view-maemul">
+  <div class="mm-app">
+    <div class="mm-bar">
+      <h1>📋 매물안내표 만들기</h1>
+      <button class="btn sm ghost" id="mmAdd" type="button">+ 매물 추가</button>
+      <button class="btn sm ghost" id="mmSample" type="button">예시 5건 불러오기</button>
+      <button class="btn sm ghost" id="mmImport" type="button">붙여넣기로 불러오기</button>
+      <button class="btn sm primary" id="mmPng" type="button">이미지(PNG) 저장</button>
+      <button class="btn sm primary" id="mmPrint" type="button">인쇄 (A4 1페이지)</button>
+    </div>
+    <div class="mm-meta">
+      <label>제목 <input id="mmTitle" value="월세 매물 안내" autocomplete="off" spellcheck="false"></label>
+      <label>확인 기준일 <input id="mmDate" value="2026년 12월 2일" autocomplete="off"></label>
+      <label>사무소 <input id="mmOffice" value="신동아공인중개사사무소" autocomplete="off"></label>
+      <label>전화 <input id="mmTel" value="031-388-7788" autocomplete="off" inputmode="tel"></label>
+    </div>
+    <div class="mm-editor">
+      <table class="mm-ed" id="mmEd">
+        <thead><tr><th>단지</th><th>동/층</th><th>보증금</th><th>월세</th><th>관리비</th><th>공급㎡</th><th>전용㎡</th><th>구조</th><th>향</th><th>입주</th><th>특징</th><th>비고(강조)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="mm-hint warn" id="mmCnt"></div>
+    <div class="mm-hint">금액은 만원 단위 숫자로 입력(예 6000). 관리비는 21만/없으면 -. 입력 내용은 이 브라우저에 자동 저장됩니다. 매물번호·개인정보는 넣지 마세요.</div>
+    <div class="mm-hint mm-scroll-note">📱 표와 미리보기는 옆으로 밀어서 볼 수 있습니다.</div>
+    <div class="mm-wrap"><div id="mmSheet"></div></div>
   </div>
 </main>
 
@@ -1194,6 +1289,241 @@
     </div>
   </div>
 </div>
+
+<script>
+/* ============================ 📋 매물안내표 ============================
+   매물 목록 → 3열 카드 안내표(미리보기·PNG·A4 인쇄).
+   기존 탭과 섞이지 않도록 id는 mm*, 클래스는 .mm-*, 함수는 이 IIFE 안에만 둡니다. */
+(function () {
+  "use strict";
+  var KEY = "sindonga.maemul.v1";
+  var COLS = 12;
+  var META = ["mmTitle", "mmDate", "mmOffice", "mmTel"];
+  var HEADS = ["단지", "동/층", "보증금", "월세", "관리비", "공급㎡", "전용㎡", "구조", "향", "입주", "특징", "비고"];
+  var SAMPLE = [
+    ["관악(성원)", "307동 저층 / 15층", "6000", "130", "21만", "69.88", "49.68", "방2, 욕실1", "남동", "2027년 1월 하순(협의)", "올수리", ""],
+    ["관악(동성·현대·청구)", "112동 7층 / 10층", "11000", "110", "25만", "88.15", "71.17", "방3, 욕실1", "남서", "2027년 1월 19일", "내부 전체 도배", ""],
+    ["은하수(벽산)", "209동 3층 / 17층", "5000", "150", "20.4만", "69.61", "55.65", "방2, 욕실1", "남동", "2027년 2월 10일(협의)", "깨끗함, 초·중·고 인근", "보증금 조정 안 됨"],
+    ["관악(동성·현대·청구)", "127동 11층 / 15층", "5000", "180", "-", "76.7", "59.4", "방3, 욕실1", "남동", "2027년 2월 하순(협의)", "샤시 포함 특올수리, 로얄층, 전망 좋음", ""],
+    ["은하수(청구)", "107동 중층 / 23층", "4000", "160", "20만", "76.87", "55.44", "방2, 욕실1", "남서", "즉시 입주", "샤시 포함 올수리, 융자 없음", ""]
+  ];
+
+  var rows = [];
+  var ready = false;
+  var bound = false;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function fmt(v) {
+    var t = String(v == null ? "" : v).replace(/[,\s]/g, "");
+    return /^\d+$/.test(t) ? Number(t).toLocaleString("ko-KR") : esc(v);
+  }
+  function pad12(a) {
+    a = Array.isArray(a) ? a.slice(0, COLS) : [];
+    while (a.length < COLS) a.push("");
+    return a.map(function (x) { return x == null ? "" : String(x); });
+  }
+
+  /* ---------- 저장/불러오기 (이 브라우저에만) ---------- */
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(rows));
+      localStorage.setItem(KEY + ".m", JSON.stringify(META.map(function (id) {
+        var el = $(id); return el ? el.value : "";
+      })));
+    } catch (e) {}
+  }
+  function load() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (Array.isArray(saved) && saved.length) rows = saved.map(pad12);
+    else rows = SAMPLE.map(function (r) { return r.slice(); });
+    var m = null;
+    try { m = JSON.parse(localStorage.getItem(KEY + ".m") || "null"); } catch (e) {}
+    if (Array.isArray(m)) {
+      META.forEach(function (id, k) {
+        var el = $(id);
+        if (el && typeof m[k] === "string") el.value = m[k];
+      });
+    }
+  }
+
+  /* ---------- 편집 표 ---------- */
+  function editor() {
+    var tb = $("mmEd").tBodies[0];
+    tb.innerHTML = rows.map(function (r, i) {
+      return "<tr>" + r.map(function (v, j) {
+        return '<td><input data-mi="' + i + '" data-mj="' + j + '" value="' + esc(v) + '" aria-label="' + esc(HEADS[j] || "") + '"></td>';
+      }).join("") + '<td class="mm-x"><button type="button" class="mm-del" data-mdel="' + i + '">삭제</button></td></tr>';
+    }).join("");
+  }
+
+  /* ---------- 미리보기 시트 ---------- */
+  function sheet() {
+    var el = $("mmSheet");
+    if (!el) return;
+    var title = $("mmTitle").value, date = $("mmDate").value, office = $("mmOffice").value, tel = $("mmTel").value;
+    var cards = rows.map(function (r, i) {
+      var cx = r[0], dh = r[1], dep = r[2], mon = r[3], mf = r[4], sp = r[5], ex = r[6];
+      var st = r[7], dir = r[8], mv = r[9], ft = r[10], nt = r[11];
+      return '<div class="mm-card"><span class="mm-no">' + (i + 1) + "</span>" +
+        '<div class="mm-cx">' + esc(cx) + "</div>" +
+        '<div class="mm-dh">' + esc(dh) + "</div>" +
+        '<div class="mm-pr">' + fmt(dep) + " / " + fmt(mon) + "<small>보증금 / 월세 (만원)</small></div>" +
+        "<dl><dt>관리비</dt><dd>" + (esc(mf) || "-") + "</dd>" +
+        "<dt>면적</dt><dd>공급 " + esc(sp) + " / 전용 " + esc(ex) + "㎡</dd>" +
+        "<dt>구조</dt><dd>" + esc(st) + "</dd>" +
+        "<dt>향</dt><dd>" + esc(dir) + "</dd>" +
+        "<dt>입주</dt><dd>" + esc(mv) + "</dd></dl>" +
+        ((ft || nt) ? '<div class="mm-ft">' + esc(ft) + (nt ? '<span class="mm-warn">※ ' + esc(nt) + "</span>" : "") + "</div>" : "") +
+        "</div>";
+    }).join("");
+    el.innerHTML = "<header><h2>" + esc(title) + "<small>총 " + rows.length + "건</small></h2>" +
+      '<div class="mm-office"><b>' + esc(office) + "</b><br>☎ " + esc(tel) + "<br>" + esc(date) + " 확인 기준</div></header>" +
+      (rows.length ? '<div class="mm-grid">' + cards + "</div>" : '<div class="mm-empty">매물을 추가하면 여기에 카드가 그려집니다.</div>') +
+      '<div class="mm-foot">* 위 내용은 ' + esc(date) + " 확인 기준이며, 조건은 집주인 사정에 따라 변동될 수 있습니다. 자세한 사항은 전화 주세요. (" + esc(tel) + ")</div>";
+    var cnt = $("mmCnt");
+    if (cnt) cnt.textContent = rows.length > 6 ? "⚠ 7건 이상이면 A4 1페이지를 넘을 수 있어요(6건까지 권장)" : "";
+  }
+
+  function all() { save(); sheet(); }
+
+  /* ---------- 붙여넣기 ---------- */
+  function doImport() {
+    var t = prompt("매물 JSON 또는 탭/쉼표 구분 줄(단지, 동/층, 보증금, 월세, 관리비, 공급, 전용, 구조, 향, 입주, 특징, 비고)을 붙여넣으세요.\n기존 목록에 추가됩니다.");
+    if (!t) return;
+    var text = t.trim();
+    var added = 0;
+    if (text.charAt(0) === "[") {
+      try {
+        var j = JSON.parse(text);
+        if (Array.isArray(j)) {
+          j.forEach(function (r) {
+            if (Array.isArray(r)) { rows.push(pad12(r)); added++; }
+          });
+        }
+      } catch (e) { added = 0; }
+    }
+    if (!added) {
+      text.split(/\r?\n/).forEach(function (line) {
+        if (!line.trim()) return;
+        var cells = line.indexOf("\t") >= 0 ? line.split("\t") : line.split(",");
+        cells = cells.map(function (x) { return x.trim().replace(/^"(.*)"$/, "$1"); });
+        while (cells.length < COLS) cells.push("");
+        rows.push(cells.slice(0, COLS));
+        added++;
+      });
+    }
+    editor(); all();
+    if (added) toast("매물 " + added + "건을 불러왔습니다");
+    else toast("읽을 수 있는 줄이 없습니다");
+  }
+
+  /* ---------- PNG 저장 (html2canvas는 누를 때 한 번만 불러옴) ---------- */
+  var h2cPromise = null;
+  function loadH2C() {
+    if (window.html2canvas) return Promise.resolve(window.html2canvas);
+    if (h2cPromise) return h2cPromise;
+    h2cPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+      s.async = true;
+      s.onload = function () {
+        if (window.html2canvas) resolve(window.html2canvas);
+        else { h2cPromise = null; reject(new Error("html2canvas missing")); }
+      };
+      s.onerror = function () { h2cPromise = null; reject(new Error("html2canvas load failed")); };
+      document.head.appendChild(s);
+    });
+    return h2cPromise;
+  }
+  function savePng() {
+    var btn = $("mmPng");
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "이미지 만드는 중…";
+    sheet();
+    loadH2C().then(function (h2c) {
+      return h2c($("mmSheet"), { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+    }).then(function (canvas) {
+      var d = new Date();
+      var name = "매물안내표_" + d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + ".png";
+      var a = document.createElement("a");
+      a.download = name;
+      a.href = canvas.toDataURL("image/png");
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("PNG를 저장했습니다");
+    }).catch(function (err) {
+      alert("이미지 저장 모듈을 불러오지 못했습니다. [인쇄 (A4 1페이지)] → PDF 저장을 이용해 주세요.");
+      try { console.error("[maemul] png save failed:", err); } catch (e) {}
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = label;
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    if (bound) return;
+    bound = true;
+    var ed = $("mmEd");
+    ed.addEventListener("input", function (e) {
+      var t = e.target;
+      if (!t || t.dataset == null || t.dataset.mi == null) return;
+      rows[Number(t.dataset.mi)][Number(t.dataset.mj)] = t.value;
+      all();
+    });
+    ed.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-mdel]") : null;
+      if (!b) return;
+      rows.splice(Number(b.dataset.mdel), 1);
+      editor(); all();
+    });
+    META.forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("input", function () { save(); sheet(); });
+    });
+    $("mmAdd").addEventListener("click", function () {
+      rows.push(pad12([]));
+      editor(); all();
+      var tb = $("mmEd").tBodies[0];
+      var last = tb.lastElementChild;
+      if (last) { var inp = last.querySelector("input"); if (inp) inp.focus(); }
+    });
+    $("mmSample").addEventListener("click", function () {
+      if (rows.length && !confirm("현재 내용을 지우고 예시 5건을 불러올까요?")) return;
+      rows = SAMPLE.map(function (r) { return r.slice(); });
+      editor(); all();
+    });
+    $("mmImport").addEventListener("click", doImport);
+    $("mmPrint").addEventListener("click", function () { sheet(); window.print(); });
+    $("mmPng").addEventListener("click", savePng);
+  }
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    if (ready || !$("mmSheet")) return;
+    ready = true;
+    load();
+    bind();
+    editor();
+    sheet();
+    window.__mm = {
+      rows: function () { return rows.map(function (r) { return r.slice(); }); },
+      render: function () { save(); sheet(); },
+      print: function () { sheet(); window.print(); },
+      ready: function () { return ready; }
+    };
+  }
+  window.__mmInit = init;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 
 <script>
 "use strict";
@@ -5386,13 +5716,15 @@ function switchView(name) {
     if (api && !api.hidden) sRender();
     else aOnShow();
   }
+  document.body.classList.toggle("mm-on", name === "maemul");
+  if (name === "maemul" && window.__mm) window.__mm.render();
   syncRouteFromUI();
 }
 
 /* ============================ 전용 주소 라우팅 (?tab= · #) ============================
-   ?tab=card | asil | molit  (또는 #card | #asil | #molit) 로 바로 진입합니다.
+   ?tab=card | asil | molit | maemul  (또는 #card | #asil | #molit | #maemul) 로 바로 진입합니다.
    탭·조회 방식을 직접 바꾸면 주소를 replaceState 로 맞춰 북마크·공유가 되게 합니다. */
-const ROUTE_TABS = ["card", "asil", "molit"];
+const ROUTE_TABS = ["card", "asil", "molit", "maemul"];
 let routeReady = false;   // 첫 진입(주소 해석) 중에는 주소를 건드리지 않습니다
 
 function readRouteTab() {
@@ -5414,6 +5746,7 @@ function currentRouteTab() {
   const v = document.querySelector(".view.on");
   if (!v) return "";
   if (v.id === "view-cardmaker") return "card";
+  if (v.id === "view-maemul") return "maemul";
   if (v.id !== "view-search") return "";   // 준비 중 화면은 주소를 바꾸지 않습니다
   const b = document.querySelector('#sMode button[aria-pressed="true"]');
   return (b && b.dataset.mode === "api") ? "molit" : "asil";
@@ -5436,6 +5769,8 @@ function applyRoute(tab) {
   if (tab === "asil" || tab === "molit") {
     aSetMode(tab === "asil" ? "asil" : "api");
     switchView("search");
+  } else if (tab === "maemul") {
+    switchView("maemul");
   } else {
     switchView("cardmaker");
   }
@@ -5531,6 +5866,7 @@ function init() {
   syncInputsFromState();
   sInit();
   aInit();
+  if (window.__mmInit) { try { window.__mmInit(); } catch (e) { console.error(e); } }
   renderSavedFilters();
   if (!state.deals.length) loadSample();
   else refresh();
