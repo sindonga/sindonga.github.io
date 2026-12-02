@@ -530,6 +530,8 @@
   #view-maemul .mm-app{max-width:1500px; margin:0 auto; padding:18px 20px 44px}
   #view-maemul .mm-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
   #view-maemul .mm-bar h1{font-size:17px; margin:0 auto 0 0; color:var(--mm-navy); letter-spacing:-.3px; font-weight:800}
+  #view-maemul .mm-bar .btn.mm-danger{background:#fff; border:1px solid #E7B4B4; color:#B42318}
+  #view-maemul .mm-bar .btn.mm-danger:hover{background:#FEF3F2; border-color:#F09A93; color:#912018}
   #view-maemul .mm-meta{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12.5px; margin-bottom:12px}
   #view-maemul .mm-meta label{display:flex; gap:6px; align-items:center; font-weight:700; color:var(--muted); white-space:nowrap}
   #view-maemul .mm-meta input{border:1px solid var(--mm-line); border-radius:8px; padding:6px 9px; font-size:12.5px; font-weight:600; color:var(--ink); background:#fff; min-width:104px; width:auto}
@@ -1252,6 +1254,7 @@
       <button class="btn sm ghost" id="mmAdd" type="button">+ 매물 추가</button>
       <button class="btn sm ghost" id="mmSample" type="button">예시 5건 불러오기</button>
       <button class="btn sm ghost" id="mmImport" type="button">붙여넣기로 불러오기</button>
+      <button class="btn sm ghost mm-danger" id="mmClear" type="button" title="등록된 매물을 모두 지웁니다">전체 삭제</button>
       <button class="btn sm primary" id="mmPng" type="button">이미지(PNG) 저장</button>
       <button class="btn sm primary" id="mmPrint" type="button">인쇄 (A4 1페이지)</button>
     </div>
@@ -1457,8 +1460,9 @@
   function load() {
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
-    if (Array.isArray(saved) && saved.length) rows = saved.map(pad12);
-    else rows = SAMPLE.map(function (r) { return r.slice(); });
+    /* 저장된 매물이 없거나 비어 있으면 예시 없이 빈 목록으로 시작한다. */
+    if (Array.isArray(saved)) rows = saved.map(pad12);
+    else rows = [];
     var m = null;
     try { m = JSON.parse(localStorage.getItem(KEY + ".m") || "null"); } catch (e) {}
     if (Array.isArray(m)) {
@@ -1645,6 +1649,13 @@
       editor(); all();
     });
     $("mmImport").addEventListener("click", doImport);
+    $("mmClear").addEventListener("click", function () {
+      if (!rows.length) { toast("지울 매물이 없습니다"); return; }
+      if (!confirm("등록된 매물을 모두 지울까요?")) return;
+      rows = [];
+      editor(); all();
+      toast("등록된 매물을 모두 지웠습니다");
+    });
     var bm = $("mmBm");
     if (bm) bm.addEventListener("click", function (e) {
       e.preventDefault();
