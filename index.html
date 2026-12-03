@@ -714,6 +714,9 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ct-item-row{display:flex; align-items:center; gap:6px}
 .ct-item-row input[type=text]{flex:1; min-width:0; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:12.5px}
 .ct-item-row .ct-btn.mini{padding:4px 7px}
+.ct-item-row .ct-btn.mv{flex:none; width:22px; height:24px; padding:0; line-height:1; font-size:9.5px; color:#94A3B8}
+.ct-item-row .ct-btn.mv:hover:not(:disabled){color:#1D4ED8; border-color:#BFD5FE; background:#F7FAFF}
+.ct-item-row .ct-btn.mv:disabled{opacity:.25; cursor:default}
 .ct-items .add{align-self:flex-start; margin-top:2px}
 
 /* ---------- 📋 챙길 것 템플릿 ---------- */
@@ -739,6 +742,9 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ct-tpl-card-h .ct-stg-btn{flex:none}
 .ct-tpl-items{display:flex; flex-direction:column; gap:5px}
 .ct-tpl-items .ct-btn{align-self:flex-start; margin-top:2px}
+.ct-tpl-apply{display:flex; align-items:center; gap:7px; flex-wrap:wrap; border:1px solid #DBEAFE; background:#F5F9FF; border-radius:10px; padding:9px 11px; margin-bottom:10px; font-size:12.5px; font-weight:800; color:#1E3A8A; cursor:pointer; line-height:1.4}
+.ct-tpl-apply input{width:16px; height:16px; margin:0; accent-color:#2563EB; flex:none; cursor:pointer}
+.ct-tpl-apply .ct-hint{font-weight:600; color:#64748B}
 .ct-tpl-pick{display:block; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:11px; padding:10px 12px; cursor:pointer; font-family:inherit}
 .ct-tpl-pick:hover{border-color:#BFD5FE; background:#F7FAFF}
 .ct-tpl-pick b{display:block; font-size:13px; color:#0F172A}
@@ -1603,6 +1609,11 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
             <span class="sp"></span>
             <button class="ct-btn mini" id="ctTplPickClose">닫기</button>
           </div>
+          <label class="ct-tpl-apply" id="ctTplApplyWrap" title="체크하면 고른 템플릿의 이름이 이 단계의 제목으로 들어갑니다">
+            <input type="checkbox" id="ctTplNameApply">
+            <span>템플릿 이름을 단계 제목에도 적용</span>
+            <span class="ct-hint" id="ctTplNameCur"></span>
+          </label>
           <div class="ct-tpl-list" id="ctTplPickList"></div>
         </div>
       </div>
@@ -6848,12 +6859,14 @@ document.addEventListener("DOMContentLoaded", init);
     box.innerHTML = tplDraft.map((t, i) => `
       <div class="ct-tpl-card" data-ti="${i}">
         <div class="ct-tpl-card-h">
+          <button type="button" class="ct-stg-btn" data-tplup="${i}" title="이 템플릿을 위로" ${i === 0 ? "disabled" : ""}>▲</button>
+          <button type="button" class="ct-stg-btn" data-tpldown="${i}" title="이 템플릿을 아래로" ${i === tplDraft.length - 1 ? "disabled" : ""}>▼</button>
           <input type="text" class="ct-tpl-name" data-tplname="${i}" value="${esc(t.name || "")}" placeholder="템플릿 이름 (예: 전세 잔금 준비물)" maxlength="40">
           <span class="ct-hint">${(t.items || []).length}개</span>
           <button type="button" class="ct-stg-btn danger" data-tplrm="${i}" title="이 템플릿 삭제">×</button>
         </div>
         <div class="ct-tpl-items">
-          ${(t.items || []).map((v, j) => `<div class="ct-item-row"><input type="text" data-tplitem="${i}:${j}" value="${esc(v)}" placeholder="준비물 (예: 등기부등본 재확인)" maxlength="80"><button type="button" class="ct-btn mini danger" data-tplitemrm="${i}:${j}" title="항목 삭제">×</button></div>`).join("")}
+          ${(t.items || []).map((v, j) => `<div class="ct-item-row"><button type="button" class="ct-btn mini mv" data-tplitemup="${i}:${j}" title="이 항목을 위로" ${j === 0 ? "disabled" : ""}>▲</button><button type="button" class="ct-btn mini mv" data-tplitemdown="${i}:${j}" title="이 항목을 아래로" ${j === (t.items || []).length - 1 ? "disabled" : ""}>▼</button><input type="text" data-tplitem="${i}:${j}" value="${esc(v)}" placeholder="준비물 (예: 등기부등본 재확인)" maxlength="80"><button type="button" class="ct-btn mini danger" data-tplitemrm="${i}:${j}" title="항목 삭제">×</button></div>`).join("")}
           <button type="button" class="ct-btn mini" data-tplitemadd="${i}">＋ 항목 추가</button>
         </div>
       </div>`).join("");
@@ -6913,12 +6926,28 @@ document.addEventListener("DOMContentLoaded", init);
     tplPickStage = key;
     const st = stageOf(key);
     const lbl = $("#ctTplPickStage");
-    if (lbl) lbl.textContent = st ? "→ " + (st.label || "단계") : "";
+    if (lbl) lbl.textContent = st ? "→ " + (tplText(st.label) || "이름 없는 단계") : "";
+    /* 제목이 비어 있거나 기본값(단계·새 단계 등)이면 자동으로 체크, 이미 이름이 있으면 기본 해제 */
+    const cb = $("#ctTplNameApply");
+    if (cb) cb.checked = !st || isBlankStageLabel(st.label);
+    const cur = $("#ctTplNameCur");
+    if (cur) cur.textContent = (st && tplText(st.label) && !isBlankStageLabel(st.label))
+      ? "지금 제목: " + tplText(st.label)
+      : "지금은 제목이 비어 있습니다";
     const box = $("#ctTplPickList");
     if (box) box.innerHTML = '<div class="ct-tpl-empty">불러오는 중…</div>';
     $("#ctTplPick").hidden = false;
     try { await loadTemplates(); } catch (e) { /* noop */ }
     renderTplPicker();
+  }
+
+  function isBlankStageLabel(v) {
+    const s = tplText(v);
+    return !s || /^단계\s*\d*$/.test(s) || /^새\s*단계/.test(s) || /^단계\s*이름/.test(s);
+  }
+  function tplApplyWanted() {
+    const cb = $("#ctTplNameApply");
+    return !!(cb && cb.checked);
   }
 
   function renderTplPicker() {
@@ -6939,6 +6968,7 @@ document.addEventListener("DOMContentLoaded", init);
     if (!ed || !stageKey) return;
     const t = (tplDraft || []).find(x => x.id === tplIdVal);
     if (!t) { toastMsg("템플릿을 찾지 못했습니다"); return; }
+    const applyTitle = tplApplyWanted();
     const items = ed.data.items || (ed.data.items = []);
     const have = new Set(items.filter(it => it.stage === stageKey).map(it => tplText(it.label)));
     let added = 0, skipped = 0;
@@ -6950,13 +6980,20 @@ document.addEventListener("DOMContentLoaded", init);
       items.push({ id: newItemId(), stage: stageKey, label: label });
       added++;
     });
-    renderEditor();
-    setDirty(true);
+    /* 체크되어 있으면 템플릿 이름을 단계 제목으로 */
     const st = stageOf(stageKey);
     const nm = t.name || "템플릿";
-    const where = st ? "'" + (st.label || "단계") + "'" : "단계";
+    let titled = false;
+    if (applyTitle && st) {
+      const want = String(nm).trim().slice(0, 24);
+      if (want && want !== String(st.label || "").trim()) { st.label = want; titled = true; }
+    }
+    renderEditor();
+    setDirty(true);
+    const where = st ? "'" + (tplText(st.label) || "단계") + "'" : "단계";
     if (!added && !skipped) setEdMsg("'" + nm + "'에 넣을 항목이 없습니다.", "warn");
-    else setEdMsg("'" + nm + "'에서 " + where + "에 " + added + "개를 넣었습니다" +
+    else setEdMsg("'" + nm + "'" + (titled ? " 제목과 항목 " : "에서 " + where + "에 ") +
+      added + "개를 넣었습니다" +
       (skipped ? " · 이미 있던 " + skipped + "개는 건너뜀" : "") +
       " · 저장을 눌러야 손님 화면에 반영됩니다.", added ? "ok" : "warn");
     const card = $('#ctStages .ct-stage[data-key="' + stageKey + '"]');
@@ -6990,6 +7027,37 @@ document.addEventListener("DOMContentLoaded", init);
         }
       });
       list.addEventListener("click", e => {
+        const upT = e.target.closest("[data-tplup]");
+        const dnT = e.target.closest("[data-tpldown]");
+        if (upT || dnT) {
+          const i = +(upT ? upT.dataset.tplup : dnT.dataset.tpldown);
+          const j = i + (upT ? -1 : 1);
+          if (i < 0 || j < 0 || j >= tplDraft.length) return;
+          const moved = tplDraft.splice(i, 1)[0];
+          tplDraft.splice(j, 0, moved);
+          tplDirty = true;
+          renderTplManage();
+          setTplMsg("템플릿 순서를 바꿨습니다 · 저장을 눌러 주세요", "");
+          const nb = $("#ctTplList [data-" + (upT ? "tplup" : "tpldown") + '="' + j + '"]');
+          if (nb && !nb.disabled) { try { nb.focus(); } catch (err) { /* noop */ } }
+          return;
+        }
+        const mvI = e.target.closest("[data-tplitemup]");
+        const mvD = e.target.closest("[data-tplitemdown]");
+        if (mvI || mvD) {
+          const ds = mvI ? mvI.dataset.tplitemup : mvD.dataset.tplitemdown;
+          const p = ds.split(":").map(Number);
+          const t = tplDraft[p[0]]; if (!t || !(t.items || []).length) return;
+          const j = p[1] + (mvI ? -1 : 1);
+          if (j < 0 || j >= t.items.length) return;
+          const tmp = t.items[p[1]]; t.items[p[1]] = t.items[j]; t.items[j] = tmp;
+          tplDirty = true;
+          renderTplManage();
+          setTplMsg("항목 순서를 바꿨습니다 · 저장을 눌러 주세요", "");
+          const nb = $("#ctTplList [data-" + (mvI ? "tplitemup" : "tplitemdown") + '="' + p[0] + ":" + j + '"]');
+          if (nb && !nb.disabled) { try { nb.focus(); } catch (err) { /* noop */ } }
+          return;
+        }
         const rmT = e.target.closest("[data-tplrm]");
         if (rmT) {
           const i = +rmT.dataset.tplrm;
@@ -7277,7 +7345,7 @@ document.addEventListener("DOMContentLoaded", init);
           <input type="text" data-f="note" data-key="${k}" value="${esc(s.note || "")}" placeholder="안내 문구 (선택 · 예: 신동아 사무실 2층)">
         </div>
         <div class="ct-items">
-          ${items.map(it => `<div class="ct-item-row"><input type="text" data-item="${esc(it.id)}" value="${esc(it.label)}"><button class="ct-btn mini danger" data-delitem="${esc(it.id)}" title="삭제">×</button></div>`).join("")}
+          ${items.map((it, j) => `<div class="ct-item-row"><button type="button" class="ct-btn mini mv" data-itemup="${esc(it.id)}" title="이 챙길 것을 위로" ${j === 0 ? "disabled" : ""}>▲</button><button type="button" class="ct-btn mini mv" data-itemdown="${esc(it.id)}" title="이 챙길 것을 아래로" ${j === items.length - 1 ? "disabled" : ""}>▼</button><input type="text" data-item="${esc(it.id)}" value="${esc(it.label)}"><button class="ct-btn mini danger" data-delitem="${esc(it.id)}" title="삭제">×</button></div>`).join("")}
           <div class="ct-items-btns">
             <button type="button" class="ct-btn mini add" data-additem="${k}">＋ 챙길 것 추가</button>
             <button type="button" class="ct-btn mini tplpick" data-tplpick="${k}" title="저장해 둔 챙길 것 템플릿의 항목을 이 단계에 한 번에 넣습니다">📋 템플릿 넣기</button>
@@ -7322,6 +7390,24 @@ document.addEventListener("DOMContentLoaded", init);
     renderEditor();
     setDirty(true);
     const btn = $('#ctStages [data-' + (dir < 0 ? "up" : "down") + '="' + key + '"]');
+    if (btn && !btn.disabled) { try { btn.focus(); } catch (e) { /* noop */ } }
+  }
+
+  function moveItem(itemId, dir) {
+    if (!ed) return;
+    const all = ed.data.items || [];
+    const me = all.find(x => x.id === itemId);
+    if (!me) return;
+    const idxs = [];
+    all.forEach((x, k) => { if (x.stage === me.stage) idxs.push(k); });
+    const pos = idxs.findIndex(k => all[k].id === itemId);
+    const next = pos + dir;
+    if (pos < 0 || next < 0 || next >= idxs.length) return;
+    const a = idxs[pos], b = idxs[next];
+    const tmp = all[a]; all[a] = all[b]; all[b] = tmp;
+    renderEditor();
+    setDirty(true);
+    const btn = $('#ctStages [data-' + (dir < 0 ? "itemup" : "itemdown") + '="' + itemId + '"]');
     if (btn && !btn.disabled) { try { btn.focus(); } catch (e) { /* noop */ } }
   }
 
@@ -7807,6 +7893,10 @@ document.addEventListener("DOMContentLoaded", init);
       }
       const pickBtn = e.target.closest("[data-tplpick]");
       if (pickBtn) { openTplPicker(pickBtn.dataset.tplpick); return; }
+      const itemUp = e.target.closest("[data-itemup]");
+      if (itemUp) { moveItem(itemUp.dataset.itemup, -1); return; }
+      const itemDown = e.target.closest("[data-itemdown]");
+      if (itemDown) { moveItem(itemDown.dataset.itemdown, 1); return; }
       const add = e.target.closest("[data-additem]");
       if (add) {
         ed.data.items.push({ id: newItemId(), stage: add.dataset.additem, label: "" });
@@ -7842,7 +7932,7 @@ document.addEventListener("DOMContentLoaded", init);
       edBox.addEventListener("input", () => { if (ed) setDirty(true); });
       edBox.addEventListener("change", () => { if (ed) setDirty(true); });
       edBox.addEventListener("click", e => {
-        if (ed && e.target.closest("[data-additem],[data-delitem],[data-tpl],[data-addstage],[data-up],[data-down],[data-delstage]")) setDirty(true);
+        if (ed && e.target.closest("[data-additem],[data-delitem],[data-itemup],[data-itemdown],[data-tpl],[data-addstage],[data-up],[data-down],[data-delstage]")) setDirty(true);
       });
     }
     const sbBtn = $("#ctSaveBarBtn");
