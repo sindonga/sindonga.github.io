@@ -605,7 +605,173 @@
     body.mm-on #view-maemul #mmSheet{box-shadow:none; width:297mm; height:209mm; min-height:0; margin:0; padding:12mm 11mm 9mm; overflow:hidden}
     body.mm-on #view-maemul #mmSheet .mm-grid{gap:7px}
   }
+/* ============================ 📑 계약진행 (손님 공유 · 관리자) ============================ */
+html.ct-customer .appbar{display:none !important}
+html.ct-customer body{background:#FFFFFF}
+html.ct-customer .view{display:none !important}
+html.ct-customer #view-contract{display:block !important}
+html.ct-customer .ct-wrap{max-width:600px; padding:0}
+
+#view-contract{padding:0}
+.ct-wrap{max-width:1180px; margin:0 auto; padding:18px}
+
+/* ---------- 관리자 게이트 ---------- */
+.ct-gate{max-width:420px; margin:60px auto; background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+.ct-gate h2{margin:0 0 6px; font-size:18px}
+.ct-gate p{margin:0 0 12px; color:var(--muted); font-size:13px}
+.ct-gate input[type=password]{width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:15px; letter-spacing:.08em}
+.ct-gate .ct-chk{display:flex; align-items:center; gap:7px; margin:11px 0 14px; font-size:12.5px; color:#475569}
+.ct-gate .ct-msg{min-height:18px; font-size:12.5px; color:#B91C1C; margin-top:10px}
+.ct-small{font-size:11.5px; color:#94A3B8; line-height:1.5; margin-top:14px}
+
+/* ---------- 공통 버튼 ---------- */
+.ct-btn{border:1px solid var(--line); background:#fff; border-radius:9px; padding:8px 11px; font-size:12.5px; font-weight:800; color:#334155; cursor:pointer; white-space:nowrap; transition:.15s}
+.ct-btn:hover{border-color:#BFD5FE; background:#F7FAFF}
+.ct-btn:disabled{opacity:.55; cursor:default}
+.ct-btn.pri{background:var(--accent); border-color:var(--accent); color:#fff}
+.ct-btn.pri:hover{background:#1D4ED8}
+.ct-btn.danger{color:#B91C1C; border-color:#FECACA; background:#FEF2F2}
+.ct-btn.mini{padding:5px 8px; font-size:11.5px; border-radius:7px}
+
+/* ---------- 관리자 패널 ---------- */
+.ct-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px}
+.ct-top h2{margin:0; font-size:18px; letter-spacing:-.3px}
+.ct-top .sp{flex:1}
+.ct-hint{font-size:12px; color:var(--muted)}
+
+.ct-grid{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:16px; align-items:start}
+@media (max-width:900px){ .ct-grid{grid-template-columns:1fr} }
+
+.ct-list-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+.ct-list-head{padding:12px 14px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px}
+.ct-list-head b{font-size:13.5px}
+.ct-list-head .sp{flex:1}
+.ct-list{max-height:none}
+.ct-empty{padding:26px 16px; text-align:center; color:#94A3B8; font-size:13px; line-height:1.7}
+
+.ct-row{padding:12px 14px; border-bottom:1px solid #F1F4F9; display:flex; gap:10px; align-items:flex-start}
+.ct-row:last-child{border-bottom:0}
+.ct-row.on{background:#F5F9FF}
+.ct-row-main{min-width:0; flex:1; cursor:pointer}
+.ct-row-name{font-weight:800; font-size:13.5px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.ct-row-prop{font-size:12px; color:#475569; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ct-row-meta{font-size:11.5px; color:#94A3B8; margin-top:3px}
+.ct-row-acts{display:flex; flex-direction:column; gap:5px; flex:none}
+.ct-badge{font-size:10.5px; font-weight:800; padding:2px 6px; border-radius:6px; background:#EEF4FF; color:#1D4ED8}
+.ct-badge.sale{background:#FEF2F2; color:#B91C1C}
+.ct-badge.jeonse{background:#EFF6FF; color:#1D4ED8}
+.ct-badge.wolse{background:#F0FDF4; color:#15803D}
+
+/* ---------- 편집기 ---------- */
+.ct-editor{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px}
+.ct-editor[hidden]{display:none}
+.ct-ed-head{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+.ct-ed-head strong{font-size:15px}
+.ct-ed-head .sp{flex:1}
+.ct-f{display:block; margin-bottom:10px}
+.ct-f > span{display:block; font-size:11.5px; font-weight:800; color:#64748B; margin-bottom:4px}
+.ct-f input,.ct-f select,.ct-f textarea{width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:13.5px; background:#fff}
+.ct-f textarea{min-height:60px; resize:vertical}
+.ct-f2{display:grid; grid-template-columns:1fr 130px; gap:10px}
+
+.ct-tpl{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.ct-tpl .ct-btn{font-size:11.5px}
+
+.ct-stages{display:flex; flex-direction:column; gap:9px; margin:14px 0 4px}
+.ct-stage{border:1px solid var(--line); border-radius:12px; padding:10px 11px; background:#FCFDFF}
+.ct-stage.off{opacity:.55; background:#F8FAFC}
+.ct-stage-h{display:flex; align-items:center; gap:8px}
+.ct-stage-h .nm{font-weight:800; font-size:13px; flex:none}
+.ct-stage-h .sp{flex:1}
+.ct-stage-h label{display:flex; align-items:center; gap:5px; font-size:11.5px; color:#64748B; font-weight:700}
+.ct-stage-b{display:grid; grid-template-columns:130px minmax(0,1fr); gap:8px; margin-top:8px}
+.ct-stage-b.cols3{grid-template-columns:130px 130px minmax(0,1fr)}
+.ct-stage-b input{padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:13px; width:100%}
+.ct-stage-note{grid-column:1/-1}
+.ct-items{margin-top:8px; display:flex; flex-direction:column; gap:5px}
+.ct-item-row{display:flex; align-items:center; gap:6px}
+.ct-item-row input[type=text]{flex:1; min-width:0; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:12.5px}
+.ct-item-row .ct-btn.mini{padding:4px 7px}
+.ct-items .add{align-self:flex-start; margin-top:2px}
+
+.ct-ed-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
+.ct-ed-msg{font-size:12px; margin-top:8px; min-height:16px}
+.ct-ed-msg.ok{color:#15803D}
+.ct-ed-msg.err{color:#B91C1C}
+
+/* ============================ 손님 공유 페이지 ============================ */
+.ctc{max-width:600px; margin:0 auto; padding:0 0 40px; background:#fff; color:#0F172A}
+.ctc-head{padding:26px 20px 18px; text-align:center; border-bottom:1px solid #EEF1F6}
+.ctc-kicker{font-size:11.5px; font-weight:800; color:#7C8899; letter-spacing:.02em}
+.ctc-head h1{margin:9px 0 8px; font-size:22px; letter-spacing:-.6px; font-weight:800}
+.ctc-sub{font-size:12.5px; color:#64748B; line-height:1.5}
+.ctc-sub b{color:#0F172A}
+
+.ctc-steps{list-style:none; margin:0; padding:20px 12px 6px; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; position:relative}
+.ctc-steps::before{content:""; position:absolute; top:26px; left:11%; right:11%; height:2px; background:#E6EAF1; z-index:0}
+.ctc-steps li{position:relative; z-index:1; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px}
+.ctc-steps .dot{width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid #CFD8E3; display:grid; place-items:center; font-size:8px; color:#fff; line-height:1}
+.ctc-steps li.done .dot{background:#2563EB; border-color:#2563EB}
+.ctc-steps li.now .dot{background:#fff; border-color:#2563EB; box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.ctc-steps b{font-size:12px; font-weight:800; color:#334155; margin-top:4px}
+.ctc-steps li.now b{color:#1D4ED8}
+.ctc-steps i{font-style:normal; font-size:11px; color:#94A3B8}
+
+.ctc-next{margin:14px 16px 0; border:1px solid #E6EAF1; border-radius:16px; padding:15px 16px 16px; background:#fff}
+.ctc-next-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ctc-next-top span:first-child{font-size:13px; color:#64748B; font-weight:700}
+.ctc-next .dday{font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EEF4FF; border-radius:7px; padding:3px 8px}
+.ctc-next .dday.hot{color:#B91C1C; background:#FEF2F2}
+.ctc-next-date{font-size:12.5px; color:#7C8899; margin-top:8px}
+.ctc-next-amt{font-size:24px; font-weight:800; letter-spacing:-.8px; margin-top:4px}
+.ctc-next-note{font-size:12px; color:#64748B; margin-top:7px; padding-top:8px; border-top:1px dashed #EEF1F6; line-height:1.5}
+
+.ctc-sec{padding:22px 20px 4px}
+.ctc-sec > h2{font-size:13.5px; font-weight:800; margin:0 0 10px; letter-spacing:-.2px}
+.ctc-tl{list-style:none; margin:0; padding:0}
+.ctc-tl li{display:grid; grid-template-columns:14px 1fr auto; align-items:baseline; gap:9px; padding:9px 0; border-bottom:1px solid #F2F4F8}
+.ctc-tl li:last-child{border-bottom:0}
+.ctc-tl .tl-dot{width:8px; height:8px; border-radius:50%; background:#D7DEE8; align-self:center}
+.ctc-tl li.on .tl-dot{background:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.ctc-tl .tl-lbl{font-size:13px; font-weight:800; color:#1F2937}
+.ctc-tl .tl-date{font-size:11.5px; color:#94A3B8; margin-left:6px; font-weight:700}
+.ctc-tl .tl-amt{font-size:13px; font-weight:800; text-align:right; white-space:nowrap}
+.ctc-tl .tl-chg{grid-column:2/4; font-size:11px; color:#B45309; font-weight:700; margin-top:-2px}
+.ctc-tl .tl-off{grid-column:2/4; font-size:11px; color:#94A3B8}
+
+.ctc-ck{border-top:1px solid #F2F4F8}
+.ctc-ck-h{display:flex; align-items:center; justify-content:space-between; padding:12px 0 6px}
+.ctc-ck-h b{font-size:12.5px; font-weight:800; color:#334155}
+.ctc-ck-h span{font-size:11.5px; color:#94A3B8; font-variant-numeric:tabular-nums}
+.ctc-item{display:flex; align-items:flex-start; gap:10px; padding:9px 0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.ctc-item input{appearance:none; -webkit-appearance:none; width:19px; height:19px; flex:none; border:1.5px solid #CBD5E1; border-radius:50%; margin:1px 0 0; background:#fff; cursor:pointer; position:relative; transition:.12s}
+.ctc-item input:checked{border-color:#2563EB; background:#2563EB}
+.ctc-item input:checked::after{content:"✓"; position:absolute; inset:0; color:#fff; font-size:12px; font-weight:900; display:grid; place-items:center}
+.ctc-item span{font-size:13px; line-height:1.45; color:#334155}
+.ctc-item input:checked + span{color:#94A3B8}
+
+.ctc-office{margin:22px 16px 0; border:1px solid #E6EAF1; border-radius:14px; padding:13px 14px; display:flex; align-items:center; gap:12px}
+.ctc-office .of-t{flex:1; min-width:0}
+.ctc-office .of-n{font-size:13px; font-weight:800}
+.ctc-office .of-s{font-size:11.5px; color:#94A3B8; margin-top:2px}
+.ctc-office .of-p{font-size:13px; font-weight:800; color:#334155; margin-top:4px; letter-spacing:.02em}
+.ctc-tel{display:inline-flex; align-items:center; gap:6px; border:1px solid #E2E8F0; border-radius:999px; padding:9px 14px; font-size:13px; font-weight:800; color:#1D4ED8; text-decoration:none; background:#fff}
+.ctc-tel:active{background:#EEF4FF}
+.ctc-foot{text-align:center; font-size:11px; color:#B6BFCC; padding:18px 16px 0; line-height:1.6}
+.ctc-loading{padding:80px 20px; text-align:center; color:#94A3B8; font-size:13px}
+.ctc-err{max-width:460px; margin:70px auto; padding:20px; text-align:center; border:1px solid #FECACA; background:#FEF2F2; border-radius:14px; color:#B91C1C; font-size:13px; line-height:1.6}
+.ctc-memo{margin:12px 20px 0; padding:11px 12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; font-size:12px; color:#92400E; line-height:1.5; white-space:pre-wrap}
+@media (max-width:420px){
+  .ctc-head h1{font-size:20px}
+  .ctc-next-amt{font-size:22px}
+  .ctc-steps b{font-size:11px}
+}
+
 </style>
+<script>
+/* 손님 공유 링크(?c=·?id=)로 열리면 관리자 UI 를 첫 페인트 전에 숨깁니다 */
+(function(){try{var p=new URLSearchParams(location.search);var c=(p.get("c")||p.get("id")||"").trim();if(c&&/^[A-Za-z0-9_-]{16,40}$/.test(c)){document.documentElement.className+=" ct-customer";}}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -623,6 +789,7 @@
       <button class="navbtn" role="tab" data-view="cardmaker" aria-selected="true">📊 실거래가 카드 생성기</button>
       <button class="navbtn" role="tab" data-view="search" aria-selected="false">🔍 실거래 조회</button>
       <button class="navbtn" role="tab" data-view="maemul" aria-selected="false">📋 매물안내표</button>
+      <button class="navbtn" role="tab" data-view="contract" aria-selected="false">📑 계약진행</button>
       <button class="navbtn" role="tab" data-view="coming" aria-selected="false">➕ 준비 중인 도구<span class="soon">예정</span></button>
     </nav>
     <button class="keybtn off" id="btnKeyOpen" title="공공데이터포털 인증키를 저장합니다"><span class="dot"></span><span class="kb-txt" id="keyBtnLabel">🔑 API 키 설정</span></button>
@@ -1245,6 +1412,91 @@
         <p class="note" style="margin-top:14px">지금 쓰는 도구: <b>📊 실거래가 카드 생성기</b> — 국토교통부 실거래가로 카톡·블로그용 카드 이미지와 글을 만듭니다. · <b>🔍 실거래 조회</b> — 매매·전월세를 동별·평형별로 조회합니다(조회 결과에서 골라 바로 카드로). · <b>📋 매물안내표</b> — 매물 목록을 3열 카드로 정리해 PNG·A4 인쇄로 뽑습니다.</p>
       </div>
     </div>
+  </div>
+</main>
+
+<main class="view" id="view-contract">
+  <div class="ct-wrap">
+
+    <!-- ============ 관리자(영도 님) 화면 ============ -->
+    <section id="ctAdmin" hidden>
+      <div class="ct-gate" id="ctGate">
+        <h2>🔒 계약진행 관리자</h2>
+        <p>손님에게 보낼 계약 진행 현황을 만들고 고치는 화면입니다. 관리자 패스코드(PIN)를 넣어 주세요.</p>
+        <input type="password" id="ctPin" placeholder="관리자 PIN" autocomplete="current-password" inputmode="text">
+        <label class="ct-chk"><input type="checkbox" id="ctPinSave" checked> 이 기기에 기억하기 (다음부터 자동 열림)</label>
+        <button class="ct-btn pri" id="ctUnlock" style="width:100%; padding:11px">열기</button>
+        <div class="ct-msg" id="ctGateMsg"></div>
+        <p class="ct-small">PIN은 이 기기의 브라우저에만 저장되고, 서버에는 암호화된 해시만 있습니다.<br>PIN을 잊으면 관리자 화면에서 새 PIN을 다시 넣어야 합니다.</p>
+      </div>
+
+      <div id="ctPanel" hidden>
+        <div class="ct-top">
+          <h2>📑 계약 진행 공유</h2>
+          <span class="ct-hint" id="ctWho"></span>
+          <span class="sp"></span>
+          <button class="ct-btn" id="ctNew">＋ 새 계약</button>
+          <button class="ct-btn" id="ctReload">↻ 새로고침</button>
+          <button class="ct-btn" id="ctChangePin">PIN 변경</button>
+          <button class="ct-btn" id="ctLock">🔒 잠금</button>
+        </div>
+
+        <div class="ct-grid">
+          <!-- 목록 -->
+          <div class="ct-list-card">
+            <div class="ct-list-head">
+              <b>계약 목록</b>
+              <span class="ct-hint" id="ctCount"></span>
+              <span class="sp"></span>
+              <span class="ct-hint">손님 체크는 자동 반영</span>
+            </div>
+            <div class="ct-list" id="ctList"></div>
+          </div>
+
+          <!-- 편집기 -->
+          <div class="ct-editor" id="ctEditor" hidden>
+            <div class="ct-ed-head">
+              <strong id="ctEdTitle">새 계약</strong>
+              <span class="sp"></span>
+              <button class="ct-btn mini" id="ctEdClose">닫기</button>
+            </div>
+
+            <div class="ct-tpl">
+              <span class="ct-hint" style="align-self:center">예시 채우기:</span>
+              <button class="ct-btn mini" data-tpl="매매">매매</button>
+              <button class="ct-btn mini" data-tpl="전세">전세</button>
+              <button class="ct-btn mini" data-tpl="월세">월세</button>
+            </div>
+
+            <div class="ct-f2">
+              <label class="ct-f"><span>손님 이름</span><input type="text" id="ctFName" placeholder="예: 최민수"></label>
+              <label class="ct-f"><span>거래 유형</span>
+                <select id="ctFDeal"><option value="매매">매매</option><option value="전세">전세</option><option value="월세">월세</option></select>
+              </label>
+            </div>
+            <label class="ct-f"><span>물건명 / 주소</span><input type="text" id="ctFProp" placeholder="예: 목련 902동 1502호 · 안양시 동안구 호계동"></label>
+            <label class="ct-f"><span>금액 표시</span><input type="text" id="ctFPrice" placeholder="예: 1억 8,400만원 (숫자만 넣으면 자동 변환)"></label>
+            <label class="ct-f"><span>안내 메모 (손님 화면 상단에 노란 박스로 표시 · 선택)</span><textarea id="ctFMemo" placeholder="예: 잔금일은 매도인 일정에 따라 조정될 수 있습니다."></textarea></label>
+
+            <div class="ct-stages" id="ctStages"></div>
+
+            <div class="ct-ed-actions">
+              <button class="ct-btn pri" id="ctSave">저장</button>
+              <button class="ct-btn" id="ctCopyLink">공유 링크 복사</button>
+              <button class="ct-btn" id="ctOpenLink">손님 화면 열기</button>
+              <button class="ct-btn" id="ctKakao">카톡 안내 문구</button>
+              <button class="ct-btn danger" id="ctDelete">삭제</button>
+            </div>
+            <div class="ct-ed-msg" id="ctEdMsg"></div>
+            <div class="ct-hint" id="ctShareUrl" style="margin-top:6px; word-break:break-all"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 손님 공유 화면 ============ -->
+    <section id="ctShare" hidden></section>
+
   </div>
 </main>
 
@@ -5932,6 +6184,7 @@ function switchView(name) {
     else aOnShow();
   }
   document.body.classList.toggle("mm-on", name === "maemul");
+  if (name === "contract" && window.__ct) { try { window.__ct.onEnter(); } catch (e) { console.error(e); } }
   if (name === "maemul" && window.__mm) window.__mm.render();
   syncRouteFromUI();
 }
@@ -5939,7 +6192,7 @@ function switchView(name) {
 /* ============================ 전용 주소 라우팅 (?tab= · #) ============================
    ?tab=card | asil | molit | maemul  (또는 #card | #asil | #molit | #maemul) 로 바로 진입합니다.
    탭·조회 방식을 직접 바꾸면 주소를 replaceState 로 맞춰 북마크·공유가 되게 합니다. */
-const ROUTE_TABS = ["card", "asil", "molit", "maemul"];
+const ROUTE_TABS = ["card", "asil", "molit", "maemul", "contract"];
 let routeReady = false;   // 첫 진입(주소 해석) 중에는 주소를 건드리지 않습니다
 
 function readRouteTab() {
@@ -5962,6 +6215,7 @@ function currentRouteTab() {
   if (!v) return "";
   if (v.id === "view-cardmaker") return "card";
   if (v.id === "view-maemul") return "maemul";
+  if (v.id === "view-contract") return "contract";
   if (v.id !== "view-search") return "";   // 준비 중 화면은 주소를 바꾸지 않습니다
   const b = document.querySelector('#sMode button[aria-pressed="true"]');
   return (b && b.dataset.mode === "api") ? "molit" : "asil";
@@ -5986,6 +6240,8 @@ function applyRoute(tab) {
     switchView("search");
   } else if (tab === "maemul") {
     switchView("maemul");
+  } else if (tab === "contract") {
+    switchView("contract");
   } else {
     switchView("cardmaker");
   }
@@ -6127,6 +6383,825 @@ window.__app = {
 };
 
 document.addEventListener("DOMContentLoaded", init);
+</script>
+<script>
+/* ============================ 📑 계약진행 (Supabase) ============================ */
+(function () {
+  "use strict";
+  const SB_URL = "https://rwpcljwjppygavcinwtc.supabase.co";
+  const SB_KEY = "sb_publishable_ptuVWD-SgGj_fZUrXcRkWA_nbdQl4Vy";
+  const PIN_STORE = "shindonga.contract.pin.v1";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  const STAGES = [
+    { key: "first", label: "가계약" },
+    { key: "main", label: "본계약" },
+    { key: "mid", label: "중도금" },
+    { key: "balance", label: "잔금" },
+    { key: "move", label: "입주" }
+  ];
+  const OFFICE = { name: "신동아공인중개사사무소", tel: "031-383-8050" };
+  const WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const TEMPLATES = {
+    "매매": {
+      stages: {
+        first: { on: true, amount: "5,000만원" },
+        main: { on: true, amount: "계약금 10%" },
+        mid: { on: true, amount: "" },
+        balance: { on: true, amount: "" },
+        move: { on: true, amount: "" }
+      },
+      items: {
+        first: ["신분증", "가계약금 입금·영수증", "매도인 신분증·등기권리증 확인"],
+        main: ["계약서 2부·도장", "특약사항 확인", "중도금·잔금 일정 합의", "계약금 영수증"],
+        mid: ["중도금 입금 확인", "입금 영수증 보관"],
+        balance: ["잔금 입금", "등기이전 서류 준비", "열쇠·시설물 인도", "관리비 정산"],
+        move: ["전입신고·확정일자", "관리사무소 명의 변경"]
+      },
+      memo: ""
+    },
+    "전세": {
+      stages: {
+        first: { on: true, amount: "500만원" },
+        main: { on: true, amount: "계약금 10%" },
+        mid: { on: false, amount: "" },
+        balance: { on: true, amount: "" },
+        move: { on: true, amount: "" }
+      },
+      items: {
+        first: ["신분증", "가계약금 입금·영수증", "등기부등본·집주인 신분 확인"],
+        main: ["계약서 2부·도장", "특약사항 확인", "잔금일·전입일 합의", "계약금 영수증"],
+        mid: ["중도금 입금 확인"],
+        balance: ["잔금 입금", "잔금일 등기부등본 재확인", "열쇠 인도"],
+        move: ["전입신고·확정일자", "관리사무소 명의 변경", "보증금 반환 계좌 확인"]
+      },
+      memo: ""
+    },
+    "월세": {
+      stages: {
+        first: { on: true, amount: "100만원" },
+        main: { on: true, amount: "보증금 10%" },
+        mid: { on: false, amount: "" },
+        balance: { on: true, amount: "" },
+        move: { on: true, amount: "" }
+      },
+      items: {
+        first: ["신분증", "가계약금 입금·영수증"],
+        main: ["계약서 2부·도장", "특약사항 확인", "월세 납부일·계좌 확인", "계약금 영수증"],
+        mid: ["중도금 입금 확인"],
+        balance: ["보증금 잔금 입금", "열쇠 인도", "관리비 정산"],
+        move: ["전입신고·확정일자", "관리사무소 명의 변경"]
+      },
+      memo: ""
+    }
+  };
+
+  /* ---------- 공통 유틸 ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function wonText(man) {
+    const n = Math.round(Number(man));
+    if (!isFinite(n) || n <= 0) return "";
+    const eok = Math.floor(n / 10000), rest = n % 10000;
+    if (eok && rest) return eok + "억 " + rest.toLocaleString("ko-KR") + "만원";
+    if (eok) return eok + "억원";
+    return n.toLocaleString("ko-KR") + "만원";
+  }
+  function smartAmount(s) {
+    const t = String(s || "").trim();
+    if (!t) return "";
+    if (/^\d+$/.test(t)) return wonText(t) || t;
+    return t;
+  }
+  function dparse(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function dLabel(s) {
+    const d = dparse(s); if (!d) return "";
+    return `${d.getMonth() + 1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
+  }
+  function dShort(s) {
+    const d = dparse(s); if (!d) return "";
+    return `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function dNum(s) {
+    const d = dparse(s); if (!d) return "";
+    return `${d.getMonth() + 1}/${d.getDate()}`;
+  }
+  function daysFrom(s) {
+    const d = dparse(s); if (!d) return null;
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((d.getTime() - t.getTime()) / 86400000);
+  }
+  function stamp(iso) {
+    if (!iso) return "";
+    const d = new Date(iso); if (isNaN(d.getTime())) return "";
+    return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+  function newId() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+    const a = new Uint8Array(24);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.from(a).map(b => chars[b % chars.length]).join("");
+  }
+  function newItemId() {
+    const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+    const a = new Uint8Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    return "it" + Array.from(a).map(b => chars[b % chars.length]).join("");
+  }
+  async function rpc(fn, body) {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+    const t = await r.text();
+    let j = null;
+    try { j = t ? JSON.parse(t) : null; } catch (e) { /* noop */ }
+    if (!r.ok) {
+      const msg = (j && (j.message || j.hint || j.error)) || ("HTTP " + r.status);
+      throw new Error(msg);
+    }
+    return j;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise((res, rej) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); res();
+      } catch (e) { rej(e); }
+    });
+  }
+  function toastMsg(m) {
+    if (typeof window.toast === "function") { window.toast(m); return; }
+    alert(m);
+  }
+  function shareUrlOf(id) {
+    return location.origin + location.pathname + "?c=" + encodeURIComponent(id);
+  }
+
+  /* ---------- 상태 ---------- */
+  let pin = "";
+  let rows = [];
+  let ed = null;         // 편집 중 {id, data, orig}
+  let unlocked = false;
+  let polling = null;
+  let cid = "";          // 손님 화면 공유 ID
+  let share = null;      // {data, checks, updated_at}
+
+  /* ==========================================================
+     관리자 화면
+     ========================================================== */
+  async function enterAdmin() {
+    $("#ctAdmin").hidden = false;
+    $("#ctShare").hidden = true;
+    if (!unlocked) {
+      const saved = localStorage.getItem(PIN_STORE) || "";
+      if (saved) {
+        pin = saved;
+        const ok = await tryUnlock(true);
+        if (ok) return;
+      }
+      $("#ctGate").hidden = false;
+      $("#ctPanel").hidden = true;
+      const inp = $("#ctPin");
+      if (inp) setTimeout(() => { try { inp.focus(); } catch (e) {} }, 40);
+      return;
+    }
+    $("#ctGate").hidden = true;
+    $("#ctPanel").hidden = false;
+    loadList();
+  }
+
+  async function tryUnlock(silent) {
+    const msg = $("#ctGateMsg");
+    try {
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      unlocked = true;
+      rows = res.rows || [];
+      $("#ctGate").hidden = true;
+      $("#ctPanel").hidden = false;
+      if (msg) msg.textContent = "";
+      renderList();
+      return true;
+    } catch (e) {
+      const code = String(e.message || "");
+      if (silent) return false;
+      if (msg) {
+        if (code === "bad_pin") msg.textContent = "PIN이 맞지 않습니다. 다시 확인해 주세요.";
+        else if (code === "locked") msg.textContent = "시도가 너무 많아 잠시 잠겼습니다. 10분 뒤에 다시 시도해 주세요.";
+        else if (code === "no_pin") msg.textContent = "아직 관리자 PIN이 설정되지 않았습니다. Supabase에서 PIN을 먼저 넣어 주세요.";
+        else msg.textContent = "연결하지 못했습니다: " + code;
+      }
+      return false;
+    }
+  }
+
+  async function loadList() {
+    try {
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      rows = res.rows || [];
+      renderList();
+    } catch (e) {
+      if (String(e.message) === "bad_pin") { lockOut(); toastMsg("PIN이 바뀐 것 같습니다. 다시 열어 주세요."); }
+      else toastMsg("목록을 불러오지 못했습니다");
+    }
+  }
+
+  function renderList() {
+    const box = $("#ctList");
+    $("#ctCount").textContent = rows.length ? rows.length + "건" : "";
+    if (!rows.length) {
+      box.innerHTML = '<div class="ct-empty">아직 등록한 계약이 없습니다.<br>오른쪽 <b>＋ 새 계약</b> 또는 <b>매매·전세·월세 예시</b>로 시작하세요.</div>';
+      return;
+    }
+    box.innerHTML = rows.map(r => {
+      const st = (r.stages || []).filter(s => s && s.on !== false);
+      const act = st.find(s => { const d = daysFrom(s.date); return d !== null && d >= 0; }) || st[st.length - 1] || null;
+      const badge = r.dealType === "매매" ? "sale" : (r.dealType === "전세" ? "jeonse" : "wolse");
+      const nextTxt = act ? `다음: ${esc(act.label)} ${esc(dShort(act.date) || "날짜 미정")}` : "단계 없음";
+      const ck = (r.checkedCount || 0) + "/" + (r.itemCount || 0);
+      return `<div class="ct-row${ed && ed.id === r.id ? " on" : ""}" data-id="${esc(r.id)}">
+        <div class="ct-row-main" data-act="edit">
+          <div class="ct-row-name">${esc(r.name || "(이름 없음)")} <span class="ct-badge ${badge}">${esc(r.dealType || "")}</span></div>
+          <div class="ct-row-prop">${esc(r.property || "")}</div>
+          <div class="ct-row-meta">${nextTxt} · 챙길 것 ${ck} · 수정 ${esc(stamp(r.updated_at))}</div>
+        </div>
+        <div class="ct-row-acts">
+          <button class="ct-btn mini" data-act="copy">링크</button>
+          <button class="ct-btn mini" data-act="edit">수정</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  /* ---------- 편집기 ---------- */
+  function blankData(dealType) {
+    return {
+      name: "", property: "", dealType: dealType || "매매", priceText: "", memo: "",
+      stages: STAGES.map(s => ({ key: s.key, label: s.label, on: s.key !== "mid", date: "", amount: "", note: "", prevDate: null, prevAmount: null, changedAt: null })),
+      items: []
+    };
+  }
+
+  function applyTemplate(dealType) {
+    if (!ed) return;
+    const t = TEMPLATES[dealType] || TEMPLATES["매매"];
+    ed.data.dealType = dealType;
+    ed.data.stages.forEach(s => {
+      const cfg = t.stages[s.key] || {};
+      s.on = cfg.on !== false;
+      if (s.key === "first" || s.key === "main") { if (cfg.amount) s.amount = cfg.amount; }
+      else if (cfg.amount) s.amount = cfg.amount;
+    });
+    // 기존 항목은 지우고 예시로 채움
+    ed.data.items = [];
+    STAGES.forEach(s => {
+      (t.items[s.key] || []).forEach(label => ed.data.items.push({ id: newItemId(), stage: s.key, label: label }));
+    });
+    renderEditor();
+    setEdMsg("예시를 채웠습니다. 날짜와 금액만 고치면 됩니다.", "ok");
+  }
+
+  function openEditor(id) {
+    if (id) {
+      const r = rows.find(x => x.id === id);
+      if (!r) return;
+      const data = {
+        name: r.name || "", property: r.property || "", dealType: r.dealType || "매매",
+        priceText: r.priceText || "", memo: r.memo || "",
+        stages: (r.stages && r.stages.length ? r.stages : blankData(r.dealType).stages).map(s => ({
+          key: s.key, label: s.label || (STAGES.find(d => d.key === s.key) || {}).label || s.key,
+          on: s.on !== false, date: s.date || "", amount: s.amount || "", note: s.note || "",
+          prevDate: s.prevDate || null, prevAmount: s.prevAmount || null, changedAt: s.changedAt || null
+        })),
+        items: []
+      };
+      // 목록 RPC 는 items 를 안 주므로 1건 조회
+      ed = { id: id, data: data, orig: null };
+      $("#ctEditor").hidden = false;
+      $("#ctEdTitle").textContent = (data.name || "계약") + " 수정";
+      renderEditor();
+      $("#ctEdMsg").textContent = "";
+      $("#ctShareUrl").textContent = shareUrlOf(id);
+      rpc("contract_admin", { p_pin: pin, p_action: "get", p_payload: { id: id } }).then(res => {
+        if (!res || !res.ok) { setEdMsg("내용을 불러오지 못했습니다.", "err"); return; }
+        const d = res.data || {};
+        ed.data = {
+          name: d.name || data.name, property: d.property || data.property, dealType: d.dealType || data.dealType,
+          priceText: d.priceText || "", memo: d.memo || "",
+          stages: (d.stages || data.stages).map(s => ({
+            key: s.key, label: s.label, on: s.on !== false, date: s.date || "", amount: s.amount || "",
+            note: s.note || "", prevDate: s.prevDate || null, prevAmount: s.prevAmount || null, changedAt: s.changedAt || null
+          })),
+          items: (d.items || []).map(it => ({ id: it.id, stage: it.stage, label: it.label }))
+        };
+        ed.orig = JSON.parse(JSON.stringify(ed.data));
+        renderEditor();
+      }).catch(() => setEdMsg("내용을 불러오지 못했습니다.", "err"));
+      return;
+    }
+    ed = { id: newId(), data: blankData("매매"), orig: null };
+    $("#ctEditor").hidden = false;
+    $("#ctEdTitle").textContent = "새 계약";
+    renderEditor();
+    setEdMsg("", "");
+    $("#ctShareUrl").textContent = "";
+    $("#ctFName").focus();
+  }
+
+  function stageOf(key) {
+    return (ed.data.stages || []).find(s => s.key === key) || null;
+  }
+
+  function renderEditor() {
+    if (!ed) return;
+    const d = ed.data;
+    $("#ctFName").value = d.name || "";
+    $("#ctFProp").value = d.property || "";
+    $("#ctFPrice").value = d.priceText || "";
+    $("#ctFMemo").value = d.memo || "";
+    $("#ctFDeal").value = d.dealType || "매매";
+    const box = $("#ctStages");
+    box.innerHTML = STAGES.map(def => {
+      const s = stageOf(def.key) || { key: def.key, label: def.label, on: true, date: "", amount: "", note: "" };
+      const items = (d.items || []).filter(it => it.stage === def.key);
+      const chg = (s.prevDate && s.date) ? `<span class="ct-hint">변경 이력 ${esc(dNum(s.prevDate))} → ${esc(dNum(s.date))}</span>` : "";
+      return `<div class="ct-stage${s.on === false ? " off" : ""}" data-key="${def.key}">
+        <div class="ct-stage-h">
+          <label><input type="checkbox" data-on="${def.key}" ${s.on === false ? "" : "checked"}> <span class="nm">${esc(def.label)}</span></label>
+          <span class="sp"></span>
+          ${chg}
+        </div>
+        <div class="ct-stage-b">
+          <input type="date" data-f="date" data-key="${def.key}" value2="${esc(s.date || "")}">
+          <input type="text" data-f="amount" data-key="${def.key}" value="${esc(s.amount || "")}" placeholder="금액 (예: 5,000만원)">
+        </div>
+        <div class="ct-stage-b" style="grid-template-columns:1fr; margin-top:6px">
+          <input type="text" data-f="note" data-key="${def.key}" value="${esc(s.note || "")}" placeholder="안내 문구 (선택 · 예: 신동아 사무실 2층)">
+        </div>
+        <div class="ct-items">
+          ${items.map(it => `<div class="ct-item-row"><input type="text" data-item="${esc(it.id)}" value="${esc(it.label)}"><button class="ct-btn mini danger" data-delitem="${esc(it.id)}" title="삭제">×</button></div>`).join("")}
+          <button class="ct-btn mini add" data-additem="${def.key}">＋ 챙길 것 추가</button>
+        </div>
+      </div>`;
+    }).join("");
+    // date input 값 (HTML 속성으로는 안 들어가므로 따로)
+    $$('#ctStages input[type="date"]').forEach(inp => {
+      const s = stageOf(inp.dataset.key);
+      if (s) inp.value = s.date || "";
+    });
+  }
+
+  function setEdMsg(m, kind) {
+    const el = $("#ctEdMsg");
+    if (!el) return;
+    el.textContent = m || "";
+    el.className = "ct-ed-msg" + (kind ? " " + kind : "");
+  }
+
+  function collectEditor() {
+    if (!ed) return;
+    ed.data.name = $("#ctFName").value.trim();
+    ed.data.property = $("#ctFProp").value.trim();
+    ed.data.dealType = $("#ctFDeal").value;
+    ed.data.priceText = smartAmount($("#ctFPrice").value);
+    ed.data.memo = $("#ctFMemo").value.trim();
+    $("#ctFPrice").value = ed.data.priceText;
+  }
+
+  function applyHistory(data, orig) {
+    const om = {};
+    ((orig && orig.stages) || []).forEach(s => { om[s.key] = s; });
+    (data.stages || []).forEach(s => {
+      const o = om[s.key];
+      if (!o) { s.prevDate = null; s.prevAmount = null; s.changedAt = null; return; }
+      if (s.date && o.date && s.date !== o.date) {
+        s.prevDate = o.date; s.changedAt = new Date().toISOString();
+        if (s.amount && o.amount && s.amount !== o.amount) s.prevAmount = o.amount;
+        else s.prevAmount = o.prevAmount || null;
+      } else {
+        s.prevDate = o.prevDate || null;
+        s.changedAt = o.changedAt || null;
+        if (s.amount && o.amount && s.amount !== o.amount) s.prevAmount = o.amount;
+        else s.prevAmount = o.prevAmount || null;
+      }
+    });
+  }
+
+  async function saveContract(quiet) {
+    if (!ed) return false;
+    collectEditor();
+    if (!ed.data.name) { setEdMsg("손님 이름을 넣어 주세요.", "err"); $("#ctFName").focus(); return false; }
+    applyHistory(ed.data, ed.orig);
+    ed.data.updatedAt = new Date().toISOString();
+    const btn = $("#ctSave");
+    if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+    try {
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: ed.id, data: ed.data } });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      ed.orig = JSON.parse(JSON.stringify(ed.data));
+      $("#ctShareUrl").textContent = shareUrlOf(ed.id);
+      if (!quiet) setEdMsg("저장했습니다. 손님 링크에 바로 반영됩니다.", "ok");
+      await loadList();
+      return true;
+    } catch (e) {
+      if (String(e.message) === "bad_pin") { lockOut(); return false; }
+      setEdMsg("저장하지 못했습니다: " + (e.message || "오류"), "err");
+      return false;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "저장"; }
+    }
+  }
+
+  function kakaoText() {
+    if (!ed) return "";
+    const name = (ed.data.name || "고객") + "님";
+    const url = shareUrlOf(ed.id);
+    return `안녕하세요, ${OFFICE.name}입니다.\n${name} 계약 진행 현황을 아래 링크에서 확인하실 수 있습니다.\n\n${url}\n\n· 날짜나 단계가 바뀌면 같은 링크에서 바로 반영됩니다.\n· '챙길 것'을 체크하시면 저희 쪽에도 바로 보입니다.\n문의: ${OFFICE.tel}`;
+  }
+
+  function lockOut() {
+    unlocked = false;
+    pin = "";
+    ed = null;
+    localStorage.removeItem(PIN_STORE);
+    $("#ctPanel").hidden = true;
+    $("#ctGate").hidden = false;
+    $("#ctPin").value = "";
+  }
+
+  /* ==========================================================
+     손님 화면
+     ========================================================== */
+  async function enterShare() {
+    $("#ctAdmin").hidden = true;
+    const el = $("#ctShare");
+    el.hidden = false;
+    el.innerHTML = '<div class="ctc-loading">계약 진행 현황을 불러오는 중…</div>';
+    await loadShare();
+    if (polling) clearInterval(polling);
+    polling = setInterval(() => { if (!document.hidden) loadShare(true); }, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadShare(true); });
+  }
+
+  async function loadShare(quiet) {
+    try {
+      const res = await rpc("contract_get", { p_id: cid });
+      if (!res || !res.ok || !res.data) {
+        $("#ctShare").innerHTML = `<div class="ctc-err">계약 정보를 찾을 수 없습니다.<br>링크 주소가 정확한지 확인해 주세요.<br><br>${esc(OFFICE.name)} · ${esc(OFFICE.tel)}</div>`;
+        return;
+      }
+      const prev = share && share.updated_at;
+      share = { data: res.data, checks: res.checks || {}, updated_at: res.updated_at };
+      if (quiet && prev === share.updated_at) return;
+      paintShare();
+    } catch (e) {
+      if (!share) {
+        $("#ctShare").innerHTML = '<div class="ctc-err">현황을 불러오지 못했습니다.<br>잠시 후 페이지를 새로고침해 주세요.</div>';
+      }
+    }
+  }
+
+  function activeStages(d) {
+    return (d.stages || []).filter(s => s && s.on !== false);
+  }
+
+  function nextStage(d) {
+    const st = activeStages(d);
+    if (!st.length) return null;
+    let i = st.findIndex(s => { const n = daysFrom(s.date); return n !== null && n >= 0; });
+    if (i < 0) i = st.length - 1;
+    return { stage: st[i], index: i, list: st };
+  }
+
+  function ddayText(s) {
+    const n = daysFrom(s);
+    if (n === null) return "";
+    if (n === 0) return "오늘";
+    if (n === 1) return "내일";
+    if (n > 1) return "D-" + n;
+    return "D+" + (-n);
+  }
+
+  function paintShare() {
+    const d = share.data || {};
+    const checks = share.checks || {};
+    const el = $("#ctShare");
+    const st = activeStages(d);
+    const nx = nextStage(d);
+    document.title = (d.name ? d.name + "님의 계약 진행" : "계약 진행") + " | " + OFFICE.name;
+
+    const badgeCls = d.dealType === "매매" ? "sale" : (d.dealType === "전세" ? "jeonse" : "wolse");
+
+    const stepsHtml = st.map((s, i) => {
+      const cls = i < nx.index ? "done" : (i === nx.index ? "now" : "");
+      return `<li class="${cls}">
+        <span class="dot">${i < nx.index ? "✓" : ""}</span>
+        <b>${esc(s.label)}</b>
+        <i>${esc(dShort(s.date) || "-")}</i>
+      </li>`;
+    }).join("");
+
+    const nextHtml = nx ? (() => {
+      const s = nx.stage;
+      const dd = ddayText(s.date);
+      const hot = dd === "오늘" || dd === "내일" || /^D\+/.test(dd);
+      return `<div class="ctc-next">
+        <div class="ctc-next-top"><span>다음은 ${esc(s.label)}</span>${dd ? `<span class="dday${hot ? " hot" : ""}">${esc(dd)}</span>` : ""}</div>
+        <div class="ctc-next-date">${esc(dLabel(s.date) || "날짜 미정")}</div>
+        <div class="ctc-next-amt">${esc(s.amount || "금액 미정")}</div>
+        ${s.note ? `<div class="ctc-next-note">${esc(s.note)}</div>` : ""}
+      </div>`;
+    })() : "";
+
+    const tlHtml = (d.stages || []).map(s => {
+      if (s.on === false) return "";
+      const on = nx && s.key === nx.stage.key;
+      const chg = [];
+      if (s.prevDate && s.date) chg.push(`변경됨 ${dNum(s.prevDate)} → ${dShort(s.date)}`);
+      if (s.prevAmount && s.amount) chg.push(`금액 변경 ${s.prevAmount} → ${s.amount}`);
+      return `<li class="${on ? "on" : ""}">
+        <span class="tl-dot"></span>
+        <div><span class="tl-lbl">${esc(s.label)}</span><span class="tl-date">${esc(dLabel(s.date) || "날짜 미정")}</span></div>
+        <span class="tl-amt">${esc(s.amount || "-")}</span>
+        ${chg.length ? `<div class="tl-chg">${esc(chg.join(" · "))}</div>` : ""}
+      </li>`;
+    }).join("");
+
+    el.innerHTML = `<div class="ctc">
+      <div class="ctc-head">
+        <div class="ctc-kicker">🤝 ${esc(OFFICE.name)}</div>
+        <h1>${esc(d.name || "고객")}님의 계약 진행</h1>
+        <div class="ctc-sub">${esc(d.property || "")}${d.dealType ? ` · <b>${esc(d.dealType)} ${esc(d.priceText || "")}</b>` : ""}</div>
+      </div>
+      ${d.memo ? `<div class="ctc-memo">${esc(d.memo)}</div>` : ""}
+      ${st.length ? `<ol class="ctc-steps">${stepsHtml}</ol>` : ""}
+      ${nextHtml}
+      <section class="ctc-sec">
+        <h2>단계별 날짜 · 금액</h2>
+        <ul class="ctc-tl">${tlHtml || '<li><div class="tl-off">등록된 단계가 없습니다.</div></li>'}</ul>
+      </section>
+      <section class="ctc-sec">
+        <h2>챙길 것</h2>
+        <div id="ctcChecks"></div>
+      </section>
+      <div class="ctc-office">
+        <div class="of-t">
+          <div class="of-n">${esc(OFFICE.name)}</div>
+          <div class="of-s">계약 진행 담당</div>
+          <div class="of-p">${esc(OFFICE.tel)}</div>
+        </div>
+        <a class="ctc-tel" href="tel:${esc(OFFICE.tel.replace(/[^0-9+]/g, ""))}">📞 전화</a>
+      </div>
+      <div class="ctc-foot">마지막 업데이트 ${esc(stamp(share.updated_at) || "-")}<br>날짜·단계가 바뀌면 이 페이지에서 바로 반영됩니다.</div>
+    </div>`;
+    paintChecks();
+    bindShare();
+  }
+
+  function paintChecks() {
+    const box = $("#ctcChecks");
+    if (!box) return;
+    const d = share.data || {};
+    const checks = share.checks || {};
+    const items = d.items || [];
+    if (!items.length) { box.innerHTML = '<div class="ct-hint">등록된 준비물이 없습니다.</div>'; return; }
+    const order = STAGES.map(s => s.key);
+    const groups = order.map(k => ({ key: k, label: (STAGES.find(s => s.key === k) || {}).label, list: items.filter(it => it.stage === k) }))
+      .filter(g => g.list.length);
+    box.innerHTML = groups.map(g => {
+      const done = g.list.filter(it => checks[it.id] === true).length;
+      return `<div class="ctc-ck">
+        <div class="ctc-ck-h"><b>${esc(g.label)}</b><span>${done}/${g.list.length}</span></div>
+        ${g.list.map(it => `<label class="ctc-item">
+          <input type="checkbox" data-item="${esc(it.id)}" ${checks[it.id] === true ? "checked" : ""}>
+          <span>${esc(it.label)}</span>
+        </label>`).join("")}
+      </div>`;
+    }).join("");
+  }
+
+  function bindShare() {
+    $$('#ctcChecks input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener("change", () => toggleItem(cb.dataset.item, cb.checked));
+    });
+  }
+
+  async function toggleItem(itemId, checked) {
+    if (!itemId || !share) return;
+    const before = share.checks[itemId] === true;
+    share.checks[itemId] = checked;
+    paintChecks();
+    bindShare();
+    try {
+      const res = await rpc("contract_toggle", { p_id: cid, p_item: itemId, p_checked: !!checked });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      share.checks = res.checks || share.checks;
+      share.updated_at = res.updated_at || share.updated_at;
+      paintChecks();
+      bindShare();
+    } catch (e) {
+      share.checks[itemId] = before;
+      paintChecks();
+      bindShare();
+      toastMsg("체크를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+    }
+  }
+
+  /* ==========================================================
+     바인딩 · 라우팅
+     ========================================================== */
+  function bindAdmin() {
+    const gateBtn = $("#ctUnlock");
+    const pinInput = $("#ctPin");
+    if (!gateBtn || !pinInput) return;
+
+    const doUnlock = async () => {
+      const v = pinInput.value.trim();
+      if (!v) { $("#ctGateMsg").textContent = "PIN을 넣어 주세요."; return; }
+      pin = v;
+      gateBtn.disabled = true; gateBtn.textContent = "확인 중…";
+      const ok = await tryUnlock(false);
+      gateBtn.disabled = false; gateBtn.textContent = "열기";
+      if (ok) {
+        if ($("#ctPinSave").checked) localStorage.setItem(PIN_STORE, pin);
+        else localStorage.removeItem(PIN_STORE);
+        pinInput.value = "";
+        loadList();
+      }
+    };
+    gateBtn.addEventListener("click", doUnlock);
+    pinInput.addEventListener("keydown", e => { if (e.key === "Enter") doUnlock(); });
+
+    $("#ctLock").addEventListener("click", () => {
+      lockOut();
+      toastMsg("잠갔습니다");
+    });
+    $("#ctReload").addEventListener("click", loadList);
+    $("#ctNew").addEventListener("click", () => openEditor(null));
+    $("#ctEdClose").addEventListener("click", () => { ed = null; $("#ctEditor").hidden = true; renderList(); });
+    $("#ctSave").addEventListener("click", () => saveContract(false));
+    $("#ctDelete").addEventListener("click", async () => {
+      if (!ed) return;
+      if (!confirm("이 계약을 삭제할까요?\n손님 링크도 함께 사용할 수 없게 됩니다.")) return;
+      try {
+        const res = await rpc("contract_admin", { p_pin: pin, p_action: "delete", p_payload: { id: ed.id } });
+        if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+        ed = null; $("#ctEditor").hidden = true;
+        await loadList();
+        toastMsg("삭제했습니다");
+      } catch (e) { setEdMsg("삭제하지 못했습니다.", "err"); }
+    });
+    $("#ctCopyLink").addEventListener("click", async () => {
+      if (!ed) return;
+      if (!ed.orig) { const ok = await saveContract(true); if (!ok) return; }
+      const url = shareUrlOf(ed.id);
+      try { await copyText(url); toastMsg("공유 링크를 복사했습니다"); setEdMsg("링크 복사: " + url, "ok"); }
+      catch (e) { setEdMsg("복사하지 못했습니다. 아래 주소를 직접 복사해 주세요: " + url, "err"); }
+    });
+    $("#ctOpenLink").addEventListener("click", async () => {
+      if (!ed) return;
+      if (!ed.orig) { const ok = await saveContract(true); if (!ok) return; }
+      window.open(shareUrlOf(ed.id), "_blank");
+    });
+    $("#ctKakao").addEventListener("click", async () => {
+      if (!ed) return;
+      if (!ed.orig) { const ok = await saveContract(true); if (!ok) return; }
+      try { await copyText(kakaoText()); toastMsg("카톡 안내 문구를 복사했습니다"); }
+      catch (e) { window.prompt("아래 문구를 복사하세요", kakaoText()); }
+    });
+    $("#ctChangePin").addEventListener("click", async () => {
+      const a = window.prompt("새 관리자 PIN (6자 이상)");
+      if (!a) return;
+      if (a.length < 6) { toastMsg("6자 이상으로 정해 주세요"); return; }
+      const b = window.prompt("새 PIN을 한 번 더 입력해 주세요");
+      if (a !== b) { toastMsg("두 번 입력한 PIN이 다릅니다"); return; }
+      try {
+        const res = await rpc("contract_admin", { p_pin: pin, p_action: "set_pin", p_payload: { newPin: a } });
+        if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+        pin = a;
+        localStorage.setItem(PIN_STORE, pin);
+        toastMsg("PIN을 바꿨습니다");
+      } catch (e) { toastMsg("PIN을 바꾸지 못했습니다"); }
+    });
+
+    // 대표 이벤트 위임
+    $("#ctList").addEventListener("click", async e => {
+      const row = e.target.closest(".ct-row"); if (!row) return;
+      const actEl = e.target.closest("[data-act]");
+      const act = actEl ? actEl.dataset.act : "";
+      const id = row.dataset.id;
+      if (act === "copy") {
+        try { await copyText(shareUrlOf(id)); toastMsg("공유 링크를 복사했습니다"); }
+        catch (err) { window.prompt("아래 주소를 복사하세요", shareUrlOf(id)); }
+        return;
+      }
+      openEditor(id);
+    });
+
+    $("#ctStages").addEventListener("input", e => {
+      if (!ed) return;
+      const t = e.target;
+      if (t.dataset.f) {
+        const s = stageOf(t.dataset.key); if (!s) return;
+        if (t.dataset.f === "date") s.date = t.value;
+        else if (t.dataset.f === "amount") s.amount = t.value;
+        else if (t.dataset.f === "note") s.note = t.value;
+      } else if (t.dataset.item) {
+        const it = (ed.data.items || []).find(x => x.id === t.dataset.item);
+        if (it) it.label = t.value;
+      }
+    });
+    $("#ctStages").addEventListener("change", e => {
+      if (!ed) return;
+      const t = e.target;
+      if (t.dataset.on) {
+        const s = stageOf(t.dataset.on); if (!s) return;
+        s.on = t.checked;
+        t.closest(".ct-stage").classList.toggle("off", !t.checked);
+      } else if (t.dataset.f === "amount") {
+        const s = stageOf(t.dataset.key); if (!s) return;
+        s.amount = smartAmount(t.value);
+        t.value = s.amount;
+      }
+    });
+    $("#ctStages").addEventListener("blur", e => {
+      const t = e.target;
+      if (ed && t.dataset && t.dataset.f === "amount") {
+        const s = stageOf(t.dataset.key); if (!s) return;
+        s.amount = smartAmount(t.value);
+        t.value = s.amount;
+      }
+    }, true);
+    $("#ctStages").addEventListener("click", e => {
+      if (!ed) return;
+      const add = e.target.closest("[data-additem]");
+      if (add) {
+        ed.data.items.push({ id: newItemId(), stage: add.dataset.additem, label: "" });
+        renderEditor();
+        const box = add.closest(".ct-items");
+        const last = box ? box.querySelector(".ct-item-row:last-child input") : null;
+        if (last) last.focus();
+        return;
+      }
+      const del = e.target.closest("[data-delitem]");
+      if (del) {
+        ed.data.items = (ed.data.items || []).filter(x => x.id !== del.dataset.delitem);
+        renderEditor();
+      }
+    });
+    $$("#ctEditor .ct-tpl [data-tpl]").forEach(b => b.addEventListener("click", () => applyTemplate(b.dataset.tpl)));
+    $("#ctFPrice").addEventListener("blur", () => {
+      if (!ed) return;
+      const v = smartAmount($("#ctFPrice").value);
+      $("#ctFPrice").value = v;
+      ed.data.priceText = v;
+    });
+  }
+
+  function onEnter() {
+    if (cid) { if (!share) enterShare(); return; }
+    enterAdmin();
+  }
+
+  window.__ct = {
+    onEnter: onEnter,
+    openEditor: openEditor,
+    get state() { return { rows, ed, unlocked, cid }; }
+  };
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    const params = new URLSearchParams(location.search);
+    const cParam = (params.get("c") || params.get("id") || "").trim();
+    if (cParam && /^[A-Za-z0-9_-]{16,40}$/.test(cParam)) {
+      cid = cParam;
+      window.__ctCustomer = true;
+      document.documentElement.classList.add("ct-customer");
+      const v = document.getElementById("view-contract");
+      if (v) v.classList.add("on");
+      enterShare();
+      return;
+    }
+    bindAdmin();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
 </script>
 </body>
 </html>
