@@ -684,7 +684,12 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ct-stage-h .nm{font-weight:800; font-size:13px; flex:none}
 .ct-stage-h .sp{flex:1}
 .ct-stage-h label{display:flex; align-items:center; gap:5px; font-size:11.5px; color:#64748B; font-weight:700}
-.ct-stage-b{display:grid; grid-template-columns:130px minmax(0,1fr); gap:8px; margin-top:8px}
+.ct-stage-b{display:grid; grid-template-columns:158px minmax(0,1fr); gap:8px; margin-top:8px}
+.ct-date-wrap{display:flex; gap:4px; min-width:0}
+.ct-date-wrap input{flex:1; min-width:0}
+.ct-cal{flex:none; width:34px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; font-size:13px; padding:0}
+.ct-cal:hover{border-color:#BFD5FE; background:#F7FAFF}
+.ct-invalid{border-color:#FCA5A5 !important; background:#FEF2F2 !important}
 .ct-stage-b.cols3{grid-template-columns:130px 130px minmax(0,1fr)}
 .ct-stage-b input{padding:7px 9px; border:1px solid var(--line); border-radius:8px; font-size:13px; width:100%}
 .ct-stage-note{grid-column:1/-1}
@@ -1479,6 +1484,7 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
             <label class="ct-f"><span>안내 메모 (손님 화면 상단에 노란 박스로 표시 · 선택)</span><textarea id="ctFMemo" placeholder="예: 잔금일은 매도인 일정에 따라 조정될 수 있습니다."></textarea></label>
 
             <div class="ct-stages" id="ctStages"></div>
+            <input type="date" id="ctCalHidden" accept="" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0" tabindex="-1" aria-hidden="true">
 
             <div class="ct-ed-actions">
               <button class="ct-btn pri" id="ctSave">저장</button>
@@ -6476,6 +6482,22 @@ document.addEventListener("DOMContentLoaded", init);
     if (/^\d+$/.test(t)) return wonText(t) || t;
     return t;
   }
+  /* 날짜 입력 해석: 2026-12-03 / 2026.12.3 / 20261203 / 12-03 / 12.3 / 1203 모두 허용 */
+  function parseDate(v) {
+    const t = String(v == null ? "" : v).replace(/\s+/g, "").replace(/[년월일]/g, "-").replace(/[.\/]/g, "-");
+    if (!t) return "";
+    const now = new Date();
+    let y = now.getFullYear(), m = 0, d = 0, mm;
+    if ((mm = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t))) { y = +mm[1]; m = +mm[2]; d = +mm[3]; }
+    else if ((mm = /^(\d{4})(\d{2})(\d{2})$/.exec(t))) { y = +mm[1]; m = +mm[2]; d = +mm[3]; }
+    else if ((mm = /^(\d{1,2})-(\d{1,2})$/.exec(t))) { m = +mm[1]; d = +mm[2]; }
+    else if ((mm = /^(\d{2})(\d{2})$/.exec(t))) { m = +mm[1]; d = +mm[2]; }
+    else return "";
+    if (m < 1 || m > 12 || d < 1 || d > 31) return "";
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return "";
+    return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  }
   function dparse(s) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
     if (!m) return null;
@@ -6745,7 +6767,10 @@ document.addEventListener("DOMContentLoaded", init);
           ${chg}
         </div>
         <div class="ct-stage-b">
-          <input type="date" data-f="date" data-key="${def.key}" value2="${esc(s.date || "")}">
+          <div class="ct-date-wrap">
+            <input type="text" data-f="date" data-key="${def.key}" value="${esc(s.date || "")}" inputmode="numeric" placeholder="2026-12-03">
+            <button type="button" class="ct-cal" data-cal="${def.key}" title="달력에서 고르기">📅</button>
+          </div>
           <input type="text" data-f="amount" data-key="${def.key}" value="${esc(s.amount || "")}" placeholder="금액 (예: 5,000만원)">
         </div>
         <div class="ct-stage-b" style="grid-template-columns:1fr; margin-top:6px">
@@ -6757,11 +6782,6 @@ document.addEventListener("DOMContentLoaded", init);
         </div>
       </div>`;
     }).join("");
-    // date input 값 (HTML 속성으로는 안 들어가므로 따로)
-    $$('#ctStages input[type="date"]').forEach(inp => {
-      const s = stageOf(inp.dataset.key);
-      if (s) inp.value = s.date || "";
-    });
   }
 
   function setEdMsg(m, kind) {
@@ -7116,7 +7136,7 @@ document.addEventListener("DOMContentLoaded", init);
       const t = e.target;
       if (t.dataset.f) {
         const s = stageOf(t.dataset.key); if (!s) return;
-        if (t.dataset.f === "date") s.date = t.value;
+        if (t.dataset.f === "date") { const p = parseDate(t.value); s.date = p; t.classList.toggle("ct-invalid", !!String(t.value).trim() && !p); }
         else if (t.dataset.f === "amount") s.amount = t.value;
         else if (t.dataset.f === "note") s.note = t.value;
       } else if (t.dataset.item) {
@@ -7139,6 +7159,15 @@ document.addEventListener("DOMContentLoaded", init);
     });
     $("#ctStages").addEventListener("blur", e => {
       const t = e.target;
+      if (ed && t.dataset && t.dataset.f === "date") {
+        const s = stageOf(t.dataset.key); if (!s) return;
+        const p = parseDate(t.value);
+        s.date = p;
+        t.value = p || "";
+        t.classList.toggle("ct-invalid", false);
+        if (!p && String(t.value).trim()) setEdMsg("날짜는 2026-12-03 처럼 넣어 주세요.", "err");
+        else setEdMsg("", "");
+      }
       if (ed && t.dataset && t.dataset.f === "amount") {
         const s = stageOf(t.dataset.key); if (!s) return;
         s.amount = smartAmount(t.value);
@@ -7147,6 +7176,15 @@ document.addEventListener("DOMContentLoaded", init);
     }, true);
     $("#ctStages").addEventListener("click", e => {
       if (!ed) return;
+      const cal = e.target.closest("[data-cal]");
+      if (cal) {
+        const s = stageOf(cal.dataset.cal); if (!s) return;
+        const hid = $("#ctCalHidden");
+        hid.value = s.date || new Date().toISOString().slice(0, 10);
+        hid.dataset.key = cal.dataset.cal;
+        try { hid.showPicker(); } catch (err) { try { hid.click(); } catch (e2) {} }
+        return;
+      }
       const add = e.target.closest("[data-additem]");
       if (add) {
         ed.data.items.push({ id: newItemId(), stage: add.dataset.additem, label: "" });
@@ -7175,6 +7213,13 @@ document.addEventListener("DOMContentLoaded", init);
       el.addEventListener("input", () => { if (ed) ed.data[key] = el.value; });
     });
     $("#ctFDeal").addEventListener("change", () => { if (ed) ed.data.dealType = $("#ctFDeal").value; });
+    const calHid = $("#ctCalHidden");
+    if (calHid) calHid.addEventListener("change", () => {
+      if (!ed || !calHid.dataset.key || !calHid.value) return;
+      const s = stageOf(calHid.dataset.key); if (!s) return;
+      s.date = calHid.value;
+      renderEditor();
+    });
   }
 
   function onEnter() {
