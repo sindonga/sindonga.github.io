@@ -6667,7 +6667,7 @@ document.addEventListener("DOMContentLoaded", init);
         <div class="ct-row-main" data-act="edit">
           <div class="ct-row-name">${esc(r.name || "(이름 없음)")} <span class="ct-badge ${badge}">${esc(r.dealType || "")}</span></div>
           <div class="ct-row-prop">${esc(r.property || "")}</div>
-          <div class="ct-row-meta">${nextTxt} · 챙길 것 ${ck} · 수정 ${esc(stamp(r.updated_at))}</div>
+          <div class="ct-row-meta">${nextTxt} · 체크 ${r.checkedCount || 0}건 · 수정 ${esc(stamp(r.updated_at))}</div>
         </div>
         <div class="ct-row-acts">
           <button class="ct-btn mini" data-act="copy">링크</button>
@@ -6843,6 +6843,8 @@ document.addEventListener("DOMContentLoaded", init);
       ed.orig = JSON.parse(JSON.stringify(ed.data));
       $("#ctShareUrl").textContent = shareUrlOf(ed.id);
       if (!quiet) setEdMsg("저장했습니다. 손님 링크에 바로 반영됩니다.", "ok");
+      const ttl = $("#ctEdTitle");
+      if (ttl) ttl.textContent = (ed.data.name || "계약") + " 수정";
       await loadList();
       return true;
     } catch (e) {
