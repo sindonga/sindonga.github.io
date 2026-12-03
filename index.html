@@ -6768,7 +6768,7 @@ document.addEventListener("DOMContentLoaded", init);
     box.innerHTML = STAGES.map(def => {
       const s = stageOf(def.key) || { key: def.key, label: def.label, on: true, date: "", amount: "", note: "" };
       const items = (d.items || []).filter(it => it.stage === def.key);
-      const chg = (s.prevDate && s.date) ? `<span class="ct-hint">변경 이력 ${esc(dNum(s.prevDate))} → ${esc(dNum(s.date))}</span>` : "";
+      const chg = (s.prevDate && s.date) ? `<span class="ct-hint">변경 이력 ${esc(dShort(s.prevDate))} → ${esc(dShort(s.date))}</span>` : "";
       return `<div class="ct-stage${s.on === false ? " off" : ""}" data-key="${def.key}">
         <div class="ct-stage-h">
           <label><input type="checkbox" data-on="${def.key}" ${s.on === false ? "" : "checked"}> <span class="nm">${esc(def.label)}</span></label>
@@ -6959,7 +6959,7 @@ document.addEventListener("DOMContentLoaded", init);
       if (s.on === false) return "";
       const on = nx && s.key === nx.stage.key;
       const chg = [];
-      if (s.prevDate && s.date) chg.push(`변경됨 ${dNum(s.prevDate)} → ${dShort(s.date)}`);
+      if (s.prevDate && s.date) chg.push(`변경됨 ${dShort(s.prevDate)} → ${dShort(s.date)}`);
       if (s.prevAmount && s.amount) chg.push(`금액 변경 ${s.prevAmount} → ${s.amount}`);
       return `<li class="${on ? "on" : ""}">
         <span class="tl-dot"></span>
