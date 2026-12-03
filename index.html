@@ -1486,6 +1486,10 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
             </div>
             <label class="ct-f"><span>물건명 / 주소</span><input type="text" id="ctFProp" placeholder="예: 목련 902동 1502호 · 안양시 동안구 호계동"></label>
             <label class="ct-f"><span>금액 표시</span><input type="text" id="ctFPrice" placeholder="예: 1억 8,400만원 (숫자만 넣으면 자동 변환)"></label>
+            <div class="ct-f2">
+              <label class="ct-f"><span>중개사무소 / 담당자 (손님 화면 하단)</span><input type="text" id="ctFOfficeName" placeholder="신동아공인중개사사무소"></label>
+              <label class="ct-f"><span>문의 전화번호</span><input type="text" id="ctFOfficeTel" placeholder="031-388-7788" inputmode="tel"></label>
+            </div>
             <label class="ct-f"><span>안내 메모 (손님 화면 상단에 노란 박스로 표시 · 선택)</span><textarea id="ctFMemo" placeholder="예: 잔금일은 매도인 일정에 따라 조정될 수 있습니다."></textarea></label>
 
             <div class="ct-stages" id="ctStages"></div>
@@ -6412,7 +6416,8 @@ document.addEventListener("DOMContentLoaded", init);
     { key: "balance", label: "잔금" },
     { key: "move", label: "입주" }
   ];
-  const OFFICE = { name: "신동아공인중개사사무소", tel: "031-383-8050" };
+  const OFFICE = { name: "신동아공인중개사사무소", tel: "031-388-7788" };
+  const OFFICE_STORE = "shindonga.contract.office.v1";
   const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
   const TEMPLATES = {
@@ -6486,6 +6491,35 @@ document.addEventListener("DOMContentLoaded", init);
     if (!t) return "";
     if (/^\d+$/.test(t)) return wonText(t) || t;
     return t;
+  }
+  /* 사무소 상호·전화: 계약에 저장된 office_name·office_tel 우선, 없으면 기본값 */
+  function officeOf(d) {
+    const s = d || {};
+    return {
+      name: String(s.office_name || "").trim() || OFFICE.name,
+      tel: String(s.office_tel || "").trim() || OFFICE.tel
+    };
+  }
+  /* 마지막으로 저장한 상호·전화 = 새 계약 기본값 (이 브라우저에만 저장) */
+  function rememberedOffice() {
+    try {
+      const j = JSON.parse(localStorage.getItem(OFFICE_STORE) || "null");
+      if (j && typeof j === "object") {
+        return {
+          name: String(j.name || "").trim() || OFFICE.name,
+          tel: String(j.tel || "").trim() || OFFICE.tel
+        };
+      }
+    } catch (e) { /* noop */ }
+    return { name: OFFICE.name, tel: OFFICE.tel };
+  }
+  function rememberOffice(name, tel) {
+    try {
+      localStorage.setItem(OFFICE_STORE, JSON.stringify({
+        name: String(name || "").trim() || OFFICE.name,
+        tel: String(tel || "").trim() || OFFICE.tel
+      }));
+    } catch (e) { /* noop */ }
   }
   /* 날짜 입력 해석: 2026-12-03 / 2026.12.3 / 20261203 / 12-03 / 12.3 / 1203 모두 허용 */
   function parseDate(v) {
@@ -6679,8 +6713,10 @@ document.addEventListener("DOMContentLoaded", init);
 
   /* ---------- 편집기 ---------- */
   function blankData(dealType) {
+    const off = rememberedOffice();
     return {
       name: "", property: "", dealType: dealType || "매매", priceText: "", memo: "",
+      office_name: off.name, office_tel: off.tel,
       stages: STAGES.map(s => ({ key: s.key, label: s.label, on: s.key !== "mid", date: "", amount: "", note: "", prevDate: null, prevAmount: null, changedAt: null })),
       items: []
     };
@@ -6712,6 +6748,7 @@ document.addEventListener("DOMContentLoaded", init);
       const data = {
         name: r.name || "", property: r.property || "", dealType: r.dealType || "매매",
         priceText: r.priceText || "", memo: r.memo || "",
+        office_name: r.office_name || OFFICE.name, office_tel: r.office_tel || OFFICE.tel,
         stages: (r.stages && r.stages.length ? r.stages : blankData(r.dealType).stages).map(s => ({
           key: s.key, label: s.label || (STAGES.find(d => d.key === s.key) || {}).label || s.key,
           on: s.on !== false, date: s.date || "", amount: s.amount || "", note: s.note || "",
@@ -6732,6 +6769,7 @@ document.addEventListener("DOMContentLoaded", init);
         ed.data = {
           name: d.name || data.name, property: d.property || data.property, dealType: d.dealType || data.dealType,
           priceText: d.priceText || "", memo: d.memo || "",
+          office_name: d.office_name || data.office_name, office_tel: d.office_tel || data.office_tel,
           stages: (d.stages || data.stages).map(s => ({
             key: s.key, label: s.label, on: s.on !== false, date: s.date || "", amount: s.amount || "",
             note: s.note || "", prevDate: s.prevDate || null, prevAmount: s.prevAmount || null, changedAt: s.changedAt || null
@@ -6764,6 +6802,9 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ctFPrice").value = d.priceText || "";
     $("#ctFMemo").value = d.memo || "";
     $("#ctFDeal").value = d.dealType || "매매";
+    const off = officeOf(d);
+    $("#ctFOfficeName").value = off.name;
+    $("#ctFOfficeTel").value = off.tel;
     const box = $("#ctStages");
     box.innerHTML = STAGES.map(def => {
       const s = stageOf(def.key) || { key: def.key, label: def.label, on: true, date: "", amount: "", note: "" };
@@ -6807,7 +6848,11 @@ document.addEventListener("DOMContentLoaded", init);
     ed.data.dealType = $("#ctFDeal").value;
     ed.data.priceText = smartAmount($("#ctFPrice").value);
     ed.data.memo = $("#ctFMemo").value.trim();
+    ed.data.office_name = ($("#ctFOfficeName").value || "").trim() || OFFICE.name;
+    ed.data.office_tel = ($("#ctFOfficeTel").value || "").trim() || OFFICE.tel;
     $("#ctFPrice").value = ed.data.priceText;
+    $("#ctFOfficeName").value = ed.data.office_name;
+    $("#ctFOfficeTel").value = ed.data.office_tel;
   }
 
   function applyHistory(data, orig) {
@@ -6841,6 +6886,7 @@ document.addEventListener("DOMContentLoaded", init);
       const res = await rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: ed.id, data: ed.data } });
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
       ed.orig = JSON.parse(JSON.stringify(ed.data));
+      rememberOffice(ed.data.office_name, ed.data.office_tel);
       $("#ctShareUrl").textContent = shareUrlOf(ed.id);
       if (!quiet) setEdMsg("저장했습니다. 손님 링크에 바로 반영됩니다.", "ok");
       const ttl = $("#ctEdTitle");
@@ -6860,7 +6906,8 @@ document.addEventListener("DOMContentLoaded", init);
     if (!ed) return "";
     const name = (ed.data.name || "고객") + "님";
     const url = shareUrlOf(ed.id);
-    return `안녕하세요, ${OFFICE.name}입니다.\n${name} 계약 진행 현황을 아래 링크에서 확인하실 수 있습니다.\n\n${url}\n\n· 날짜나 단계가 바뀌면 같은 링크에서 바로 반영됩니다.\n· '챙길 것'을 체크하시면 저희 쪽에도 바로 보입니다.\n문의: ${OFFICE.tel}`;
+    const off = officeOf(ed.data);
+    return `안녕하세요, ${off.name}입니다.\n${name} 계약 진행 현황을 아래 링크에서 확인하실 수 있습니다.\n\n${url}\n\n· 날짜나 단계가 바뀌면 같은 링크에서 바로 반영됩니다.\n· '챙길 것'을 체크하시면 저희 쪽에도 바로 보입니다.\n문의: ${off.tel}`;
   }
 
   function lockOut() {
@@ -6932,7 +6979,8 @@ document.addEventListener("DOMContentLoaded", init);
     const el = $("#ctShare");
     const st = activeStages(d);
     const nx = nextStage(d);
-    document.title = (d.name ? d.name + "님의 계약 진행" : "계약 진행") + " | " + OFFICE.name;
+    const off = officeOf(d);
+    document.title = (d.name ? d.name + "님의 계약 진행" : "계약 진행") + " | " + off.name;
 
     const badgeCls = d.dealType === "매매" ? "sale" : (d.dealType === "전세" ? "jeonse" : "wolse");
 
@@ -6973,7 +7021,7 @@ document.addEventListener("DOMContentLoaded", init);
 
     el.innerHTML = `<div class="ctc">
       <div class="ctc-head">
-        <div class="ctc-kicker">🤝 ${esc(OFFICE.name)}</div>
+        <div class="ctc-kicker">🤝 ${esc(off.name)}</div>
         <h1>${esc(d.name || "고객")}님의 계약 진행</h1>
         <div class="ctc-sub">${esc(d.property || "")}${d.dealType ? ` · <b>${esc(d.dealType)} ${esc(d.priceText || "")}</b>` : ""}</div>
       </div>
@@ -6990,11 +7038,11 @@ document.addEventListener("DOMContentLoaded", init);
       </section>
       <div class="ctc-office">
         <div class="of-t">
-          <div class="of-n">${esc(OFFICE.name)}</div>
+          <div class="of-n">${esc(off.name)}</div>
           <div class="of-s">계약 진행 담당</div>
-          <div class="of-p">${esc(OFFICE.tel)}</div>
+          <div class="of-p">${esc(off.tel)}</div>
         </div>
-        <a class="ctc-tel" href="tel:${esc(OFFICE.tel.replace(/[^0-9+]/g, ""))}">📞 전화</a>
+        <a class="ctc-tel" href="tel:${esc(off.tel.replace(/[^0-9+]/g, ""))}">📞 전화</a>
       </div>
       <div class="ctc-foot">마지막 업데이트 ${esc(stamp(share.updated_at) || "-")}<br>날짜·단계가 바뀌면 이 페이지에서 바로 반영됩니다.</div>
     </div>`;
@@ -7220,7 +7268,8 @@ document.addEventListener("DOMContentLoaded", init);
       ed.data.priceText = v;
     });
     // 기본 정보 입력도 즉시 초안에 반영 (예시 채우기·다시 그리기에 값이 지워지지 않게)
-    [["#ctFName", "name"], ["#ctFProp", "property"], ["#ctFPrice", "priceText"], ["#ctFMemo", "memo"]].forEach(([sel, key]) => {
+    [["#ctFName", "name"], ["#ctFProp", "property"], ["#ctFPrice", "priceText"], ["#ctFMemo", "memo"],
+     ["#ctFOfficeName", "office_name"], ["#ctFOfficeTel", "office_tel"]].forEach(([sel, key]) => {
       const el = $(sel); if (!el) return;
       el.addEventListener("input", () => { if (ed) ed.data[key] = el.value; });
     });
