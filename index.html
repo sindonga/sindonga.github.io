@@ -6770,6 +6770,7 @@ document.addEventListener("DOMContentLoaded", init);
     });
     renderEditor();
     setEdMsg("예시를 채웠습니다. 날짜와 금액만 고치면 됩니다.", "ok");
+    setTimeout(() => { if (dirty) setEdMsg("예시를 채웠습니다 · 날짜와 금액을 고친 뒤 저장을 누르세요.", "ok"); }, 0);
   }
 
   function openEditor(id) {
@@ -6894,7 +6895,7 @@ document.addEventListener("DOMContentLoaded", init);
       try { inp.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* noop */ }
       try { inp.focus(); } catch (e) { /* noop */ }
     }
-    setEdMsg("단계를 추가했습니다 · 이름을 넣고 저장을 눌러야 손님 화면에 반영됩니다.", "warn");
+    setTimeout(() => setEdMsg("단계를 추가했습니다 · 이름을 넣고 저장을 눌러야 손님 화면에 반영됩니다.", "warn"), 0);
   }
 
   function moveStage(key, dir) {
@@ -6927,7 +6928,7 @@ document.addEventListener("DOMContentLoaded", init);
     ed.data.items = (ed.data.items || []).filter(it => it.stage !== key);
     renderEditor();
     setDirty(true);
-    setEdMsg("단계를 삭제했습니다 · 저장을 눌러야 손님 화면에 반영됩니다.", "warn");
+    setTimeout(() => setEdMsg("단계를 삭제했습니다 · 저장을 눌러야 손님 화면에 반영됩니다.", "warn"), 0);
   }
 
   function setEdMsg(m, kind) {
