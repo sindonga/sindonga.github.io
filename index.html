@@ -7169,6 +7169,12 @@ document.addEventListener("DOMContentLoaded", init);
       $("#ctFPrice").value = v;
       ed.data.priceText = v;
     });
+    // 기본 정보 입력도 즉시 초안에 반영 (예시 채우기·다시 그리기에 값이 지워지지 않게)
+    [["#ctFName", "name"], ["#ctFProp", "property"], ["#ctFPrice", "priceText"], ["#ctFMemo", "memo"]].forEach(([sel, key]) => {
+      const el = $(sel); if (!el) return;
+      el.addEventListener("input", () => { if (ed) ed.data[key] = el.value; });
+    });
+    $("#ctFDeal").addEventListener("change", () => { if (ed) ed.data.dealType = $("#ctFDeal").value; });
   }
 
   function onEnter() {
