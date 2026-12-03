@@ -7164,6 +7164,7 @@ document.addEventListener("DOMContentLoaded", init);
       $("#ctPanel").hidden = false;
       if (msg) msg.textContent = "";
       renderList();
+      hydrateList();
       loadTemplates().catch(() => {});
       return true;
     } catch (e) {
@@ -7185,10 +7186,33 @@ document.addEventListener("DOMContentLoaded", init);
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
       rows = filterRows(res.rows);
       renderList();
+      hydrateList();
     } catch (e) {
       if (String(e.message) === "bad_pin") { lockOut(); toastMsg("PIN이 바뀐 것 같습니다. 다시 열어 주세요."); }
       else toastMsg("목록을 불러오지 못했습니다");
     }
+  }
+
+  /* 목록 응답에는 단계별 챙길 것이 없어(개수만) '다음'을 손님 화면과 같이 판단하려면
+     같은 날 단계가 겹친 행·오늘 단계가 있는 행만 1건씩 받아 items·checks 를 붙인다. */
+  function rowNeedsDetail(r) {
+    if (!r || r.items) return false;
+    const st = (r.stages || []).filter(s => s && s.on !== false);
+    return st.some((s, k) => {
+      const n = daysFrom(s.date);
+      if (n === 0) return true;                       // 오늘 단계
+      if (n === null) return false;
+      return st.some((t, j) => j > k && t.date === s.date);  // 같은 날짜 뒤 단계
+    });
+  }
+
+  async function hydrateList() {
+    const need = rows.filter(rowNeedsDetail);
+    if (!need.length) return;
+    await Promise.all(need.map(r => rpc("contract_get", { p_id: r.id }).then(g => {
+      if (g && g.ok && g.data) { r.items = g.data.items || []; r.checks = g.checks || r.checks || {}; }
+    }).catch(() => {})));
+    renderList();
   }
 
   function renderList() {
