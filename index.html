@@ -716,6 +716,37 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ct-item-row .ct-btn.mini{padding:4px 7px}
 .ct-items .add{align-self:flex-start; margin-top:2px}
 
+/* ---------- 📋 챙길 것 템플릿 ---------- */
+.ct-items-btns{display:flex; gap:6px; flex-wrap:wrap; margin-top:2px}
+.ct-items-btns .add{align-self:auto; margin-top:0}
+.ct-btn.tplpick{border-color:#C7D7FE; background:#F5F9FF; color:#1D4ED8}
+.ct-stage.flash{border-color:#93B4FD; box-shadow:0 0 0 3px rgba(37,99,235,.22)}
+.ct-modal{position:fixed; inset:0; z-index:80; background:rgba(15,23,42,.45); display:flex; align-items:flex-start; justify-content:center; padding:18px 10px; overflow:auto}
+.ct-modal[hidden]{display:none}
+.ct-modal-card{width:100%; max-width:720px; margin:auto; background:#fff; border-radius:16px; box-shadow:0 24px 60px rgba(15,23,42,.3); padding:16px}
+.ct-modal-card.small{max-width:460px}
+.ct-modal-h{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.ct-modal-h b{font-size:15px}
+.ct-modal-h .sp{flex:1}
+.ct-modal-f{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+.ct-modal-f .sp{flex:1}
+.ct-tpl-note{font-size:11.5px; color:#94A3B8; line-height:1.55; margin-bottom:10px}
+.ct-tpl-list{display:flex; flex-direction:column; gap:9px; max-height:min(64vh,560px); overflow:auto}
+.ct-tpl-card{border:1px solid var(--line); border-radius:12px; padding:10px 11px; background:#FCFDFF}
+.ct-tpl-card-h{display:flex; align-items:center; gap:7px; margin-bottom:7px}
+.ct-tpl-name{flex:1; min-width:0; padding:6px 8px; border:1px solid var(--line); border-radius:8px; font-size:13px; font-weight:800; font-family:inherit; background:#fff; color:#0F172A}
+.ct-tpl-name:focus{outline:none; border-color:#93B4FD; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ct-tpl-card-h .ct-stg-btn{flex:none}
+.ct-tpl-items{display:flex; flex-direction:column; gap:5px}
+.ct-tpl-items .ct-btn{align-self:flex-start; margin-top:2px}
+.ct-tpl-pick{display:block; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:11px; padding:10px 12px; cursor:pointer; font-family:inherit}
+.ct-tpl-pick:hover{border-color:#BFD5FE; background:#F7FAFF}
+.ct-tpl-pick b{display:block; font-size:13px; color:#0F172A}
+.ct-tpl-pick span{display:block; font-size:11.5px; color:#7C8899; margin-top:3px; line-height:1.45; word-break:keep-all}
+.ct-tpl-empty{padding:20px 10px; text-align:center; color:#94A3B8; font-size:12.5px; line-height:1.65}
+.ct-hint.ok{color:#15803D; font-weight:800}
+.ct-hint.err{color:#B91C1C; font-weight:800}
+
 .ct-ed-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
 .ct-ed-msg{font-size:12px; margin-top:8px; min-height:16px}
 .ct-ed-msg.ok{color:#15803D}
@@ -1473,6 +1504,7 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
           <h2>📑 계약 진행 공유</h2>
           <span class="ct-hint" id="ctWho"></span>
           <span class="sp"></span>
+          <button class="ct-btn" id="ctTplManage" title="자주 쓰는 챙길 것 묶음을 만들고 고칩니다">📋 템플릿 관리</button>
           <button class="ct-btn" id="ctNew">＋ 새 계약</button>
           <button class="ct-btn" id="ctReload">↻ 새로고침</button>
           <button class="ct-btn" id="ctChangePin">PIN 변경</button>
@@ -1505,6 +1537,8 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
               <button class="ct-btn mini" data-tpl="매매">매매</button>
               <button class="ct-btn mini" data-tpl="전세">전세</button>
               <button class="ct-btn mini" data-tpl="월세">월세</button>
+              <span class="sp" style="flex:1"></span>
+              <button class="ct-btn mini" id="ctTplManageEd" title="자주 쓰는 챙길 것 묶음을 만들고 고칩니다">📋 템플릿 관리</button>
             </div>
 
             <div class="ct-f2">
@@ -1537,6 +1571,39 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
               <button class="ct-btn pri dirty" id="ctSaveBarBtn" title="저장하지 않은 변경 사항이 있습니다">● 저장하기</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ============ 📋 챙길 것 템플릿 관리 (모달) ============ -->
+      <div class="ct-modal" id="ctTplModal" hidden>
+        <div class="ct-modal-card" role="dialog" aria-modal="true" aria-labelledby="ctTplModalTitle">
+          <div class="ct-modal-h">
+            <b id="ctTplModalTitle">📋 챙길 것 템플릿</b>
+            <span class="ct-hint">자주 쓰는 준비물 묶음을 저장해 두고 단계에서 한 번에 넣습니다</span>
+            <span class="sp"></span>
+            <button class="ct-btn mini" id="ctTplClose">닫기</button>
+          </div>
+          <div class="ct-tpl-note">템플릿 이름을 넣고, 항목을 한 줄씩 채우세요. 저장하면 <b>PC와 폰 모두</b>에서 같은 템플릿을 씁니다(관리자 PIN으로 보호).</div>
+          <div class="ct-tpl-list" id="ctTplList"></div>
+          <div class="ct-modal-f">
+            <button class="ct-btn" id="ctTplAdd">＋ 새 템플릿</button>
+            <span class="sp"></span>
+            <span class="ct-hint" id="ctTplMsg"></span>
+            <button class="ct-btn pri" id="ctTplSave">저장</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 📋 템플릿 넣기 (단계별 선택) ============ -->
+      <div class="ct-modal" id="ctTplPick" hidden>
+        <div class="ct-modal-card small" role="dialog" aria-modal="true" aria-labelledby="ctTplPickTitle">
+          <div class="ct-modal-h">
+            <b id="ctTplPickTitle">📋 템플릿 넣기</b>
+            <span class="ct-hint" id="ctTplPickStage"></span>
+            <span class="sp"></span>
+            <button class="ct-btn mini" id="ctTplPickClose">닫기</button>
+          </div>
+          <div class="ct-tpl-list" id="ctTplPickList"></div>
         </div>
       </div>
     </section>
@@ -6642,6 +6709,344 @@ document.addEventListener("DOMContentLoaded", init);
     return location.origin + location.pathname + "?c=" + encodeURIComponent(id);
   }
 
+  /* ==========================================================
+     📋 챙길 것 템플릿 (자주 쓰는 체크리스트 묶음)
+     - 저장: Supabase contract_shares 의 특수 ID 1행 (관리자 PIN RPC 재사용)
+             + 이 기기 localStorage 백업 → PC·폰이 같은 템플릿을 씀
+     - 특수 ID 는 ':' 를 포함해서 손님 공유 주소(?c=, 영문·숫자·_- 16~40자)에 절대 걸리지 않고,
+       목록·건수·손님 화면에서는 filterRows() 로 걸러 한 줄도 섞이지 않습니다.
+     ========================================================== */
+  const TPL_ID = "__TPL:templates:v1__";
+  const TPL_STORE = "shindonga.contract.templates.v1";
+  const TPL_MAX_ITEMS = 60;
+  const TPL_SEED = [
+    { id: "tpl_seed_jeonse", name: "전세 잔금 준비물", items: [
+      "잔금 통장·신분증", "잔금일 등기부등본 재확인", "전입신고·확정일자 서류", "관리비 정산 확인", "열쇠 인수 확인서"
+    ] },
+    { id: "tpl_seed_sale", name: "매매 계약 기본", items: [
+      "매도인 신분증·등기권리증 확인", "계약서 2부·도장", "특약사항 확인", "계약금 영수증", "중도금·잔금 일정 합의"
+    ] },
+    { id: "tpl_seed_move", name: "입주·전입 체크", items: [
+      "전입신고·확정일자", "관리사무소 명의 변경", "도시가스·전기·수도 명의 이전", "인터넷·TV 설치 예약", "관리비 정산"
+    ] }
+  ];
+  function isTplId(id) { return String(id == null ? "" : id).indexOf("__TPL:") === 0; }
+  function filterRows(list) { return (list || []).filter(r => r && !isTplId(r.id)); }
+  function tplText(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+  function newTplId() { return "tpl_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function normalizeTpl(list) {
+    return (Array.isArray(list) ? list : []).map(t => {
+      const o = (t && typeof t === "object") ? t : {};
+      return {
+        id: String(o.id || newTplId()).slice(0, 40),
+        name: tplText(o.name).slice(0, 40),
+        items: (Array.isArray(o.items) ? o.items : []).map(x => tplText(x)).slice(0, TPL_MAX_ITEMS)
+      };
+    });
+  }
+  function cloneTpl(list) { return JSON.parse(JSON.stringify(Array.isArray(list) ? list : [])); }
+
+  let tplDraft = [];      // 화면에서 고치는 중인 템플릿 목록
+  let tplLoaded = false;
+  let tplDirty = false;
+  let tplBackup = null;   // 모달을 열 때의 상태 (닫기로 버릴 때 되돌림)
+  let tplPickStage = "";  // 템플릿을 넣을 단계 key
+  let tplPromise = null;
+
+  function readTplLocal() {
+    try {
+      const j = JSON.parse(localStorage.getItem(TPL_STORE) || "null");
+      if (j && Array.isArray(j.templates)) return normalizeTpl(j.templates);
+    } catch (e) { /* noop */ }
+    return null;
+  }
+  function writeTplLocal() {
+    try { localStorage.setItem(TPL_STORE, JSON.stringify({ updatedAt: new Date().toISOString(), templates: tplDraft })); }
+    catch (e) { /* noop */ }
+  }
+
+  async function loadTemplates() {
+    if (tplPromise) return tplPromise;
+    tplPromise = (async () => {
+      try {
+        const res = await rpc("contract_admin", { p_pin: pin, p_action: "get", p_payload: { id: TPL_ID } });
+        if (res && res.ok && res.data && Array.isArray(res.data.templates)) {
+          tplDraft = normalizeTpl(res.data.templates);
+          tplLoaded = true; tplDirty = false; writeTplLocal();
+          return tplDraft;
+        }
+        if (res && res.ok === false && res.error === "not_found") {
+          // 아직 템플릿 행이 없음 → 기본 템플릿으로 한 번 만들어 둔다 (PC·폰 공통)
+          tplDraft = normalizeTpl(cloneTpl(TPL_SEED));
+          tplLoaded = true; tplDirty = false; writeTplLocal();
+          try { await persistTemplates(true); } catch (e) { /* DB 저장이 안 돼도 화면은 이 기기 템플릿으로 계속 */ }
+          return tplDraft;
+        }
+        throw new Error((res && res.error) || "fail");
+      } catch (e) {
+        const local = readTplLocal();
+        tplDraft = local || normalizeTpl(cloneTpl(TPL_SEED));
+        tplLoaded = true; tplDirty = false;
+        return tplDraft;
+      }
+    })().finally(() => { tplPromise = null; });
+    return tplPromise;
+  }
+
+  async function persistTemplates(quiet) {
+    const payload = {
+      __tpl: true,
+      v: 1,
+      updatedAt: new Date().toISOString(),
+      templates: (tplDraft || []).map(t => ({
+        id: t.id, name: tplText(t.name),
+        items: (t.items || []).map(x => tplText(x)).filter(Boolean)
+      }))
+    };
+    const res = await rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: TPL_ID, data: payload } });
+    if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+    writeTplLocal();
+    if (!quiet) tplDirty = false;
+    return true;
+  }
+
+  function setTplMsg(m, kind) {
+    const el = $("#ctTplMsg");
+    if (!el) return;
+    el.textContent = m || "";
+    el.className = "ct-hint" + (kind ? " " + kind : "");
+  }
+
+  function openTplManage() {
+    if (!unlocked) { toastMsg("관리자 화면을 먼저 열어 주세요"); return; }
+    tplBackup = cloneTpl(tplDraft);
+    $("#ctTplModal").hidden = false;
+    setTplMsg(tplLoaded ? "" : "불러오는 중…", "");
+    if (!tplLoaded) {
+      const box = $("#ctTplList");
+      if (box) box.innerHTML = '<div class="ct-tpl-empty">불러오는 중…</div>';
+      loadTemplates().then(() => { renderTplManage(); setTplMsg(""); }).catch(() => { renderTplManage(); setTplMsg(""); });
+    } else {
+      renderTplManage();
+    }
+  }
+
+  function closeTplManage() {
+    if (tplDirty && !confirm("저장하지 않은 템플릿 변경이 있습니다.\n저장하지 않고 닫을까요?")) return;
+    if (tplDirty) tplDraft = cloneTpl(tplBackup || tplDraft);
+    tplDirty = false;
+    $("#ctTplModal").hidden = true;
+  }
+
+  function renderTplManage() {
+    const box = $("#ctTplList");
+    if (!box) return;
+    if (!tplDraft.length) {
+      box.innerHTML = '<div class="ct-tpl-empty">아직 템플릿이 없습니다.<br>아래 <b>＋ 새 템플릿</b>으로 자주 쓰는 준비물 묶음을 만들어 두세요.</div>';
+      return;
+    }
+    box.innerHTML = tplDraft.map((t, i) => `
+      <div class="ct-tpl-card" data-ti="${i}">
+        <div class="ct-tpl-card-h">
+          <input type="text" class="ct-tpl-name" data-tplname="${i}" value="${esc(t.name || "")}" placeholder="템플릿 이름 (예: 전세 잔금 준비물)" maxlength="40">
+          <span class="ct-hint">${(t.items || []).length}개</span>
+          <button type="button" class="ct-stg-btn danger" data-tplrm="${i}" title="이 템플릿 삭제">×</button>
+        </div>
+        <div class="ct-tpl-items">
+          ${(t.items || []).map((v, j) => `<div class="ct-item-row"><input type="text" data-tplitem="${i}:${j}" value="${esc(v)}" placeholder="준비물 (예: 등기부등본 재확인)" maxlength="80"><button type="button" class="ct-btn mini danger" data-tplitemrm="${i}:${j}" title="항목 삭제">×</button></div>`).join("")}
+          <button type="button" class="ct-btn mini" data-tplitemadd="${i}">＋ 항목 추가</button>
+        </div>
+      </div>`).join("");
+  }
+
+  function addTemplateRow() {
+    if (!tplLoaded) { toastMsg("템플릿을 불러오는 중입니다"); return; }
+    tplDraft.push({ id: newTplId(), name: "", items: [""] });
+    tplDirty = true;
+    renderTplManage();
+    const cards = $$("#ctTplList .ct-tpl-card");
+    const last = cards[cards.length - 1];
+    if (last) {
+      try { last.scrollIntoView({ block: "nearest" }); } catch (e) { /* noop */ }
+      const inp = last.querySelector(".ct-tpl-name");
+      if (inp) { try { inp.focus(); } catch (e) { /* noop */ } }
+    }
+    setTplMsg("이름과 항목을 넣고 저장을 눌러 주세요", "");
+  }
+
+  async function saveTemplates() {
+    if (!tplLoaded) return false;
+    const cleaned = (tplDraft || []).map(t => ({
+      id: t.id,
+      name: tplText(t.name),
+      items: (t.items || []).map(x => tplText(x)).filter(Boolean)
+    }));
+    const bad = cleaned.findIndex(t => !t.name);
+    if (bad >= 0) {
+      setTplMsg("템플릿 이름을 넣어 주세요 (" + (bad + 1) + "번째)", "err");
+      const inp = $('#ctTplList [data-tplname="' + bad + '"]');
+      if (inp) { try { inp.focus(); } catch (e) { /* noop */ } }
+      return false;
+    }
+    if (!cleaned.length && !confirm("템플릿을 모두 지운 상태로 저장할까요?")) return false;
+    const btn = $("#ctTplSave");
+    if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+    try {
+      tplDraft = cleaned;
+      await persistTemplates(false);
+      renderTplManage();
+      setTplMsg("저장했습니다 · PC와 폰에서 함께 씁니다", "ok");
+      toastMsg("챙길 것 템플릿을 저장했습니다");
+      tplBackup = cloneTpl(tplDraft);
+      return true;
+    } catch (e) {
+      if (String(e.message) === "bad_pin") { lockOut(); return false; }
+      setTplMsg("저장하지 못했습니다: " + (e.message || "오류"), "err");
+      return false;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "저장"; }
+    }
+  }
+
+  async function openTplPicker(key) {
+    if (!ed || !key) return;
+    tplPickStage = key;
+    const st = stageOf(key);
+    const lbl = $("#ctTplPickStage");
+    if (lbl) lbl.textContent = st ? "→ " + (st.label || "단계") : "";
+    const box = $("#ctTplPickList");
+    if (box) box.innerHTML = '<div class="ct-tpl-empty">불러오는 중…</div>';
+    $("#ctTplPick").hidden = false;
+    try { await loadTemplates(); } catch (e) { /* noop */ }
+    renderTplPicker();
+  }
+
+  function renderTplPicker() {
+    const box = $("#ctTplPickList");
+    if (!box) return;
+    const list = (tplDraft || []).filter(t => (t.items || []).length);
+    if (!list.length) {
+      box.innerHTML = '<div class="ct-tpl-empty">쓸 수 있는 템플릿이 없습니다.<br><b>📋 템플릿 관리</b>에서 먼저 만들어 주세요.</div>';
+      return;
+    }
+    box.innerHTML = list.map(t => `<button type="button" class="ct-tpl-pick" data-pick="${esc(t.id)}">
+        <b>${esc(t.name || "이름 없는 템플릿")}</b>
+        <span>${t.items.length}개 · ${esc(t.items.slice(0, 5).join(" · "))}${t.items.length > 5 ? " …" : ""}</span>
+      </button>`).join("");
+  }
+
+  function insertTemplate(stageKey, tplIdVal) {
+    if (!ed || !stageKey) return;
+    const t = (tplDraft || []).find(x => x.id === tplIdVal);
+    if (!t) { toastMsg("템플릿을 찾지 못했습니다"); return; }
+    const items = ed.data.items || (ed.data.items = []);
+    const have = new Set(items.filter(it => it.stage === stageKey).map(it => tplText(it.label)));
+    let added = 0, skipped = 0;
+    (t.items || []).forEach(raw => {
+      const label = tplText(raw);
+      if (!label) return;
+      if (have.has(label)) { skipped++; return; }
+      have.add(label);
+      items.push({ id: newItemId(), stage: stageKey, label: label });
+      added++;
+    });
+    renderEditor();
+    setDirty(true);
+    const st = stageOf(stageKey);
+    const nm = t.name || "템플릿";
+    const where = st ? "'" + (st.label || "단계") + "'" : "단계";
+    if (!added && !skipped) setEdMsg("'" + nm + "'에 넣을 항목이 없습니다.", "warn");
+    else setEdMsg("'" + nm + "'에서 " + where + "에 " + added + "개를 넣었습니다" +
+      (skipped ? " · 이미 있던 " + skipped + "개는 건너뜀" : "") +
+      " · 저장을 눌러야 손님 화면에 반영됩니다.", added ? "ok" : "warn");
+    const card = $('#ctStages .ct-stage[data-key="' + stageKey + '"]');
+    if (card) {
+      try {
+        card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        card.classList.add("flash");
+        setTimeout(() => { try { card.classList.remove("flash"); } catch (e) { /* noop */ } }, 1000);
+      } catch (e) { /* noop */ }
+    }
+  }
+
+  function bindTemplateUI() {
+    const mg1 = $("#ctTplManage"); if (mg1) mg1.addEventListener("click", openTplManage);
+    const mg2 = $("#ctTplManageEd"); if (mg2) mg2.addEventListener("click", openTplManage);
+    const cl = $("#ctTplClose"); if (cl) cl.addEventListener("click", closeTplManage);
+    const ad = $("#ctTplAdd"); if (ad) ad.addEventListener("click", addTemplateRow);
+    const sv = $("#ctTplSave"); if (sv) sv.addEventListener("click", saveTemplates);
+    const pc = $("#ctTplPickClose"); if (pc) pc.addEventListener("click", () => { $("#ctTplPick").hidden = true; });
+
+    const list = $("#ctTplList");
+    if (list) {
+      list.addEventListener("input", e => {
+        const t = e.target;
+        if (t.dataset.tplname != null) {
+          const i = +t.dataset.tplname;
+          if (tplDraft[i]) { tplDraft[i].name = t.value; tplDirty = true; }
+        } else if (t.dataset.tplitem) {
+          const p = t.dataset.tplitem.split(":").map(Number);
+          if (tplDraft[p[0]] && tplDraft[p[0]].items) { tplDraft[p[0]].items[p[1]] = t.value; tplDirty = true; }
+        }
+      });
+      list.addEventListener("click", e => {
+        const rmT = e.target.closest("[data-tplrm]");
+        if (rmT) {
+          const i = +rmT.dataset.tplrm;
+          const t = tplDraft[i]; if (!t) return;
+          if (!confirm("'" + (t.name || "이름 없는 템플릿") + "' 템플릿을 삭제할까요?\n(저장을 눌러야 PC·폰에서 사라집니다)")) return;
+          tplDraft.splice(i, 1); tplDirty = true; renderTplManage();
+          setTplMsg("템플릿을 지웠습니다 · 저장을 눌러 주세요", "");
+          return;
+        }
+        const rmI = e.target.closest("[data-tplitemrm]");
+        if (rmI) {
+          const p = rmI.dataset.tplitemrm.split(":").map(Number);
+          const t = tplDraft[p[0]]; if (!t) return;
+          t.items.splice(p[1], 1); tplDirty = true; renderTplManage();
+          return;
+        }
+        const addI = e.target.closest("[data-tplitemadd]");
+        if (addI) {
+          const i = +addI.dataset.tplitemadd;
+          const t = tplDraft[i]; if (!t) return;
+          if ((t.items || []).length >= TPL_MAX_ITEMS) { setTplMsg("항목은 " + TPL_MAX_ITEMS + "개까지 넣을 수 있습니다", "err"); return; }
+          t.items.push(""); tplDirty = true; renderTplManage();
+          const card = $$("#ctTplList .ct-tpl-card")[i];
+          const rows = card ? card.querySelectorAll(".ct-tpl-items .ct-item-row input") : [];
+          const inp = rows[rows.length - 1];
+          if (inp) { try { inp.focus(); } catch (err) { /* noop */ } }
+          return;
+        }
+      });
+    }
+
+    const pick = $("#ctTplPickList");
+    if (pick) {
+      pick.addEventListener("click", e => {
+        const b = e.target.closest("[data-pick]"); if (!b) return;
+        const key = tplPickStage;
+        $("#ctTplPick").hidden = true;
+        insertTemplate(key, b.dataset.pick);
+      });
+    }
+
+    ["ctTplModal", "ctTplPick"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("click", e => {
+        if (e.target !== el) return;
+        if (id === "ctTplModal") closeTplManage(); else $("#ctTplPick").hidden = true;
+      });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const mk = $("#ctTplPick"), mm = $("#ctTplModal");
+      if (mk && !mk.hidden) { mk.hidden = true; return; }
+      if (mm && !mm.hidden) closeTplManage();
+    });
+  }
+
   /* ---------- 상태 ---------- */
   let pin = "";
   let rows = [];
@@ -6686,11 +7091,12 @@ document.addEventListener("DOMContentLoaded", init);
       const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
       unlocked = true;
-      rows = res.rows || [];
+      rows = filterRows(res.rows);
       $("#ctGate").hidden = true;
       $("#ctPanel").hidden = false;
       if (msg) msg.textContent = "";
       renderList();
+      loadTemplates().catch(() => {});
       return true;
     } catch (e) {
       const code = String(e.message || "");
@@ -6709,7 +7115,7 @@ document.addEventListener("DOMContentLoaded", init);
     try {
       const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
-      rows = res.rows || [];
+      rows = filterRows(res.rows);
       renderList();
     } catch (e) {
       if (String(e.message) === "bad_pin") { lockOut(); toastMsg("PIN이 바뀐 것 같습니다. 다시 열어 주세요."); }
@@ -6872,7 +7278,10 @@ document.addEventListener("DOMContentLoaded", init);
         </div>
         <div class="ct-items">
           ${items.map(it => `<div class="ct-item-row"><input type="text" data-item="${esc(it.id)}" value="${esc(it.label)}"><button class="ct-btn mini danger" data-delitem="${esc(it.id)}" title="삭제">×</button></div>`).join("")}
-          <button class="ct-btn mini add" data-additem="${k}">＋ 챙길 것 추가</button>
+          <div class="ct-items-btns">
+            <button type="button" class="ct-btn mini add" data-additem="${k}">＋ 챙길 것 추가</button>
+            <button type="button" class="ct-btn mini tplpick" data-tplpick="${k}" title="저장해 둔 챙길 것 템플릿의 항목을 이 단계에 한 번에 넣습니다">📋 템플릿 넣기</button>
+          </div>
         </div>
       </div>`;
     }).join("") + `<button type="button" class="ct-btn mini add-stage" data-addstage="1" title="가계약·본계약 같은 진행 단계를 하나 더 만듭니다">＋ 단계 추가</button>`;
@@ -7308,6 +7717,7 @@ document.addEventListener("DOMContentLoaded", init);
     });
 
     // 대표 이벤트 위임
+    bindTemplateUI();
     $("#ctList").addEventListener("click", async e => {
       const row = e.target.closest(".ct-row"); if (!row) return;
       const actEl = e.target.closest("[data-act]");
@@ -7395,6 +7805,8 @@ document.addEventListener("DOMContentLoaded", init);
         try { hid.showPicker(); } catch (err) { try { hid.click(); } catch (e2) {} }
         return;
       }
+      const pickBtn = e.target.closest("[data-tplpick]");
+      if (pickBtn) { openTplPicker(pickBtn.dataset.tplpick); return; }
       const add = e.target.closest("[data-additem]");
       if (add) {
         ed.data.items.push({ id: newItemId(), stage: add.dataset.additem, label: "" });
@@ -7456,7 +7868,20 @@ document.addEventListener("DOMContentLoaded", init);
   window.__ct = {
     onEnter: onEnter,
     openEditor: openEditor,
-    get state() { return { rows, ed, unlocked, cid, dirty }; }
+    get state() { return { rows, ed, unlocked, cid, dirty }; },
+    /* 📋 챙길 것 템플릿 (검증·디버그용) */
+    TPL_ID: TPL_ID,
+    isTplId: isTplId,
+    filterRows: filterRows,
+    templates: () => cloneTpl(tplDraft),
+    tplState: () => ({ loaded: tplLoaded, dirty: tplDirty, count: (tplDraft || []).length }),
+    loadTemplates: loadTemplates,
+    openTplManage: openTplManage,
+    closeTplManage: closeTplManage,
+    saveTemplates: saveTemplates,
+    openTplPicker: openTplPicker,
+    insertTemplate: insertTemplate,
+    rows8: () => rows.slice()
   };
 
   /* ---------- 시작 ---------- */
