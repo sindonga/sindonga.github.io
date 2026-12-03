@@ -680,10 +680,23 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ct-stages{display:flex; flex-direction:column; gap:9px; margin:14px 0 4px}
 .ct-stage{border:1px solid var(--line); border-radius:12px; padding:10px 11px; background:#FCFDFF}
 .ct-stage.off{opacity:.55; background:#F8FAFC}
-.ct-stage-h{display:flex; align-items:center; gap:8px}
-.ct-stage-h .nm{font-weight:800; font-size:13px; flex:none}
+.ct-stage-h{display:flex; align-items:center; gap:5px}
 .ct-stage-h .sp{flex:1}
 .ct-stage-h label{display:flex; align-items:center; gap:5px; font-size:11.5px; color:#64748B; font-weight:700}
+.ct-stage-h .ct-on{flex:none; gap:0}
+.ct-stage-name{flex:1 1 auto; min-width:0; padding:5px 7px; border:1px solid transparent; border-radius:7px; font-size:13px; font-weight:800; background:#fff; color:#0F172A; font-family:inherit}
+.ct-stage-name:hover{border-color:var(--line)}
+.ct-stage-name:focus{outline:none; border-color:#93B4FD; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ct-stage-name::placeholder{font-weight:700; color:#A9B4C4}
+.ct-stg-btn{flex:none; width:25px; height:25px; border:1px solid var(--line); border-radius:7px; background:#fff; cursor:pointer; font-size:10.5px; color:#475569; padding:0; line-height:1}
+.ct-stg-btn:hover:not(:disabled){border-color:#BFD5FE; background:#F7FAFF; color:#1D4ED8}
+.ct-stg-btn:disabled{opacity:.3; cursor:default}
+.ct-stg-btn.danger{color:#B91C1C; font-size:13px}
+.ct-stg-btn.danger:hover{background:#FEF2F2; border-color:#FCA5A5; color:#B91C1C}
+.ct-stage-chg{font-size:11px; color:#B45309; font-weight:700; padding:5px 0 0 2px}
+.ct-stage.off .ct-stage-name{color:#94A3B8}
+.ct-stages .add-stage{align-self:flex-start; margin-top:2px; font-weight:800}
+@media (max-width:520px){ .ct-stg-btn{width:23px; height:23px} .ct-stage-name{font-size:12.5px} }
 .ct-stage-b{display:grid; grid-template-columns:158px minmax(0,1fr); gap:8px; margin-top:8px}
 .ct-date-wrap{display:flex; gap:4px; min-width:0}
 .ct-date-wrap input{flex:1; min-width:0}
@@ -726,7 +739,10 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ctc-steps .dot{width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid #CFD8E3; display:grid; place-items:center; font-size:8px; color:#fff; line-height:1}
 .ctc-steps li.done .dot{background:#2563EB; border-color:#2563EB}
 .ctc-steps li.now .dot{background:#fff; border-color:#2563EB; box-shadow:0 0 0 4px rgba(37,99,235,.15)}
-.ctc-steps b{font-size:12px; font-weight:800; color:#334155; margin-top:4px}
+.ctc-steps b{font-size:12px; font-weight:800; color:#334155; margin-top:4px; word-break:keep-all; line-height:1.25; max-width:100%}
+.ctc-steps.many b{font-size:10.5px; letter-spacing:-.2px}
+.ctc-steps.many .dot{width:11px; height:11px}
+.ctc-steps.many::before{top:24px}
 .ctc-steps li.now b{color:#1D4ED8}
 .ctc-steps i{font-style:normal; font-size:11px; color:#94A3B8}
 
@@ -6739,15 +6755,17 @@ document.addEventListener("DOMContentLoaded", init);
     if (!ed) return;
     const t = TEMPLATES[dealType] || TEMPLATES["매매"];
     ed.data.dealType = dealType;
-    ed.data.stages.forEach(s => {
-      const cfg = t.stages[s.key] || {};
+    const tplKeys = new Set(STAGES.map(s => s.key));
+    (ed.data.stages || []).forEach(s => {
+      const cfg = t.stages[s.key];
+      if (!cfg) return;                 // 직접 추가한 단계는 그대로 둔다
       s.on = cfg.on !== false;
-      if (s.key === "first" || s.key === "main") { if (cfg.amount) s.amount = cfg.amount; }
-      else if (cfg.amount) s.amount = cfg.amount;
+      if (cfg.amount) s.amount = cfg.amount;
     });
-    // 기존 항목은 지우고 예시로 채움
-    ed.data.items = [];
-    STAGES.forEach(s => {
+    // 예시 단계의 챙길 것만 새로 채우고, 직접 추가한 단계의 항목은 보존
+    ed.data.items = (ed.data.items || []).filter(it => !tplKeys.has(it.stage));
+    (ed.data.stages || []).forEach(s => {
+      if (!tplKeys.has(s.key)) return;
       (t.items[s.key] || []).forEach(label => ed.data.items.push({ id: newItemId(), stage: s.key, label: label }));
     });
     renderEditor();
@@ -6822,32 +6840,94 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ctFOfficeName").value = off.name;
     $("#ctFOfficeTel").value = off.tel;
     const box = $("#ctStages");
-    box.innerHTML = STAGES.map(def => {
-      const s = stageOf(def.key) || { key: def.key, label: def.label, on: true, date: "", amount: "", note: "" };
-      const items = (d.items || []).filter(it => it.stage === def.key);
-      const chg = (s.prevDate && s.date) ? `<span class="ct-hint">변경 이력 ${esc(dShort(s.prevDate))} → ${esc(dShort(s.date))}</span>` : "";
-      return `<div class="ct-stage${s.on === false ? " off" : ""}" data-key="${def.key}">
+    /* d.stages 배열의 순서·항목 그대로 렌더링 (고정 STAGES 가 아니라 직접 추가·수정한 단계까지) */
+    const list = d.stages || [];
+    box.innerHTML = list.map((s, idx) => {
+      const items = (d.items || []).filter(it => it.stage === s.key);
+      const chg = (s.prevDate && s.date) ? `<div class="ct-stage-chg">변경 이력 ${esc(dShort(s.prevDate))} → ${esc(dShort(s.date))}</div>` : "";
+      const k = esc(s.key);
+      return `<div class="ct-stage${s.on === false ? " off" : ""}" data-key="${k}">
         <div class="ct-stage-h">
-          <label><input type="checkbox" data-on="${def.key}" ${s.on === false ? "" : "checked"}> <span class="nm">${esc(def.label)}</span></label>
-          <span class="sp"></span>
-          ${chg}
+          <label class="ct-on" title="손님 화면에 이 단계 표시"><input type="checkbox" data-on="${k}" ${s.on === false ? "" : "checked"}></label>
+          <input class="ct-stage-name" type="text" data-lbl="${k}" value="${esc(s.label || "")}" placeholder="단계 이름 (예: 대출 실행)" maxlength="24" title="단계 이름을 직접 고칠 수 있습니다">
+          <button type="button" class="ct-stg-btn" data-up="${k}" title="위로 이동" ${idx === 0 ? "disabled" : ""}>▲</button>
+          <button type="button" class="ct-stg-btn" data-down="${k}" title="아래로 이동" ${idx === list.length - 1 ? "disabled" : ""}>▼</button>
+          <button type="button" class="ct-stg-btn danger" data-delstage="${k}" title="이 단계 삭제">×</button>
         </div>
+        ${chg}
         <div class="ct-stage-b">
           <div class="ct-date-wrap">
-            <input type="text" data-f="date" data-key="${def.key}" value="${esc(s.date || "")}" inputmode="numeric" placeholder="2026-12-03">
-            <button type="button" class="ct-cal" data-cal="${def.key}" title="달력에서 고르기">📅</button>
+            <input type="text" data-f="date" data-key="${k}" value="${esc(s.date || "")}" inputmode="numeric" placeholder="2026-12-03">
+            <button type="button" class="ct-cal" data-cal="${k}" title="달력에서 고르기">📅</button>
           </div>
-          <input type="text" data-f="amount" data-key="${def.key}" value="${esc(s.amount || "")}" placeholder="금액 (예: 5,000만원)">
+          <input type="text" data-f="amount" data-key="${k}" value="${esc(s.amount || "")}" placeholder="금액 (예: 5,000만원)">
         </div>
         <div class="ct-stage-b" style="grid-template-columns:1fr; margin-top:6px">
-          <input type="text" data-f="note" data-key="${def.key}" value="${esc(s.note || "")}" placeholder="안내 문구 (선택 · 예: 신동아 사무실 2층)">
+          <input type="text" data-f="note" data-key="${k}" value="${esc(s.note || "")}" placeholder="안내 문구 (선택 · 예: 신동아 사무실 2층)">
         </div>
         <div class="ct-items">
           ${items.map(it => `<div class="ct-item-row"><input type="text" data-item="${esc(it.id)}" value="${esc(it.label)}"><button class="ct-btn mini danger" data-delitem="${esc(it.id)}" title="삭제">×</button></div>`).join("")}
-          <button class="ct-btn mini add" data-additem="${def.key}">＋ 챙길 것 추가</button>
+          <button class="ct-btn mini add" data-additem="${k}">＋ 챙길 것 추가</button>
         </div>
       </div>`;
-    }).join("");
+    }).join("") + `<button type="button" class="ct-btn mini add-stage" data-addstage="1" title="가계약·본계약 같은 진행 단계를 하나 더 만듭니다">＋ 단계 추가</button>`;
+  }
+
+  /* ---------- 단계 추가 · 이름 수정 · 순서 이동 · 삭제 ---------- */
+  function newStageKey() {
+    const used = new Set((ed.data.stages || []).map(s => s.key));
+    let k = "";
+    do {
+      k = "stg_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    } while (used.has(k));
+    return k;
+  }
+
+  function addStage() {
+    if (!ed) return;
+    const key = newStageKey();
+    ed.data.stages.push({ key: key, label: "", on: true, date: "", amount: "", note: "", prevDate: null, prevAmount: null, changedAt: null });
+    renderEditor();
+    setDirty(true);
+    const inp = $('#ctStages input[data-lbl="' + key + '"]');
+    if (inp) {
+      try { inp.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* noop */ }
+      try { inp.focus(); } catch (e) { /* noop */ }
+    }
+    setEdMsg("단계를 추가했습니다 · 이름을 넣고 저장을 눌러야 손님 화면에 반영됩니다.", "warn");
+  }
+
+  function moveStage(key, dir) {
+    if (!ed) return;
+    const list = ed.data.stages || [];
+    const i = list.findIndex(s => s.key === key);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    const moved = list.splice(i, 1)[0];
+    list.splice(j, 0, moved);
+    renderEditor();
+    setDirty(true);
+    const btn = $('#ctStages [data-' + (dir < 0 ? "up" : "down") + '="' + key + '"]');
+    if (btn && !btn.disabled) { try { btn.focus(); } catch (e) { /* noop */ } }
+  }
+
+  function delStage(key) {
+    if (!ed) return;
+    const list = ed.data.stages || [];
+    if (list.length <= 1) { setEdMsg("단계는 최소 1개가 있어야 합니다.", "err"); return; }
+    const s = list.find(x => x.key === key);
+    if (!s) return;
+    const items = (ed.data.items || []).filter(it => it.stage === key);
+    const hasStuff = !!(items.length || s.date || s.amount || s.note);
+    if (hasStuff) {
+      const nm = (s.label || "이름 없는 단계");
+      if (!confirm("'" + nm + "' 단계를 삭제할까요?\n" + (items.length ? "이 단계에 묶인 챙길 것 " + items.length + "개도 함께 지워집니다.\n" : "") + "(저장을 눌러야 손님 화면에서 사라집니다)")) return;
+    }
+    ed.data.stages = list.filter(x => x.key !== key);
+    ed.data.items = (ed.data.items || []).filter(it => it.stage !== key);
+    renderEditor();
+    setDirty(true);
+    setEdMsg("단계를 삭제했습니다 · 저장을 눌러야 손님 화면에 반영됩니다.", "warn");
   }
 
   function setEdMsg(m, kind) {
@@ -6912,6 +6992,12 @@ document.addEventListener("DOMContentLoaded", init);
     if (!ed) return false;
     collectEditor();
     if (!ed.data.name) { setEdMsg("손님 이름을 넣어 주세요.", "err"); $("#ctFName").focus(); return false; }
+    // 단계 이름이 비면 기본 이름으로 되돌린다 (손님 화면에 빈 이름이 나가지 않게)
+    (ed.data.stages || []).forEach(s => {
+      s.label = String(s.label == null ? "" : s.label).trim();
+      if (!s.label) s.label = (STAGES.find(d => d.key === s.key) || {}).label || "단계";
+    });
+    renderEditor();
     applyHistory(ed.data, ed.orig);
     ed.data.updatedAt = new Date().toISOString();
     const btn = $("#ctSave");
@@ -7023,7 +7109,7 @@ document.addEventListener("DOMContentLoaded", init);
       const cls = i < nx.index ? "done" : (i === nx.index ? "now" : "");
       return `<li class="${cls}">
         <span class="dot">${i < nx.index ? "✓" : ""}</span>
-        <b>${esc(s.label)}</b>
+        <b>${esc(s.label || "단계")}</b>
         <i>${esc(dShort(s.date) || "-")}</i>
       </li>`;
     }).join("");
@@ -7033,7 +7119,7 @@ document.addEventListener("DOMContentLoaded", init);
       const dd = ddayText(s.date);
       const hot = dd === "오늘" || dd === "내일" || /^D\+/.test(dd);
       return `<div class="ctc-next">
-        <div class="ctc-next-top"><span>다음은 ${esc(s.label)}</span>${dd ? `<span class="dday${hot ? " hot" : ""}">${esc(dd)}</span>` : ""}</div>
+        <div class="ctc-next-top"><span>다음은 ${esc(s.label || "단계")}</span>${dd ? `<span class="dday${hot ? " hot" : ""}">${esc(dd)}</span>` : ""}</div>
         <div class="ctc-next-date">${esc(dLabel(s.date) || "날짜 미정")}</div>
         <div class="ctc-next-amt">${esc(s.amount || "금액 미정")}</div>
         ${s.note ? `<div class="ctc-next-note">${esc(s.note)}</div>` : ""}
@@ -7048,7 +7134,7 @@ document.addEventListener("DOMContentLoaded", init);
       if (s.prevAmount && s.amount) chg.push(`금액 변경 ${s.prevAmount} → ${s.amount}`);
       return `<li class="${on ? "on" : ""}">
         <span class="tl-dot"></span>
-        <div><span class="tl-lbl">${esc(s.label)}</span><span class="tl-date">${esc(dLabel(s.date) || "날짜 미정")}</span></div>
+        <div><span class="tl-lbl">${esc(s.label || "단계")}</span><span class="tl-date">${esc(dLabel(s.date) || "날짜 미정")}</span></div>
         <span class="tl-amt">${esc(s.amount || "-")}</span>
         ${chg.length ? `<div class="tl-chg">${esc(chg.join(" · "))}</div>` : ""}
       </li>`;
@@ -7061,7 +7147,7 @@ document.addEventListener("DOMContentLoaded", init);
         <div class="ctc-sub">${esc(d.property || "")}${d.dealType ? ` · <b>${esc(d.dealType)} ${esc(d.priceText || "")}</b>` : ""}</div>
       </div>
       ${d.memo ? `<div class="ctc-memo">${esc(d.memo)}</div>` : ""}
-      ${st.length ? `<ol class="ctc-steps">${stepsHtml}</ol>` : ""}
+      ${st.length ? `<ol class="ctc-steps${st.length > 5 ? " many" : ""}">${stepsHtml}</ol>` : ""}
       ${nextHtml}
       <section class="ctc-sec">
         <h2>단계별 날짜 · 금액</h2>
@@ -7092,9 +7178,9 @@ document.addEventListener("DOMContentLoaded", init);
     const checks = share.checks || {};
     const items = d.items || [];
     if (!items.length) { box.innerHTML = '<div class="ct-hint">등록된 준비물이 없습니다.</div>'; return; }
-    const order = STAGES.map(s => s.key);
+    const order = (d.stages || []).map(s => ({ key: s.key, label: s.label || "단계", on: s.on !== false }));
     const onKeys = new Set(activeStages(d).map(s => s.key));
-    const groups = order.map(k => ({ key: k, label: (STAGES.find(s => s.key === k) || {}).label, list: items.filter(it => it.stage === k) }))
+    const groups = order.map(g => ({ key: g.key, label: g.label, list: items.filter(it => it.stage === g.key) }))
       .filter(g => g.list.length && onKeys.has(g.key));
     box.innerHTML = groups.map(g => {
       const done = g.list.filter(it => checks[it.id] === true).length;
@@ -7234,7 +7320,12 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ctStages").addEventListener("input", e => {
       if (!ed) return;
       const t = e.target;
-      if (t.dataset.f) {
+      if (t.dataset.lbl) {
+        const s = stageOf(t.dataset.lbl); if (!s) return;
+        s.label = t.value;
+        const card = t.closest(".ct-stage");
+        if (card) card.classList.toggle("off", s.on === false);
+      } else if (t.dataset.f) {
         const s = stageOf(t.dataset.key); if (!s) return;
         if (t.dataset.f === "date") { const p = parseDate(t.value); s.date = p; t.classList.toggle("ct-invalid", !!String(t.value).trim() && !p); }
         else if (t.dataset.f === "amount") s.amount = t.value;
@@ -7259,6 +7350,12 @@ document.addEventListener("DOMContentLoaded", init);
     });
     $("#ctStages").addEventListener("blur", e => {
       const t = e.target;
+      if (ed && t.dataset && t.dataset.lbl) {
+        const s = stageOf(t.dataset.lbl); if (!s) return;
+        s.label = String(t.value || "").trim();
+        t.value = s.label;
+        if (!s.label) setEdMsg("단계 이름을 넣어 주세요 (비워 두면 기본 이름으로 저장됩니다).", "warn");
+      }
       if (ed && t.dataset && t.dataset.f === "date") {
         const s = stageOf(t.dataset.key); if (!s) return;
         const p = parseDate(t.value);
@@ -7276,6 +7373,14 @@ document.addEventListener("DOMContentLoaded", init);
     }, true);
     $("#ctStages").addEventListener("click", e => {
       if (!ed) return;
+      const addStageBtn = e.target.closest("[data-addstage]");
+      if (addStageBtn) { addStage(); return; }
+      const upBtn = e.target.closest("[data-up]");
+      if (upBtn) { moveStage(upBtn.dataset.up, -1); return; }
+      const downBtn = e.target.closest("[data-down]");
+      if (downBtn) { moveStage(downBtn.dataset.down, 1); return; }
+      const delStageBtn = e.target.closest("[data-delstage]");
+      if (delStageBtn) { delStage(delStageBtn.dataset.delstage); return; }
       const cal = e.target.closest("[data-cal]");
       if (cal) {
         const s = stageOf(cal.dataset.cal); if (!s) return;
@@ -7320,7 +7425,7 @@ document.addEventListener("DOMContentLoaded", init);
       edBox.addEventListener("input", () => { if (ed) setDirty(true); });
       edBox.addEventListener("change", () => { if (ed) setDirty(true); });
       edBox.addEventListener("click", e => {
-        if (ed && e.target.closest("[data-additem],[data-delitem],[data-tpl]")) setDirty(true);
+        if (ed && e.target.closest("[data-additem],[data-delitem],[data-tpl],[data-addstage],[data-up],[data-down],[data-delstage]")) setDirty(true);
       });
     }
     const sbBtn = $("#ctSaveBarBtn");
