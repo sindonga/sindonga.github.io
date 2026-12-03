@@ -6029,7 +6029,7 @@ async function aUnlock(pw, silent) {
     else if ((e && /^(OperationError|DataError)$/.test(e.name || "")) || /decrypt/i.test(msg)) text = "비밀번호가 맞지 않습니다.";
     else if (/^HTTP /.test(msg) || e instanceof TypeError) {
       text = location.protocol === "file:"
-        ? "아실 데이터를 불러오지 못했습니다. <b>https://syd89111259-cpu.github.io/Sindonga-tools/</b> 주소로 열어 주세요."
+        ? "아실 데이터를 불러오지 못했습니다. <b>https://sindonga.github.io/</b> 주소로 열어 주세요."
         : `아실 데이터 파일(asil_data.enc)을 불러오지 못했습니다. (${esc(msg || "네트워크")})`;
     } else text = `열지 못했습니다. (${esc(msg)})`;
     if (silent && /비밀번호/.test(text)) {
