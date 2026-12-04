@@ -8634,10 +8634,17 @@ document.addEventListener("DOMContentLoaded", init);
     return (Math.round(p * 10000) / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 4 }) + "%";
   }
   function parseNum(v) {
-    const t = String(v == null ? "" : v).replace(/[^\d.]/g, "");
+    let t = String(v == null ? "" : v).replace(/[^\d.]/g, "");
     if (!t) return 0;
+    // 소수점은 첫 번째만 남긴다 ("0..5" 같은 오입력 방어)
+    const dot = t.indexOf(".");
+    if (dot >= 0) t = t.slice(0, dot + 1) + t.slice(dot + 1).replace(/\./g, "");
     const n = Number(t);
     return isFinite(n) ? n : 0;
+  }
+  /* 요율(%) 입력칸용 — 소수점을 그대로 살린 값 (금액용 fmt는 정수로 반올림해 0.5→1, 0.4→0이 된다) */
+  function rateText(n) {
+    return n > 0 ? String(Math.round(n * 1e6) / 1e6) : "";
   }
   function eok(n) {
     const v = Math.round(Number(n) || 0);
@@ -9636,9 +9643,14 @@ document.addEventListener("DOMContentLoaded", init);
         saveDraft();
       });
     });
-    ["feeLegalManual", "feeBrokerRate"].forEach(id => {
+    ["feeLegalManual"].forEach(id => {
       const el = $("#" + id);
       el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = n ? fmt(n) : ""; saveDraft(); });
+    });
+    // 중개보수 요율은 소수점 유지 (금액이 아니라 % 값)
+    ["feeBrokerRate"].forEach(id => {
+      const el = $("#" + id);
+      el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = rateText(n); saveDraft(); });
     });
     ["feeDisc", "feeMetro", "feeRegType", "feeArea"].forEach(id => {
       const el = $("#" + id);
@@ -9657,10 +9669,16 @@ document.addEventListener("DOMContentLoaded", init);
       $("#fjP1Label").textContent = rent ? "보증금" : "매매가";
       renderBroker(); saveDraft();
     }));
-    ["fjPrice", "fjRent", "fjRate"].forEach(id => {
+    ["fjPrice", "fjRent"].forEach(id => {
       const el = $("#" + id);
       el.addEventListener("input", () => { renderBroker(); });
       el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = n ? fmt(n) : ""; renderBroker(); saveDraft(); });
+    });
+    // 협의 요율은 소수점 유지 (금액이 아니라 % 값)
+    ["fjRate"].forEach(id => {
+      const el = $("#" + id);
+      el.addEventListener("input", () => { renderBroker(); });
+      el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = rateText(n); renderBroker(); saveDraft(); });
     });
     ["fjKind", "fjVat"].forEach(id => $("#" + id).addEventListener("change", () => { renderBroker(); saveDraft(); }));
     $("#fjMake").addEventListener("click", () => {
