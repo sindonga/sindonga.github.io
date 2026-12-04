@@ -3917,7 +3917,7 @@ function drawRankCard(ctx, W, H, dealsIn) {
 const CX_C = {
   bg: "#F0F1F3", panel: "#FFFFFF", ink: "#111318", sub: "#6C7280", sub2: "#8A9099",
   line: "#ECEDF0", grid: "#EFF1F4", red: "#E8483A", redBg: "#FCEBE9",
-  blue: "#2563EB", blueBg: "#E8EFFC", rowLine: "#F2F3F5"
+  blue: "#2563EB", blueBg: "#E8EFFC", rowLine: "#F2F3F5", footerLine: "#DDDFE4"
 };
 const CX_STORE = "recm.cx.v1";              // 단지별 카드 마지막 설정
 const CX_META_STORE = "shindonga.complexMeta.v1"; // 단지별 세대수·위치 기억
@@ -4149,7 +4149,7 @@ function cxFooter(ctx, W, H, padX) {
   const phone = parts.find(p => /\d{2,4}-\d{3,4}-\d{4}/.test(p)) || "";
   const name = parts.find(p => p !== phone) || "신동아공인중개사사무소";
   const y = H - Math.round(H * 0.042);
-  if (state.showFooter) { cxHLine(ctx, padX, W - padX, H - Math.round(H * 0.082), C.footerLine); }
+  if (state.showFooter) { cxHLine(ctx, padX, W - padX, H - Math.round(H * 0.076), C.footerLine); }
   const s = Math.round(W * 0.035);
   const ix = padX, iy = y - s * 0.98;
   ctx.save();
