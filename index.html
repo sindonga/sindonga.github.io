@@ -1090,6 +1090,9 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .ctc-fee-acct .v{flex:1; min-width:0; font-size:12.5px; font-weight:800; color:#0F172A; word-break:break-all}
 .ctc-fee-acct button{flex:none; white-space:nowrap; border:1px solid #BFD5FE; background:#fff; color:#1D4ED8; font-size:11.5px; font-weight:800; border-radius:8px; padding:5px 9px; cursor:pointer; font-family:inherit; -webkit-appearance:none}
 .ctc-fee-acct button.done{background:#F0FDF4; border-color:#BBF7D0; color:#15803D}
+/* 계산서가 2건 이상일 때: 입금 계좌는 카드마다 넣지 않고 맨 아래 한 번 */
+.ctc-fee-acct-out{margin:8px 16px 0}
+.ctc-fee-acct + .ctc-office{margin-top:10px}
 .ctc-fee-h .tag{font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border-radius:999px; padding:2px 8px; align-self:center; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .ctc-fee-sum{margin:16px 16px 0; border:1px solid #DBEAFE; border-radius:16px; padding:13px 15px; background:#F8FAFF; display:flex; align-items:baseline; gap:8px}
 .ctc-fee-sum b{font-size:13.5px; font-weight:900; color:#1E3A8A}
@@ -9728,7 +9731,7 @@ document.addEventListener("DOMContentLoaded", init);
     if (no) return no;
     return window.acctNumberOnly ? window.acctNumberOnly(String((d && d.account) || "")) : String((d && d.account) || "");
   }
-  function feeCardHtml(d, label) {
+  function feeCardHtml(d, label, hideAcct) {
     const groups = d.groups || [];
     const total = feeTotalOf(d);
     return `<section class="ctc-fee">
@@ -9736,11 +9739,23 @@ document.addEventListener("DOMContentLoaded", init);
       ${groups.map(g => `<details><summary>${esc(g.label)}<span class="v">${esc(wonFee(g.amount))}</span><span class="ch">▾</span></summary>
         <div class="fee-acc-b">${(g.rows || []).map(r => `<div class="fee-row${r.minus ? " minus" : ""}"><div class="l">${esc(r.l)}</div><div class="r">${esc(r.r)}</div></div>${r.s ? `<div class="fee-sub">${esc(r.s)}</div>` : ""}`).join("")}</div>
       </details>`).join("")}
-      ${d.account ? `<div class="ctc-fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(feeAcctCopy(d))}" title="계좌번호만 복사">복사</button></div>` : ""}
+      ${!hideAcct && d.account ? `<div class="ctc-fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(feeAcctCopy(d))}" title="계좌번호만 복사">복사</button></div>` : ""}
       <a class="ctc-fee-link" href="?f=${encodeURIComponent(d.id || "")}" target="_blank" rel="noopener">상세 계산서 보기 →</a>
     </section>`;
   }
-  /* 계산서 0건이면 없음, 1건이면 기존과 같은 카드 1개, 2건 이상이면 합계 요약 + 구분 카드들 */
+  /* 계산서 여러 건에서 입금 계좌를 한 번만 — 같은 계좌는 하나로 합치고, 서로 다른 계좌는 각각 보여 준다 */
+  function feeAcctSharedHtml(fees) {
+    const seen = new Set();
+    const out = [];
+    (fees || []).forEach(d => {
+      const v = String((d && d.account) || "").trim();
+      if (!v || seen.has(v)) return;
+      seen.add(v);
+      out.push({ v, copy: feeAcctCopy(d) });
+    });
+    return out.map(a => `<div class="ctc-fee-acct ctc-fee-acct-out"><span class="k">입금 계좌</span><span class="v">${esc(a.v)}</span><button type="button" data-acct="${esc(a.copy)}" title="계좌번호만 복사">복사</button></div>`).join("");
+  }
+  /* 계산서 0건이면 없음, 1건이면 기존과 같은 카드 1개, 2건 이상이면 합계 요약 + 구분 카드들(계좌는 카드마다 반복하지 않고 맨 아래에 한 번) */
   function feeCardsHtml(fees) {
     const arr = (fees || []).filter(Boolean);
     if (!arr.length) return "";
@@ -9748,7 +9763,8 @@ document.addEventListener("DOMContentLoaded", init);
     const sum = arr.reduce((s, d) => s + feeTotalOf(d), 0);
     const allBroker = arr.every(isBrokerSheet);
     return `<div class="ctc-fee-sum"><b>${allBroker ? "💰 중개수수료 총합계" : "💰 예상 부대비용 총합계"}</b><span class="n">${arr.length}건</span><span class="v">${wonFee(sum)}</span></div>`
-      + arr.map((d, i) => feeCardHtml(d, feeLabelOf(d, i))).join("");
+      + arr.map((d, i) => feeCardHtml(d, feeLabelOf(d, i), true)).join("")
+      + feeAcctSharedHtml(arr);
   }
 
   function onEnter() {
