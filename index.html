@@ -8497,8 +8497,8 @@ document.addEventListener("DOMContentLoaded", init);
     // 편집기 안에서 값이 바뀌면 "저장 안 됨" 표시 (체크 해제·날짜·금액·챙길 것 포함)
     const edBox = $("#ctEditor");
     if (edBox) {
-      edBox.addEventListener("input", () => { if (ed) setDirty(true); });
-      edBox.addEventListener("change", () => { if (ed) setDirty(true); });
+      edBox.addEventListener("input", e => { if (e.target.closest && e.target.closest("#ctFeeBox")) return; if (ed) setDirty(true); });
+      edBox.addEventListener("change", e => { if (e.target.closest && e.target.closest("#ctFeeBox")) return; if (ed) setDirty(true); });
       edBox.addEventListener("click", e => {
         if (ed && e.target.closest("[data-additem],[data-delitem],[data-itemup],[data-itemdown],[data-tpl],[data-addstage],[data-up],[data-down],[data-delstage]")) setDirty(true);
       });
