@@ -1406,6 +1406,13 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
               <input type="text" id="cxMeta" placeholder="예: 호계동 · 1994년">
             </div>
           </div>
+          <div class="row">
+            <div class="f" style="width:170px">
+              <label class="lbl" for="cxDate">기준일 (비우면 오늘)</label>
+              <input type="date" id="cxDate">
+            </div>
+            <span class="mini" style="padding-bottom:9px">카드 오른쪽 위에 찍히는 날짜입니다.</span>
+          </div>
           <div class="note" style="margin-top:8px">세대수·위치·준공은 자료에 없는 값이라 비워 두면 표시하지 않습니다. 단지별로 입력한 값은 이 브라우저에 기억합니다.</div>
         </div>
 
@@ -3925,7 +3932,7 @@ const CX_MONTHS = 36;                        // 그래프에 쓰는 기간(3년)
 
 const cstate = {
   src: "asil", deal: "매매", code: "41173", cmplx: "", tk: "", baseKey: "",
-  hh: "", meta: "", pool: [], apiRows: null, apiTag: "", apiCache: {},
+  hh: "", meta: "", date: "", pool: [], apiRows: null, apiTag: "", apiCache: {},
   aptList: [], busy: false, stop: false, triedUnlock: false
 };
 
@@ -3940,6 +3947,13 @@ function cxWon(man) {
   return v.toLocaleString("ko-KR");
 }
 function cxMonth6(iso) { return String(iso || "").slice(0, 7).replace("-", ""); }
+/* 카드 오른쪽 위 기준일 — 입력한 날짜, 비우면 오늘 */
+function cxDateText() {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cstate.date || ""));
+  if (m) return `${Number(m[1])}년 ${Number(m[2])}월 ${Number(m[3])}일`;
+  const d = new Date();
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+}
 function cxPlace() {
   if (cstate.src === "asil") return "안양 동안구";
   return (placeLabel(cstate.code) || "");
@@ -4026,7 +4040,8 @@ function cxLatestTypeKey() {
 function cxModel() {
   const m = {
     ok: false, name: cstate.cmplx || "", deal: cstate.deal, src: cstate.src,
-    place: cxPlace(), dong: "", buildYear: "", hh: (cstate.hh || "").trim(), meta: (cstate.meta || "").trim()
+    place: cxPlace(), dong: "", buildYear: "", hh: (cstate.hh || "").trim(), meta: (cstate.meta || "").trim(),
+    dateTxt: cxDateText()
   };
   const rows = cxTypeRows();
   if (!rows.length) return m;
@@ -4192,8 +4207,7 @@ function drawComplexCard(ctx, W, H, m) {
   ctx.fillText("아파트 실거래가", padX, Math.round(H * 0.055));
 
   /* 기준일 */
-  const now = new Date();
-  const dateTxt = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+  const dateTxt = m.dateTxt || "";
   const dateSize = Math.round(W * 0.0195);
   ctx.font = `500 ${dateSize}px ${FONT_SANS}`;
   const dateW = ctx.measureText(dateTxt).width;
@@ -4416,7 +4430,7 @@ function cxSave() {
   try {
     localStorage.setItem(CX_STORE, JSON.stringify({
       src: cstate.src, deal: cstate.deal, code: cstate.code, cmplx: cstate.cmplx,
-      tk: cstate.tk, baseKey: cstate.baseKey, hh: cstate.hh, meta: cstate.meta
+      tk: cstate.tk, baseKey: cstate.baseKey, hh: cstate.hh, meta: cstate.meta, date: cstate.date
     }));
   } catch (e) {}
 }
@@ -4432,6 +4446,7 @@ function cxLoad() {
     if (typeof o.baseKey === "string") cstate.baseKey = o.baseKey;
     if (typeof o.hh === "string") cstate.hh = o.hh;
     if (typeof o.meta === "string") cstate.meta = o.meta;
+    if (typeof o.date === "string" && (!o.date || /^\d{4}-\d{2}-\d{2}$/.test(o.date))) cstate.date = o.date;
   } catch (e) {}
 }
 
@@ -4509,6 +4524,7 @@ function cxSyncSelects() {
   const c = $("#cxCode"); if (c) c.value = cstate.code;
   const hh = $("#cxHH"); if (hh && document.activeElement !== hh) hh.value = cstate.hh || "";
   const mt = $("#cxMeta"); if (mt && document.activeElement !== mt) mt.value = cstate.meta || "";
+  const dt = $("#cxDate"); if (dt) dt.value = cstate.date || "";
   cxApplySrc();
 }
 function cxPickComplex(name) {
@@ -4684,6 +4700,7 @@ function cxInit() {
   };
   $("#cxHH").addEventListener("input", onMeta);
   $("#cxMeta").addEventListener("input", onMeta);
+  $("#cxDate").addEventListener("change", () => { cstate.date = $("#cxDate").value || ""; cxSave(); renderCard(); renderSNS(); });
   $("#cxCode").addEventListener("change", e => {
     cstate.code = e.target.value; cstate.apiRows = null; cstate.apiTag = "";
     cstate.pool = []; cstate.tk = ""; cstate.baseKey = "";
