@@ -903,6 +903,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 /* 입금 계좌 입력 (계산서 공통) */
 .fee-acct-f{background:#F8FAFF; border:1px solid #DBEAFE; border-radius:14px; padding:13px 14px 0; margin:0 0 14px}
 .fee-acct-f .fee-f{margin-bottom:12px}
+.fee-acct-grid{display:grid; grid-template-columns:.9fr 1.5fr 1.2fr; gap:10px}
+@media (max-width:560px){ .fee-acct-grid{grid-template-columns:1fr 1.5fr} .fee-acct-grid .holder{grid-column:1 / -1} }
+.fee-acct-prev{font-size:11.5px; font-weight:800; color:#1D4ED8; margin:-2px 0 12px; word-break:break-all}
+.fee-acct-prev:empty{display:none}
 
 /* 서브 탭 */
 .fee-tabs{display:flex; border-bottom:2px solid #0F172A; margin:0 0 18px; gap:2px}
@@ -994,8 +998,13 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .fee-sent-prop{font-size:12.5px; color:#475569; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .fee-sent-meta{font-size:12px; color:#94A3B8; margin-top:3px; font-variant-numeric:tabular-nums}
 .fee-sent-meta .seen{color:#0F766E; font-weight:800}
-.fee-sent-acts{display:flex; gap:6px; flex:none}
-.fee-sent-acts .fee-btn{padding:7px 9px; font-size:11.5px}
+.fee-sent-acts{display:flex; gap:5px; flex:none; align-items:center}
+.fee-sent-acts .fee-btn{padding:7px 8px; font-size:11.5px}
+.fee-sent-acts .fee-btn.acct{color:#1D4ED8; border-color:#DBEAFE; background:#F8FAFF}
+.fee-sent-acts .fee-btn.acct.on{background:#EEF4FF; border-color:#BFD5FE}
+.fee-sent-acct{font-size:11.5px; font-weight:800; color:#1D4ED8; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.fee-sent-acct[hidden]{display:none}
+@media (max-width:400px){ .fee-sent-acts{gap:4px} .fee-sent-acts .fee-btn{padding:7px 7px; font-size:11px} }
 
 /* 중개보수 결과 / 공시가격 미리보기 */
 .fee-seg{display:flex; gap:6px; margin-bottom:14px}
@@ -1844,11 +1853,20 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       </div>
 
       <div id="feePanel" hidden>
-        <!-- 입금 계좌 — 등기비용·중개보수 계산서 공통, 마지막 값을 이 기기에 기억 -->
+        <!-- 입금 계좌 — 은행·계좌번호·예금주를 따로 넣고, 손님 화면·계산서에는 합쳐서 표시 -->
         <div class="fee-acct-f">
-          <label class="fee-f"><span>입금 계좌 <small>손님 화면·계산서에 함께 표시 · 비워 두면 표시하지 않음</small></span>
-            <input type="text" id="feeAccount" placeholder="예: 신한 110-000-000000 (신동아공인중개사)" maxlength="80" autocomplete="off">
-          </label>
+          <div class="fee-acct-grid">
+            <label class="fee-f"><span>은행</span>
+              <input type="text" id="feeBank" placeholder="예: 신한" maxlength="20" autocomplete="off">
+            </label>
+            <label class="fee-f"><span>계좌번호 <small>복사 버튼은 이 값만</small></span>
+              <input type="text" id="feeAccNo" placeholder="예: 110-000-000000" maxlength="40" autocomplete="off" inputmode="numeric">
+            </label>
+            <label class="fee-f holder"><span>예금주 <small>선택</small></span>
+              <input type="text" id="feeHolder" placeholder="예: 신동아공인중개사" maxlength="30" autocomplete="off">
+            </label>
+          </div>
+          <div class="fee-acct-prev" id="feeAcctPreview"></div>
         </div>
 
         <div class="fee-tabs" role="tablist" aria-label="부대비용 계산 종류">
@@ -5382,6 +5400,20 @@ function setStatus(sel, msg, type) {
   if (!msg) { el.className = "status"; el.textContent = ""; return; }
   el.className = "status show " + (type || "info");
   el.innerHTML = msg;
+}
+
+/* 입금 계좌 문자열에서 '계좌번호'만 뽑는다 — 옆의 복사 버튼이 클립보드에 넣을 값.
+   예) "신한 110-000-000000 (신동아공인중개사)" → "110-000-000000"
+   화면 표시·이미지·계산서 복사는 언제나 입력한 원문 그대로 쓰고, 복사 버튼에만 씁니다.
+   숫자·하이픈 패턴이 없으면 원문을 그대로 돌려줍니다. */
+function acctNumberOnly(text) {
+  const s = String(text == null ? "" : text).trim();
+  if (!s) return "";
+  const m = s.match(/\d[\d\-–]{5,}\d/);            // 하이픈 있는 계좌 / 하이픈 없이 7자리 이상
+  if (m) return m[0].replace(/^[-–]+|[-–]+$/g, "");
+  const digits = s.replace(/[^\d]/g, "");          // "110 000 000000" 처럼 띄어 쓴 경우
+  if (digits.length >= 8) return digits;
+  return s;
 }
 
 /* ============================ XML/CSV 파싱 ============================ */
@@ -9301,17 +9333,19 @@ document.addEventListener("DOMContentLoaded", init);
     root.addEventListener("click", async e => {
       const b = e.target.closest("[data-acct]");
       if (!b || !root.contains(b)) return;
-      const v = b.getAttribute("data-acct") || "";
-      if (!v) return;
+      const raw = b.getAttribute("data-acct") || "";
+      if (!raw) return;
+      // 이미 계좌번호만 넘어온 값은 그대로, 텍스트가 섞인 예전 값만 숫자·하이픈만 뽑는다
+      const v = /^[\d\-–\s]+$/.test(raw) ? raw.trim() : (acctNumberOnly(raw) || raw);
       try {
         await copyText(v);
-        toastMsg("계좌를 복사했습니다");
+        toastMsg("계좌번호를 복사했습니다");
         if (!b.dataset.label) b.dataset.label = b.textContent;
         b.textContent = "복사됨";
         b.classList.add("done");
         clearTimeout(b._t);
         b._t = setTimeout(() => { b.textContent = b.dataset.label; b.classList.remove("done"); }, 1600);
-      } catch (err) { window.prompt("아래 계좌를 복사하세요", v); }
+      } catch (err) { window.prompt("아래 계좌번호를 복사하세요", v); }
     });
   }
 
@@ -9671,6 +9705,12 @@ document.addEventListener("DOMContentLoaded", init);
     const kind = [d.property, d.dealType].filter(Boolean).join(" ");
     return kind || ("계산서 " + (i + 1));
   }
+  /* 부대비용 카드의 복사 버튼이 넣을 값 — 계좌번호만(과거 건은 숫자·하이픈 추출) */
+  function feeAcctCopy(d) {
+    const no = String((d && d.accountNo) || "").trim();
+    if (no) return no;
+    return window.acctNumberOnly ? window.acctNumberOnly(String((d && d.account) || "")) : String((d && d.account) || "");
+  }
   function feeCardHtml(d, label) {
     const groups = d.groups || [];
     const total = feeTotalOf(d);
@@ -9679,7 +9719,7 @@ document.addEventListener("DOMContentLoaded", init);
       ${groups.map(g => `<details><summary>${esc(g.label)}<span class="v">${esc(wonFee(g.amount))}</span><span class="ch">▾</span></summary>
         <div class="fee-acc-b">${(g.rows || []).map(r => `<div class="fee-row${r.minus ? " minus" : ""}"><div class="l">${esc(r.l)}</div><div class="r">${esc(r.r)}</div></div>${r.s ? `<div class="fee-sub">${esc(r.s)}</div>` : ""}`).join("")}</div>
       </details>`).join("")}
-      ${d.account ? `<div class="ctc-fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(d.account)}">복사</button></div>` : ""}
+      ${d.account ? `<div class="ctc-fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(feeAcctCopy(d))}" title="계좌번호만 복사">복사</button></div>` : ""}
       <a class="ctc-fee-link" href="?f=${encodeURIComponent(d.id || "")}" target="_blank" rel="noopener">상세 계산서 보기 →</a>
     </section>`;
   }
@@ -9760,15 +9800,58 @@ document.addEventListener("DOMContentLoaded", init);
   const DEFAULT_DISC = 14.4645;          // 2026-12-04 국민주택채권 고객부담률(고시)
   const DISC_NOTE = "2026-12-04 기준 14.4645%";
 
-  /* ---------- 입금 계좌 (계산서 공통) ---------- */
-  function acctValue() {
-    const el = $("#feeAccount");
-    return el ? String(el.value || "").replace(/\s+/g, " ").trim() : "";
+  /* ---------- 입금 계좌 (계산서 공통) ----------
+     관리자는 은행·계좌번호·예금주를 따로 넣고, data에는 셋과 함께
+     손님에게 보여 줄 합친 문자열(account)도 같이 저장합니다.
+     복사 버튼은 accountNo(정확한 계좌번호)만 클립보드에 넣습니다. */
+  function oneLine(v, max) {
+    const s = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+    return max ? s.slice(0, max) : s;
   }
-  function acctBoxHtml(account) {
+  function acctFields() {
+    const g = id => { const el = $("#" + id); return el ? oneLine(el.value) : ""; };
+    return { bank: oneLine(g("feeBank"), 20), no: oneLine(g("feeAccNo"), 40), holder: oneLine(g("feeHolder"), 30) };
+  }
+  function acctCombined(bank, no, holder) {
+    const b = oneLine(bank), n = oneLine(no), h = oneLine(holder);
+    if (!b && !n) return "";
+    const head = [b, n].filter(Boolean).join(" ");
+    return h ? head + " (" + h + ")" : head;
+  }
+  function acctData() {
+    const f = acctFields();
+    return { accountBank: f.bank, accountNo: f.no, accountHolder: f.holder, account: acctCombined(f.bank, f.no, f.holder) };
+  }
+  function acctValue() { const f = acctFields(); return acctCombined(f.bank, f.no, f.holder); }
+  /* 입력칸 아래에 손님에게 보일 모양을 그대로 보여 줍니다 */
+  function acctPreview() {
+    const el = $("#feeAcctPreview");
+    if (!el) return;
+    const a = acctValue();
+    el.textContent = a ? "손님 화면 표시: " + a : "";
+  }
+  /* 과거 단일 문자열("신한 110-000-000000 (신동아공인중개사)")을 3칸으로 나누기 */
+  function parseAcctText(text) {
+    const raw = oneLine(text);
+    if (!raw) return { bank: "", no: "", holder: "" };
+    const hm = raw.match(/\(([^)]*)\)\s*$/);
+    const holder = hm ? oneLine(hm[1]) : "";
+    const body = oneLine(hm ? raw.slice(0, hm.index) : raw);
+    const m = body.match(/\d[\d\-–]{5,}\d/) || body.match(/\d{6,}/);
+    if (!m) return { bank: body, no: "", holder: holder };
+    return { bank: oneLine(body.replace(m[0], "")), no: m[0], holder: holder };
+  }
+  /* data에서 복사 버튼이 넣을 값 — accountNo가 있으면 그것만, 없으면(과거 건) 숫자·하이픈 추출 */
+  function acctCopyOf(d) {
+    const no = String((d && d.accountNo) || "").trim();
+    if (no) return no;
+    return window.acctNumberOnly ? window.acctNumberOnly(String((d && d.account) || "")) : String((d && d.account) || "");
+  }
+  function acctBoxHtml(account, copyNo) {
     const a = String(account || "").trim();
     if (!a) return "";
-    return `<div class="fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(a)}</span><button class="fee-btn sm" type="button" data-acct="${esc(a)}">복사</button></div>`;
+    const copy = String(copyNo || "").trim() || (window.acctNumberOnly ? window.acctNumberOnly(a) : a);
+    return `<div class="fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(a)}</span><button class="fee-btn sm" type="button" data-acct="${esc(copy)}" title="계좌번호만 복사">복사</button></div>`;
   }
   function flashCopyBtn(b) {
     if (!b) return;
@@ -9784,10 +9867,11 @@ document.addEventListener("DOMContentLoaded", init);
     root.addEventListener("click", async e => {
       const b = e.target.closest("[data-acct]");
       if (!b || !root.contains(b)) return;
-      const v = b.getAttribute("data-acct") || "";
-      if (!v) return;
-      try { await copyText(v); toastMsg("계좌를 복사했습니다"); flashCopyBtn(b); }
-      catch (err) { window.prompt("아래 계좌를 복사하세요", v); }
+      const raw = b.getAttribute("data-acct") || "";
+      if (!raw) return;
+      const v = /^[\d\-–\s]+$/.test(raw) ? raw.trim() : (acctNumberOnly(raw) || raw);
+      try { await copyText(v); toastMsg("계좌번호를 복사했습니다"); flashCopyBtn(b); }
+      catch (err) { window.prompt("아래 계좌번호를 복사하세요", v); }
     });
   }
 
@@ -10176,7 +10260,7 @@ document.addEventListener("DOMContentLoaded", init);
   }
   function saveDraft() {
     try {
-      const ids = ["feeAccount", "feePrice", "feeStd", "feeCount", "feeArea", "feeMetro", "feeDisc", "feeRegType", "feeLegalManual", "feeBrokerRate", "feeBrokerAmt", "fjPrice", "fjRent", "fjKind", "fjRate", "fjFeeAmt", "fgStd"];
+      const ids = ["feeBank", "feeAccNo", "feeHolder", "feePrice", "feeStd", "feeCount", "feeArea", "feeMetro", "feeDisc", "feeRegType", "feeLegalManual", "feeBrokerRate", "feeBrokerAmt", "fjPrice", "fjRent", "fjKind", "fjRate", "fjFeeAmt", "fgStd"];
       const o = {};
       ids.forEach(id => { const el = $("#" + id); if (el) o[id] = el.value; });
       o.feeAdjust = $("#feeAdjust").checked;
@@ -10191,6 +10275,11 @@ document.addEventListener("DOMContentLoaded", init);
     try {
       const o = JSON.parse(localStorage.getItem(DRAFT_STORE) || "null");
       if (!o) return;
+      // 예전에는 입금 계좌를 한 칸(feeAccount)으로 받았습니다 — 3칸으로 한 번만 나눠 담습니다.
+      if (o.feeAccount && !o.feeBank && !o.feeAccNo) {
+        const p = parseAcctText(o.feeAccount);
+        o.feeBank = p.bank; o.feeAccNo = p.no; o.feeHolder = p.holder;
+      }
       Object.keys(o).forEach(k => {
         const el = $("#" + k);
         if (!el) return;
@@ -10249,7 +10338,7 @@ document.addEventListener("DOMContentLoaded", init);
     return {
       v: 1, kind: "fee",
       customer: "", property: "",
-      account: acctValue(),
+      ...acctData(),
       dealType: "매매", priceText: eok(f.price), price: f.price,
       groups, total,
       calcAt: new Date().toISOString(),
@@ -10263,7 +10352,7 @@ document.addEventListener("DOMContentLoaded", init);
     const b = calcBroker(r.amount, r.deal, r.kind, r.rate, r.vat, r.feeAmt);
     return {
       v: 1, kind: "fee", customer: "", property: "",
-      account: acctValue(),
+      ...acctData(),
       dealType: r.dealType, priceText: eok(r.amount), price: r.amount,
       groups: [{ key: "broker", label: "중개보수", amount: b.amount, rows: b.rows }],
       total: b.amount, calcAt: new Date().toISOString(),
@@ -10336,7 +10425,7 @@ document.addEventListener("DOMContentLoaded", init);
     return hasDoc ? "등기비용 계산서" : "중개보수 계산서";
   }
   function showResult(sheet) {
-    sheet.account = acctValue();
+    Object.assign(sheet, acctData());
     currentSheet = sheet;
     const box = $("#feeResult");
     $("#feePanes").hidden = true;
@@ -10347,7 +10436,7 @@ document.addEventListener("DOMContentLoaded", init);
       ${sheet.customer || sheet.property ? `<div class="fee-sub" style="margin:-4px 0 12px;font-size:12.5px;color:#475569">${esc(sheet.customer || "")}${sheet.customer ? "님" : ""}${sheet.property ? " · " + esc(sheet.property) : ""}${sheet.dealType ? " · " + esc(sheet.dealType) + " " + esc(sheet.priceText || "") : ""}</div>` : `<div class="fee-sub" style="margin:-4px 0 12px;font-size:12.5px;color:#475569">매매 ${esc(sheet.priceText || "")}</div>`}
       ${accHtml(sheet.groups)}
       <div class="fee-total"><b>예상 합계</b><span class="v">${won(sheet.total)}</span></div>
-      <div id="feeAcctSlot">${acctBoxHtml(sheet.account)}</div>
+      <div id="feeAcctSlot">${acctBoxHtml(sheet.account, sheet.accountNo)}</div>
       <button class="fee-main-btn" type="button" id="feeMakeLink">🔗 링크 만들기</button>
       <div class="fee-sub-btns">
         <button class="fee-btn" type="button" id="feePng">이미지 저장</button>
@@ -10580,7 +10669,7 @@ document.addEventListener("DOMContentLoaded", init);
     btn.disabled = true; btn.textContent = "만드는 중…";
     currentSheet.customer = nm;
     currentSheet.property = prop;
-    currentSheet.account = acctValue();
+    Object.assign(currentSheet, acctData());
     currentSheet.contract_id = cid || "";
     const id = currentSheet.sentId || newId();
     const data = Object.assign({}, currentSheet);
@@ -10590,6 +10679,8 @@ document.addEventListener("DOMContentLoaded", init);
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
       if (!cid) { try { await rpc("fee_admin", { p_pin: pin, p_action: "link", p_payload: { id: id, contract_id: null } }); } catch (e2) { /* noop */ } }
       currentSheet.sentId = id;
+      acctCache.set(id, String(currentSheet.account || "").trim());
+      acctProbe.add(id);
       $("#feeLinkModal").hidden = true;
       try { await copyText(shareUrlOf(id)); toastMsg("링크를 만들고 복사했습니다"); }
       catch (e) { toastMsg("링크를 만들었습니다"); }
@@ -10634,13 +10725,142 @@ document.addEventListener("DOMContentLoaded", init);
           <div class="fee-sent-nm">${esc(r.customer || "(이름 없음)")}${r.contract_id ? '<span class="fee-badge link">계약 연결</span>' : ""}</div>
           <div class="fee-sent-prop">${esc(r.property || "")}</div>
           <div class="fee-sent-meta">${won(r.total)} · ${dShort(r.created_at)} · ${seen}</div>
+          <div class="fee-sent-acct" data-sentacct="${esc(r.id)}" hidden></div>
         </div>
         <div class="fee-sent-acts">
+          <button class="fee-btn acct" type="button" data-act="acct">계좌</button>
           <button class="fee-btn" type="button" data-act="copy">복사</button>
           <button class="fee-btn danger" type="button" data-act="del">삭제</button>
         </div>
       </div>`;
     }).join("");
+    paintSentAccts();
+  }
+
+  /* ----------------------------------------------------------
+     보낸 계산서의 입금 계좌 표시·수정
+     - list RPC는 계좌를 내려주지 않아 get으로 한 건씩 확인해 캐시합니다.
+     - 계좌가 있는 계산서만 줄 아래에 파란 글씨로 표시됩니다.
+     ---------------------------------------------------------- */
+  const acctCache = new Map();   // id -> 계좌 문자열 ("" = 계좌 없음)
+  const acctProbe = new Set();   // get으로 확인을 시도한 id (실패 포함)
+  let acctBusy = false;
+
+  function paintSentAccts() {
+    const todo = [];
+    $$("[data-sentacct]").forEach(el => {
+      const id = el.getAttribute("data-sentacct");
+      const has = acctCache.has(id);
+      const a = has ? String(acctCache.get(id) || "").trim() : "";
+      if (a) {
+        el.textContent = "입금 계좌 · " + a;
+        el.title = a;
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.title = "";
+        el.hidden = true;
+      }
+      const btn = el.parentElement && el.parentElement.parentElement
+        ? el.parentElement.parentElement.querySelector('.fee-sent-acts .fee-btn.acct') : null;
+      if (btn) btn.classList.toggle("on", !!a);
+      if (!has && !acctProbe.has(id)) todo.push(id);
+    });
+    if (todo.length) probeSentAccts(todo);
+  }
+  async function probeSentAccts(ids) {
+    if (acctBusy) return;
+    acctBusy = true;
+    try {
+      for (const id of ids) {
+        if (acctCache.has(id) || acctProbe.has(id)) continue;
+        acctProbe.add(id);
+        try {
+          const res = await rpc("fee_admin", { p_pin: pin, p_action: "get", p_payload: { id: id } });
+          if (res && res.ok) acctCache.set(id, String((res.data || {}).account || "").trim());
+        } catch (e) { /* 계좌 표시만 못 할 뿐 목록은 그대로 씁니다 */ }
+        paintSentAccts();
+      }
+    } finally {
+      acctBusy = false;
+    }
+  }
+  /* 보낸 계산서의 계좌 — 작은 모달에서 은행·계좌번호·예금주를 각각 고칩니다 */
+  let acctEditing = null;   // { id, contractId, data }
+  function fillAcctModal(v) {
+    const f = v || {};
+    if ($("#feeAcctBank")) $("#feeAcctBank").value = f.bank || "";
+    if ($("#feeAcctNo")) $("#feeAcctNo").value = f.no || "";
+    if ($("#feeAcctHolder")) $("#feeAcctHolder").value = f.holder || "";
+  }
+  function closeAcctModal() {
+    const m = $("#feeAcctModal");
+    if (m) m.hidden = true;
+    acctEditing = null;
+  }
+  async function openAcctModal(id) {
+    const r = feeRows.find(x => x.id === id);
+    const m = $("#feeAcctModal");
+    if (!m) return;
+    acctEditing = null;
+    $("#feeAcctModalWho").textContent = (r && r.customer ? r.customer + "님 " : "") + "계산서 입금 계좌";
+    const msg = $("#feeAcctModalMsg"); if (msg) msg.textContent = "";
+    const cached = String(acctCache.get(id) || "").trim();
+    fillAcctModal(cached ? parseAcctText(cached) : acctFields());
+    m.hidden = false;
+    const save = $("#feeAcctSave");
+    save.disabled = true; save.textContent = "불러오는 중…";
+    try {
+      const res = await rpc("fee_admin", { p_pin: pin, p_action: "get", p_payload: { id: id } });
+      if (!res || !res.ok || !res.data) throw new Error((res && res.error) || "fail");
+      acctEditing = { id: id, contractId: res.contract_id || "", data: res.data };
+      const d = res.data;
+      const hasSaved = String(d.accountNo || d.accountBank || d.accountHolder || d.account || "").trim();
+      if (hasSaved) {
+        const p = parseAcctText(d.account || "");
+        fillAcctModal({
+          bank: String(d.accountBank || p.bank || "").trim(),
+          no: String(d.accountNo || p.no || "").trim(),
+          holder: String(d.accountHolder || p.holder || "").trim()
+        });
+      } else {
+        fillAcctModal(acctFields());   // 아직 계좌가 없는 계산서 — 위 입력칸 값을 기본값으로
+      }
+      save.disabled = false; save.textContent = "저장";
+      const no = $("#feeAcctNo"); if (no) no.focus();
+    } catch (e) {
+      if (msg) msg.textContent = String(e.message) === "bad_pin" ? "PIN이 바뀐 것 같습니다. 새로고침 후 다시 열어 주세요." : "불러오지 못했습니다. 닫고 다시 시도해 주세요.";
+    }
+  }
+  async function saveAcctModal() {
+    if (!acctEditing) return;
+    const bank = oneLine($("#feeAcctBank").value, 20);
+    const no = oneLine($("#feeAcctNo").value, 40);
+    const holder = oneLine($("#feeAcctHolder").value, 30);
+    const acct = acctCombined(bank, no, holder);
+    const data = Object.assign({}, acctEditing.data, { accountBank: bank, accountNo: no, accountHolder: holder, account: acct });
+    const btn = $("#feeAcctSave");
+    const msg = $("#feeAcctModalMsg"); if (msg) msg.textContent = "";
+    btn.disabled = true; btn.textContent = "저장 중…";
+    try {
+      const out = await rpc("fee_admin", { p_pin: pin, p_action: "save", p_payload: { id: acctEditing.id, data: data, contract_id: acctEditing.contractId || "" } });
+      if (!out || !out.ok) throw new Error((out && out.error) || "fail");
+      acctCache.set(acctEditing.id, acct);
+      acctProbe.add(acctEditing.id);
+      if (currentSheet && currentSheet.sentId === acctEditing.id) {
+        Object.assign(currentSheet, { account: acct, accountBank: bank, accountNo: no, accountHolder: holder });
+        const slot = $("#feeAcctSlot");
+        if (slot) slot.innerHTML = acctBoxHtml(acct, no);
+      }
+      acctEditing = null;
+      $("#feeAcctModal").hidden = true;
+      await loadRows(true);
+      toastMsg(acct ? "계좌를 저장했습니다" : "계좌를 지웠습니다");
+    } catch (err) {
+      if (msg) msg.textContent = String(err.message) === "bad_pin" ? "PIN이 바뀐 것 같습니다. 새로고침 후 다시 열어 주세요." : "저장하지 못했습니다: " + (err.message || "오류");
+    } finally {
+      btn.disabled = false; btn.textContent = "저장";
+    }
   }
   async function onSentClick(e) {
     const row = e.target.closest(".fee-sent-row");
@@ -10648,6 +10868,10 @@ document.addEventListener("DOMContentLoaded", init);
     const id = row.dataset.id;
     const b = e.target.closest("[data-act]");
     const act = b ? b.dataset.act : "";
+    if (act === "acct") {
+      openAcctModal(id);
+      return;
+    }
     if (act === "copy") {
       try { await copyText(shareUrlOf(id)); toastMsg("링크를 복사했습니다"); }
       catch (err) { window.prompt("아래 주소를 복사하세요", shareUrlOf(id)); }
@@ -10660,6 +10884,7 @@ document.addEventListener("DOMContentLoaded", init);
         const res = await rpc("fee_admin", { p_pin: pin, p_action: "delete", p_payload: { id: id } });
         if (!res || !res.ok) throw new Error((res && res.error) || "fail");
         if (currentSheet && currentSheet.sentId === id) currentSheet.sentId = "";
+        acctCache.delete(id); acctProbe.delete(id);
         await loadRows(true);
         toastMsg("삭제했습니다");
       } catch (err) { toastMsg("삭제하지 못했습니다"); }
@@ -10699,7 +10924,7 @@ document.addEventListener("DOMContentLoaded", init);
         <h2>항목별 금액</h2>
         ${accHtml(groups.map(g => ({ key: g.key, label: g.label, amount: g.amount, rows: g.rows })))}
       </div>
-      ${d.account ? `<div class="fec-acct"><div class="k">입금 계좌</div><div class="row"><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(d.account)}">복사</button></div></div>` : ""}
+      ${d.account ? `<div class="fec-acct"><div class="k">입금 계좌</div><div class="row"><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(acctCopyOf(d))}" title="계좌번호만 복사">복사</button></div></div>` : ""}
       <div class="fec-note">예상 금액이에요. 실제 금액은 조금 달라질 수 있어요.</div>
       <div class="fec-office">
         <div class="of-t">
@@ -10809,6 +11034,19 @@ document.addEventListener("DOMContentLoaded", init);
         <img id="feeImgPreview" alt="부대비용 계산서 이미지">
         <div class="fee-modal-f"><span class="ct-hint">휴대폰에서는 이미지를 길게 눌러 저장할 수 있습니다.</span><span class="sp"></span><a class="fee-btn pri" id="feeImgDownload" download style="text-decoration:none;display:inline-block">다운로드</a></div>
       </div>
+    </div>
+    <div class="fee-modal" id="feeAcctModal" hidden>
+      <div class="fee-modal-card" role="dialog" aria-modal="true" aria-labelledby="feeAcctTitle">
+        <div class="fee-modal-h"><b id="feeAcctTitle">🏦 입금 계좌</b><span class="sp"></span><button class="fee-btn sm" type="button" id="feeAcctClose">닫기</button></div>
+        <div class="fee-note" id="feeAcctModalWho" style="font-size:13px; font-weight:800; color:#0F172A; margin:0 0 10px"></div>
+        <div class="fee-acct-grid">
+          <label class="fee-f"><span>은행</span><input type="text" id="feeAcctBank" placeholder="예: 신한" maxlength="20" autocomplete="off"></label>
+          <label class="fee-f"><span>계좌번호</span><input type="text" id="feeAcctNo" placeholder="예: 110-000-000000" maxlength="40" autocomplete="off" inputmode="numeric"></label>
+          <label class="fee-f holder"><span>예금주 <small>선택</small></span><input type="text" id="feeAcctHolder" placeholder="예: 신동아공인중개사" maxlength="30" autocomplete="off"></label>
+        </div>
+        <div class="fee-note" style="margin:0 0 12px">손님 화면에는 <b>은행 계좌번호 (예금주)</b>로 합쳐서 보이고, <b>복사</b> 버튼은 계좌번호만 복사합니다. 모두 비우고 저장하면 계좌를 지웁니다.</div>
+        <div class="fee-modal-f"><span class="ct-hint" id="feeAcctModalMsg"></span><span class="sp"></span><button class="fee-btn pri" type="button" id="feeAcctSave">저장</button></div>
+      </div>
     </div>`);
   }
 
@@ -10817,20 +11055,23 @@ document.addEventListener("DOMContentLoaded", init);
     loadDraft();
     syncChk(); syncFirst(); priceNote();
 
-    // 입금 계좌 — 마지막 입력값을 이 기기에 기억하고, 결과 화면의 계좌 박스도 바로 갱신
+    // 입금 계좌 — 은행·계좌번호·예금주를 각각 기억하고, 결과 화면 계좌 박스·미리보기도 바로 갱신
     bindAcctCopy($("#feePanel"));
-    const acctEl = $("#feeAccount");
-    if (acctEl) {
-      acctEl.addEventListener("input", () => {
+    ["feeBank", "feeAccNo", "feeHolder"].forEach(id => {
+      const el = $("#" + id);
+      if (!el) return;
+      el.addEventListener("input", () => {
         saveDraft();
+        acctPreview();
         if (currentSheet) {
-          currentSheet.account = acctValue();
+          Object.assign(currentSheet, acctData());
           const slot = $("#feeAcctSlot");
-          if (slot) slot.innerHTML = acctBoxHtml(currentSheet.account);
+          if (slot) slot.innerHTML = acctBoxHtml(currentSheet.account, currentSheet.accountNo);
         }
       });
-      acctEl.addEventListener("blur", saveDraft);
-    }
+      el.addEventListener("blur", saveDraft);
+    });
+    acctPreview();
 
     // 서브 탭
     $$(".fee-tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.ftab)));
@@ -10952,11 +11193,20 @@ document.addEventListener("DOMContentLoaded", init);
     $("#feeLinkModal").addEventListener("click", e => { if (e.target.id === "feeLinkModal") $("#feeLinkModal").hidden = true; });
     $("#feeImgClose").addEventListener("click", () => { $("#feeImgModal").hidden = true; });
     $("#feeImgModal").addEventListener("click", e => { if (e.target.id === "feeImgModal") $("#feeImgModal").hidden = true; });
+    // 보낸 계산서 계좌 모달
+    $("#feeAcctClose").addEventListener("click", closeAcctModal);
+    $("#feeAcctSave").addEventListener("click", saveAcctModal);
+    $("#feeAcctModal").addEventListener("click", e => { if (e.target.id === "feeAcctModal") closeAcctModal(); });
+    ["feeAcctBank", "feeAcctNo", "feeAcctHolder"].forEach(id => {
+      const el = $("#" + id);
+      if (el) el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); saveAcctModal(); } });
+    });
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
-      const a = $("#feeLinkModal"), b = $("#feeImgModal");
+      const a = $("#feeLinkModal"), b = $("#feeImgModal"), c = $("#feeAcctModal");
       if (a && !a.hidden) { a.hidden = true; return; }
-      if (b && !b.hidden) b.hidden = true;
+      if (b && !b.hidden) { b.hidden = true; return; }
+      if (c && !c.hidden) closeAcctModal();
     });
 
     // 할인율 안내
