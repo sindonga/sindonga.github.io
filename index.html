@@ -534,6 +534,11 @@
   #view-maemul .mm-app{max-width:1500px; margin:0 auto; padding:18px 20px 44px}
   #view-maemul .mm-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
   #view-maemul .mm-bar h1{font-size:17px; margin:0 auto 0 0; color:var(--mm-navy); letter-spacing:-.3px; font-weight:800}
+  #view-maemul .mm-form{display:inline-flex; border:1px solid var(--mm-line); border-radius:9px; overflow:hidden; background:#fff}
+  #view-maemul .mm-form-btn{border:0; background:#fff; color:#5A6679; font-size:12.5px; font-weight:800; padding:7px 11px; cursor:pointer; white-space:nowrap; font-family:inherit}
+  #view-maemul .mm-form-btn + .mm-form-btn{border-left:1px solid var(--mm-line)}
+  #view-maemul .mm-form-btn[aria-pressed="true"]{background:var(--mm-navy); color:#fff}
+  #view-maemul .mm-form-btn:focus-visible{outline:2px solid #9DBBFB; outline-offset:-2px}
   #view-maemul .mm-bar .btn.mm-danger{background:#fff; border:1px solid #E7B4B4; color:#B42318}
   #view-maemul .mm-bar .btn.mm-danger:hover{background:#FEF3F2; border-color:#F09A93; color:#912018}
   #view-maemul .mm-meta{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12.5px; margin-bottom:12px}
@@ -543,13 +548,15 @@
   #view-maemul .mm-meta select{border:1px solid var(--mm-line); border-radius:8px; padding:6px 8px; font-size:12.5px; font-weight:800; color:var(--mm-navy); background:#fff; cursor:pointer}
   #view-maemul .mm-meta select:focus{outline:none; border-color:#9DBBFB; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   #view-maemul .mm-editor{background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow-x:auto}
-  #view-maemul table.mm-ed{border-collapse:collapse; width:100%; min-width:1120px; font-size:12.5px}
+  #view-maemul table.mm-ed{border-collapse:collapse; width:100%; min-width:1360px; font-size:12.5px}
   #view-maemul table.mm-ed th,#view-maemul table.mm-ed td{border-bottom:1px solid #EEF1F6; padding:2px 3px; text-align:left}
   #view-maemul table.mm-ed th{background:#F7F9FC; color:#475569; font-size:11.5px; font-weight:800; padding:8px 6px; white-space:nowrap}
   #view-maemul table.mm-ed tbody tr:last-child td{border-bottom:0}
   #view-maemul table.mm-ed input{width:100%; min-width:52px; border:0; background:transparent; padding:7px 5px; border-radius:6px; font-size:12.5px}
   #view-maemul table.mm-ed input:focus{outline:none; background:#F7FAFF; box-shadow:0 0 0 2px rgba(37,99,235,.16)}
   #view-maemul table.mm-ed th.mm-off,#view-maemul table.mm-ed td.mm-off{opacity:.4}
+  #view-maemul table.mm-ed th.mm-our{background:#EEF3FB; color:var(--mm-navy); border-left:1px solid #DDE5F1}
+  #view-maemul table.mm-ed td.mm-our{background:#FBFCFE; border-left:1px solid #EDF1F7}
   #view-maemul table.mm-ed td.mm-x{width:46px; text-align:center}
   #view-maemul .mm-del{border:0; background:transparent; color:#B42318; font-weight:800; font-size:11.5px; padding:6px; border-radius:6px; cursor:pointer}
   #view-maemul .mm-del:hover{background:#FEF2F2}
@@ -566,6 +573,7 @@
   #view-maemul a.mm-bm-link{cursor:grab; text-decoration:none}
   #view-maemul .mm-wrap{overflow-x:auto; margin-top:16px; padding:0 0 14px}
   #view-maemul #mmSheet{width:277mm; min-height:190mm; margin:0 auto; background:#fff; color:#1C2430; padding:12mm 11mm 9mm; box-shadow:0 1px 8px rgba(0,0,0,.14); font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  #mmSheet .mm-stamp{display:flex; align-items:center; gap:6px; margin:0 0 8px; padding:4px 10px; border-radius:4px; background:var(--mm-navy); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.2px}
   #mmSheet header{display:flex; justify-content:space-between; align-items:flex-end; gap:18px; border-bottom:3px solid var(--mm-navy); padding-bottom:6px}
   #mmSheet h2{margin:0; min-width:0; font-size:26px; color:var(--mm-navy); letter-spacing:-.5px; line-height:1.25}
   #mmSheet h2 small{font-size:15px; color:#556; font-weight:500; margin-left:8px}
@@ -585,6 +593,12 @@
   #mmSheet .mm-card dd{margin:0; font-weight:500}
   #mmSheet .mm-ft{margin-top:6px; padding-top:5px; border-top:1px dashed var(--mm-line); font-size:12.5px; line-height:1.4}
   #mmSheet .mm-warn{display:block; margin-top:3px; color:#B42318; font-weight:700}
+  #mmSheet .mm-own{margin-top:6px; padding-top:5px; border-top:1px dashed var(--mm-line); display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 7px; font-size:11.5px; color:#3A4658; line-height:1.45}
+  #mmSheet .mm-own-l{flex:none; padding:1px 5px; border-radius:3px; background:var(--mm-navy); color:#fff; font-size:10px; font-weight:800; letter-spacing:0}
+  #mmSheet .mm-own b{font-size:12.5px; color:var(--mm-navy); font-weight:800; letter-spacing:-.2px}
+  #mmSheet .mm-own .mm-own-t{font-weight:700; white-space:nowrap}
+  #mmSheet .mm-own .mm-own-no{margin-left:auto; font-weight:700; color:#1D4ED8; white-space:nowrap}
+  #mmSheet .mm-own .mm-own-no b{color:#1D4ED8; font-size:11.5px}
   #mmSheet .mm-foot{margin-top:10px; padding-top:6px; border-top:1px solid var(--mm-line); font-size:11.5px; color:#667; line-height:1.5}
   #mmSheet .mm-empty{padding:24px 0; text-align:center; color:#8A94A3; font-size:13px}
   @media (max-width:720px){
@@ -606,8 +620,10 @@
     body.mm-on #view-maemul .mm-hint{display:none !important}
     body.mm-on #view-maemul .mm-app{max-width:none; margin:0; padding:0}
     body.mm-on #view-maemul .mm-wrap{overflow:visible; margin:0; padding:0}
-    body.mm-on #view-maemul #mmSheet{box-shadow:none; width:297mm; height:209mm; min-height:0; margin:0; padding:12mm 11mm 9mm; overflow:hidden}
+    body.mm-on #view-maemul #mmSheet{box-shadow:none; width:297mm; height:209mm; min-height:0; margin:0; padding:12mm 11mm 9mm; overflow:hidden; -webkit-print-color-adjust:exact; print-color-adjust:exact}
     body.mm-on #view-maemul #mmSheet .mm-grid{gap:7px}
+    /* 우리용은 카드에 부동산 줄이 한 줄 더 붙어서, 넘치면 잘리지 않고 다음 장으로 넘어가게 높이를 자동으로 */
+    body.mm-on.mm-ours #view-maemul #mmSheet{height:auto; min-height:209mm; overflow:visible}
   }
 /* ============================ 📑 계약진행 (손님 공유 · 관리자) ============================ */
 html.ct-customer .appbar{display:none !important}
@@ -2009,6 +2025,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
   <div class="mm-app">
     <div class="mm-bar">
       <h1>📋 매물안내표 만들기</h1>
+      <div class="mm-form" role="group" aria-label="안내표 양식 선택">
+        <button class="mm-form-btn" id="mmFormGuest" type="button" data-form="guest" aria-pressed="true" title="지금처럼 부동산·매물번호를 숨기고 손님에게 보여 줄 양식">👤 손님 안내용</button>
+        <button class="mm-form-btn" id="mmFormOurs" type="button" data-form="ours" aria-pressed="false" title="부동산·부동산 연락처·네이버 매물번호까지 보이는 사무소 보관·임장용 양식">🏢 우리용</button>
+      </div>
       <button class="btn sm ghost" id="mmAdd" type="button">+ 매물 추가</button>
       <button class="btn sm ghost" id="mmSample" type="button">예시 5건 불러오기</button>
       <button class="btn sm ghost" id="mmImport" type="button">붙여넣기로 불러오기</button>
@@ -2023,7 +2043,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         네이버 부동산 매물 → 12칸 자동 채우기 (북마클릿)
         <span>오른쪽 버튼을 <b>북마크바로 끌어다 놓고</b>(북마크바가 안 보이면 Ctrl+Shift+B), 네이버 부동산 <b>매물 상세</b> 화면에서 그 북마크를 누르면 12칸이 복사됩니다. 돌아와서 <b>[붙여넣기로 불러오기]</b>에 붙여넣으세요.</span>
       </div>
-      <a class="btn sm primary mm-bm-link" id="mmBm" href="javascript:(function () { 'use strict'; function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); } function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); } function txt(e) { return e ? clean(e.textContent) : ''; } function toMan(s) { s = String(s == null ? '' : s).replace(/[\s,]/g, ''); if (!s || s === '-') return ''; var eok = 0, m = s.match(/([\d.]+)억/); if (m) { eok = parseFloat(m[1]) || 0; s = s.replace(m[0], ''); } var m2 = s.match(/([\d.]+)/); var rest = m2 ? (parseFloat(m2[1]) || 0) : 0; var v = Math.round(eok * 10000 + rest); return v ? String(v) : ''; } function toFee(s) { var v = String(s == null ? '' : s).replace(/상세보기/g, '').replace(/[\s,]/g, '').replace(/원$/, ''); if (v === '없음') v = '-'; if (!v || v === '-') return '-'; var m = v.match(/^([\d.]+)만([\d.]+)?$/); if (m) { var a = parseFloat(m[1]) || 0, b = m[2] ? (parseFloat(m[2]) || 0) : 0; return (Math.round((a + b / 10000) * 10) / 10) + '만'; } var m2 = v.match(/^(\d+)$/); if (m2) return (Math.round(parseFloat(m2[1]) / 1000) / 10) + '만'; return v; } function toFloor(s) { s = clean(String(s == null ? '' : s).replace(/\(.*?\)/g, '')); if (/^저/.test(s)) return '저층'; if (/^중/.test(s)) return '중층'; if (/^고/.test(s)) return '고층'; if (/^\d+$/.test(s)) return s + '층'; return s; } function toDir(s) { return clean(String(s == null ? '' : s).replace(/\(.*?\)/g, '')).replace(/\s+/g, '').replace(/향$/, ''); } function toMove(s) { s = clean(s); if (!s || s === '-') return ''; if (/즉시/.test(s)) return '즉시 입주'; s = s.replace(/(\d{4})년\s*0?(\d{1,2})월/, '$1년 $2월'); s = s.replace(/\s*협의\s*(가능)?/, '(협의)'); return clean(s); } function toStruct(s) { var m = clean(s).match(/(\d+)\s*\/\s*(\d+)/); if (!m) return clean(s); return '방' + m[1] + ', 욕실' + m[2]; } function areas(s) { var t = clean(s); var m = t.match(/([\d.]+)\s*㎡\s*\/\s*([\d.]+)\s*㎡/); if (m) return [m[1], m[2]]; var a = t.match(/([\d.]+)\s*㎡/); return a ? [a[1], ''] : ['', '']; } /* ---------- 구버전 PC: new.land.naver.com ---------- */ function fromOld(p) { var name = txt(p.querySelector('.info_title_name')); var pe = p.querySelector('.info_article_price'); var type = pe ? txt(pe.querySelector('.type')) : ''; var price = pe ? txt(pe.querySelector('.price')) : ''; var map = {}; qa('tr', p).forEach(function (tr) { var c = Array.prototype.slice.call(tr.children); for (var i = 0; i < c.length - 1; i++) { if (c[i].tagName === 'TH' &amp;&amp; c[i + 1].tagName === 'TD') { var k = String(c[i].textContent).replace(/\s+/g, ''); var td = c[i + 1].cloneNode(true); qa('button', td).forEach(function (b) { b.parentNode.removeChild(b); }); if (k &amp;&amp; !(k in map)) map[k] = clean(td.textContent); } } }); var ar = areas(map['공급/전용면적']); return { name: name, type: type, price: price, floor: map['해당층/총층'] || '', fee: map['관리비'] || '', sup: ar[0], ex: ar[1], st: map['방수/욕실수'] || '', dir: map['방향'] || '', move: map['입주가능일'] || '', feat: map['매물특징'] || '' }; } /* ---------- 신버전: fin.land.naver.com (글자 줄 단위로 읽음) ---------- */ function fromNew() { var els = qa('div'), best = null, i; for (i = 0; i < els.length; i++) { var t = els[i].innerText || ''; if (t.indexOf('기본 정보') < 0 || t.indexOf('매물번호') < 0) continue; if (!best || t.length < (best.innerText || '').length) best = els[i]; } if (!best) return null; var p = best, k; for (k = 0; k < 6 &amp;&amp; p; k++) { if (/(^|\n)\s*(월세|전세|매매)\s*[\d억]/.test(p.innerText || '')) break; p = p.parentElement; } p = p || best; var L = String(p.innerText || '').split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }) .filter(function (s) { return s !== ''; }); function val(label) { for (var a = 0; a < L.length; a++) { if (L[a].replace(/\s+/g, '') !== label) continue; for (var b = a + 1; b < Math.min(a + 4, L.length); b++) { if (L[b] === '도움말 보기' || L[b] === '면적 단위 변경' || L[b] === '평') continue; return L[b]; } } return ''; } var tix = -1, type = '', price = ''; for (i = 0; i < L.length; i++) { var m = L[i].match(/^(월세|전세|매매)\s*([\d억][^가-힣]*.*)$/); if (m) { tix = i; type = m[1]; price = m[2]; break; } } var name = ''; for (var n = tix; n >= 0; n--) { if (n < L.length &amp;&amp; /^(.*\S)\s*(\d+동|\d+호)$/.test(L[n])) { name = L[n]; break; } } if (!name &amp;&amp; tix > 0) name = L[tix - 1]; if (!price) { var pl = val('보증금/월세') || val('매매가') || val('전세금') || val('보증금'); if (pl) { price = pl; type = val('매매가') ? '매매' : (val('전세금') ? '전세' : type || '월세'); } } var feat = ''; var gi = L.indexOf('기본 정보'); for (var j = gi - 1; j >= 0; j--) { var v = L[j]; if (/확인매물|^등록\s*\d{4}|^(알림|관심매물|공유하기|도움말 보기|면적 단위 변경|평|집주인)/.test(v)) continue; if (/^(아파트|오피스텔|빌라|주택|원룸|투룸|상가|업무|공장|토지|분양|단독)/.test(v)) break; feat = v; break; } return { name: name, type: type, price: price, floor: val('해당층/총층'), fee: val('관리비'), sup: (val('공급면적').match(/([\d.]+)/) || [])[0] || '', ex: (val('전용면적').match(/([\d.]+)/) || [])[0] || '', st: val('방수/욕실수'), dir: val('향'), move: val('입주가능일'), feat: feat }; } /* ---------- 거래유형 판별 ---------- */ function dealOf(o) { var t = clean(o.type || ''); var pr = clean(o.price || ''); if (/매매/.test(t) || /매매/.test(pr)) return '매매'; if (/전세/.test(t) || /전세/.test(pr)) return '전세'; if (/월세|임대|반전세/.test(t) || /월세/.test(pr)) return '월세'; return '월세'; } /* ---------- 12칸으로 ---------- */ function toRow(o) { var m = String(o.name || '').match(/^(.*?)\s*(\d+동|\d+호)$/); var cx = m ? m[1] : String(o.name || ''); var dong = m ? m[2] : ''; var fp = String(o.floor || '').split('/'); var fl = toFloor(fp[0]); var tt = clean(String(fp[1] || '').replace(/\(.*?\)/g, '')); var dh = (dong ? dong + ' ' : '') + fl + (tt ? ' / ' + tt : ''); var deal = dealOf(o); var pr = String(o.price || '').split('/'); var dep = toMan(pr[0]); var mraw = pr.length > 1 ? clean(pr[1]) : ''; var mon = deal === '월세' ? (mraw ? (toMan(mraw) || (/^-/.test(mraw) ? '-' : '0')) : (dep ? '0' : '')) : '0'; return [cx, clean(dh), dep, mon, o.fee ? toFee(o.fee) : '-', o.sup || '', o.ex || '', toStruct(o.st), toDir(o.dir), toMove(o.move), clean(o.feat), deal === '월세' ? '' : deal]; } function comma(v) { var n = Number(String(v == null ? '' : v).replace(/[,\s]/g, '')); return isFinite(n) &amp;&amp; n > 0 ? n.toLocaleString('ko-KR') : String(v == null || v === '' ? '-' : v); } var panel = document.querySelector('.detail_contents.is-article'); var o = panel ? fromOld(panel) : null; if (!o || !o.name) o = fromNew(); if (!o || !o.name) { alert('네이버 부동산 매물 상세 화면을 연 상태에서 눌러주세요.'); return; } var row = toRow(o); var deal = row[11] || '월세'; var json = JSON.stringify([row]); var line = deal === '월세' ? '보증금 ' + comma(row[2]) + ' / 월세 ' + comma(row[3]) + ' (만원)' : (row[2] ? (deal === '매매' ? '매매가 ' : '전세금 ') + comma(row[2]) + '만원' : '금액을 읽지 못했습니다. 12칸에서 직접 채워 주세요'); var head = '✅ 매물 1건 복사 완료 (' + deal + ')\n' + row[0] + ' ' + row[1] + '\n' + line + '\n\n' + '신동아 도구함 → 📋 매물안내표 에서 [붙여넣기로 불러오기] 를 누르고 붙여넣으세요.'; function fallback() { window.prompt('자동 복사가 막혔습니다. 아래 내용을 복사하세요.', json); } try { if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) { navigator.clipboard.writeText(json).then(function () { alert(head); }, fallback); } else fallback(); } catch (e) { fallback(); } })();" draggable="true" title="북마크바로 끌어다 놓으세요">📌 매물안내표 북마클릿</a>
+      <a class="btn sm primary mm-bm-link" id="mmBm" href="javascript:(function () { 'use strict'; function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); } function clean(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); } function txt(e) { return e ? clean(e.textContent) : ''; } function toMan(s) { s = String(s == null ? '' : s).replace(/[\s,]/g, ''); if (!s || s === '-') return ''; var eok = 0, m = s.match(/([\d.]+)억/); if (m) { eok = parseFloat(m[1]) || 0; s = s.replace(m[0], ''); } var m2 = s.match(/([\d.]+)/); var rest = m2 ? (parseFloat(m2[1]) || 0) : 0; var v = Math.round(eok * 10000 + rest); return v ? String(v) : ''; } function toFee(s) { var v = String(s == null ? '' : s).replace(/상세보기/g, '').replace(/[\s,]/g, '').replace(/원$/, ''); if (v === '없음') v = '-'; if (!v || v === '-') return '-'; var m = v.match(/^([\d.]+)만([\d.]+)?$/); if (m) { var a = parseFloat(m[1]) || 0, b = m[2] ? (parseFloat(m[2]) || 0) : 0; return (Math.round((a + b / 10000) * 10) / 10) + '만'; } var m2 = v.match(/^(\d+)$/); if (m2) return (Math.round(parseFloat(m2[1]) / 1000) / 10) + '만'; return v; } function toFloor(s) { s = clean(String(s == null ? '' : s).replace(/\(.*?\)/g, '')); if (/^저/.test(s)) return '저층'; if (/^중/.test(s)) return '중층'; if (/^고/.test(s)) return '고층'; if (/^\d+$/.test(s)) return s + '층'; return s; } function toDir(s) { return clean(String(s == null ? '' : s).replace(/\(.*?\)/g, '')).replace(/\s+/g, '').replace(/향$/, ''); } function toMove(s) { s = clean(s); if (!s || s === '-') return ''; if (/즉시/.test(s)) return '즉시 입주'; s = s.replace(/(\d{4})년\s*0?(\d{1,2})월/, '$1년 $2월'); s = s.replace(/\s*협의\s*(가능)?/, '(협의)'); return clean(s); } function toStruct(s) { var m = clean(s).match(/(\d+)\s*\/\s*(\d+)/); if (!m) return clean(s); return '방' + m[1] + ', 욕실' + m[2]; } function areas(s) { var t = clean(s); var m = t.match(/([\d.]+)\s*㎡\s*\/\s*([\d.]+)\s*㎡/); if (m) return [m[1], m[2]]; var a = t.match(/([\d.]+)\s*㎡/); return a ? [a[1], ''] : ['', '']; } function telOf(s) { var m = String(s == null ? '' : s).match(/0\d{1,2}-\d{3,4}-\d{4}/); return m ? m[0] : ''; } /* ---------- 부동산(중개사) 정보 ---------- 구버전: 매물정보 표의 '매물번호' 줄과 '중개사' 줄(사무소명은 .info_title / strong, 전화는 0xx-xxx-xxxx) 신버전: '기본 정보' 목록의 '매물번호' 항목, '중개사' 영역의 office·link-telephone */ function oldExtra(p, map) { var out = { no: map['매물번호'] || '', office: '', tel: '' }; var tr = null; qa('tr', p).forEach(function (x) { if (tr) return; var th = x.querySelector('th'); if (th &amp;&amp; th.textContent.replace(/\s+/g, '') === '중개사') tr = x; }); if (tr) { var td = tr.children[1] || tr.querySelector('td'); if (td) { var t = td.querySelector('.info_title') || td.querySelector('strong'); if (t) out.office = clean(t.textContent); out.tel = telOf(td.textContent); } } return out; } function newExtra(panel) { var out = { no: '', office: '', tel: '' }; var lis = qa('li', panel); for (var i = 0; i < lis.length; i++) { var term = lis[i].querySelector('[class*=&quot;term&quot;]'); if (!term || term.textContent.replace(/\s+/g, '') !== '매물번호') continue; var def = lis[i].querySelector('[class*=&quot;definition&quot;]'); if (def) { out.no = clean(def.textContent); break; } } var art = panel &amp;&amp; panel.closest ? panel.closest('[data-sentry-component=&quot;ArticleMain&quot;]') : null; var area = (art &amp;&amp; art.querySelector('[class*=&quot;area-agent&quot;]')) || document.querySelector('[class*=&quot;area-agent&quot;]'); if (area) { var off = area.querySelector('[class*=&quot;office&quot;]'); if (off) out.office = clean(off.textContent); var tels = qa('a[class*=&quot;link-telephone&quot;],button[class*=&quot;link-telephone&quot;]', area) .map(function (e) { return clean(e.textContent); }) .filter(function (s) { return /^0\d{1,2}-\d{3,4}-\d{4}$/.test(s); }); out.tel = tels[0] || telOf(area.textContent); } return out; } /* ---------- 구버전 PC: new.land.naver.com ---------- */ function fromOld(p) { var name = txt(p.querySelector('.info_title_name')); var pe = p.querySelector('.info_article_price'); var type = pe ? txt(pe.querySelector('.type')) : ''; var price = pe ? txt(pe.querySelector('.price')) : ''; var map = {}; qa('tr', p).forEach(function (tr) { var c = Array.prototype.slice.call(tr.children); for (var i = 0; i < c.length - 1; i++) { if (c[i].tagName === 'TH' &amp;&amp; c[i + 1].tagName === 'TD') { var k = String(c[i].textContent).replace(/\s+/g, ''); var td = c[i + 1].cloneNode(true); qa('button', td).forEach(function (b) { b.parentNode.removeChild(b); }); if (k &amp;&amp; !(k in map)) map[k] = clean(td.textContent); } } }); var ar = areas(map['공급/전용면적']); var ex = oldExtra(p, map); return { name: name, type: type, price: price, floor: map['해당층/총층'] || '', fee: map['관리비'] || '', sup: ar[0], ex: ar[1], st: map['방수/욕실수'] || '', dir: map['방향'] || '', move: map['입주가능일'] || '', feat: map['매물특징'] || '', office: ex.office, tel: ex.tel, no: ex.no }; } /* ---------- 신버전: fin.land.naver.com (글자 줄 단위로 읽음) ---------- */ function fromNew() { var els = qa('div'), best = null, i; for (i = 0; i < els.length; i++) { var t = els[i].innerText || ''; if (t.indexOf('기본 정보') < 0 || t.indexOf('매물번호') < 0) continue; if (!best || t.length < (best.innerText || '').length) best = els[i]; } if (!best) return null; var p = best, k; for (k = 0; k < 6 &amp;&amp; p; k++) { if (/(^|\n)\s*(월세|전세|매매)\s*[\d억]/.test(p.innerText || '')) break; p = p.parentElement; } p = p || best; var L = String(p.innerText || '').split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }) .filter(function (s) { return s !== ''; }); function val(label) { for (var a = 0; a < L.length; a++) { if (L[a].replace(/\s+/g, '') !== label) continue; for (var b = a + 1; b < Math.min(a + 4, L.length); b++) { if (L[b] === '도움말 보기' || L[b] === '면적 단위 변경' || L[b] === '평') continue; return L[b]; } } return ''; } var tix = -1, type = '', price = ''; for (i = 0; i < L.length; i++) { var m = L[i].match(/^(월세|전세|매매)\s*([\d억][^가-힣]*.*)$/); if (m) { tix = i; type = m[1]; price = m[2]; break; } } var name = ''; for (var n = tix; n >= 0; n--) { if (n < L.length &amp;&amp; /^(.*\S)\s*(\d+동|\d+호)$/.test(L[n])) { name = L[n]; break; } } if (!name &amp;&amp; tix > 0) name = L[tix - 1]; if (!price) { var pl = val('보증금/월세') || val('매매가') || val('전세금') || val('보증금'); if (pl) { price = pl; type = val('매매가') ? '매매' : (val('전세금') ? '전세' : type || '월세'); } } var feat = ''; var gi = L.indexOf('기본 정보'); for (var j = gi - 1; j >= 0; j--) { var v = L[j]; if (/확인매물|^등록\s*\d{4}|^(알림|관심매물|공유하기|도움말 보기|면적 단위 변경|평|집주인)/.test(v)) continue; if (/^(아파트|오피스텔|빌라|주택|원룸|투룸|상가|업무|공장|토지|분양|단독)/.test(v)) break; feat = v; break; } var ex = newExtra(best); return { name: name, type: type, price: price, floor: val('해당층/총층'), fee: val('관리비'), sup: (val('공급면적').match(/([\d.]+)/) || [])[0] || '', ex: (val('전용면적').match(/([\d.]+)/) || [])[0] || '', st: val('방수/욕실수'), dir: val('향'), move: val('입주가능일'), feat: feat, office: ex.office, tel: ex.tel, no: ex.no }; } /* ---------- 거래유형 판별 ---------- */ function dealOf(o) { var t = clean(o.type || ''); var pr = clean(o.price || ''); if (/매매/.test(t) || /매매/.test(pr)) return '매매'; if (/전세/.test(t) || /전세/.test(pr)) return '전세'; if (/월세|임대|반전세/.test(t) || /월세/.test(pr)) return '월세'; return '월세'; } /* ---------- 15칸으로 ---------- */ function toRow(o) { var m = String(o.name || '').match(/^(.*?)\s*(\d+동|\d+호)$/); var cx = m ? m[1] : String(o.name || ''); var dong = m ? m[2] : ''; var fp = String(o.floor || '').split('/'); var fl = toFloor(fp[0]); var tt = clean(String(fp[1] || '').replace(/\(.*?\)/g, '')); var dh = (dong ? dong + ' ' : '') + fl + (tt ? ' / ' + tt : ''); var deal = dealOf(o); var pr = String(o.price || '').split('/'); var dep = toMan(pr[0]); var mraw = pr.length > 1 ? clean(pr[1]) : ''; var mon = deal === '월세' ? (mraw ? (toMan(mraw) || (/^-/.test(mraw) ? '-' : '0')) : (dep ? '0' : '')) : '0'; return [cx, clean(dh), dep, mon, o.fee ? toFee(o.fee) : '-', o.sup || '', o.ex || '', toStruct(o.st), toDir(o.dir), toMove(o.move), clean(o.feat), deal === '월세' ? '' : deal, clean(o.office), clean(o.tel), clean(o.no)]; } function comma(v) { var n = Number(String(v == null ? '' : v).replace(/[,\s]/g, '')); return isFinite(n) &amp;&amp; n > 0 ? n.toLocaleString('ko-KR') : String(v == null || v === '' ? '-' : v); } var panel = document.querySelector('.detail_contents.is-article'); var o = panel ? fromOld(panel) : null; if (!o || !o.name) o = fromNew(); if (!o || !o.name) { alert('네이버 부동산 매물 상세 화면을 연 상태에서 눌러주세요.'); return; } var row = toRow(o); var deal = row[11] || '월세'; var json = JSON.stringify([row]); var line = deal === '월세' ? '보증금 ' + comma(row[2]) + ' / 월세 ' + comma(row[3]) + ' (만원)' : (row[2] ? (deal === '매매' ? '매매가 ' : '전세금 ') + comma(row[2]) + '만원' : '금액을 읽지 못했습니다. 12칸에서 직접 채워 주세요'); var src = (row[12] || row[13] || row[14]) ? '\n부동산 ' + (row[12] || '-') + (row[13] ? ' ☎ ' + row[13] : '') + (row[14] ? ' · 매물번호 ' + row[14] : '') : '\n부동산·매물번호는 읽지 못했습니다(15·14·13번째 칸에 직접 채워 주세요).'; var head = '✅ 매물 1건 복사 완료 (' + deal + ')\n' + row[0] + ' ' + row[1] + '\n' + line + src + '\n\n' + '신동아 도구함 → 📋 매물안내표 에서 [붙여넣기로 불러오기] 를 누르고 붙여넣으세요.'; function fallback() { window.prompt('자동 복사가 막혔습니다. 아래 내용을 복사하세요.', json); } try { if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) { navigator.clipboard.writeText(json).then(function () { alert(head); }, fallback); } else fallback(); } catch (e) { fallback(); } })();"term"]'); if (!term || term.textContent.replace(/\s+/g, '') !== '매물번호') continue; var def = lis[i].querySelector('[class*="definition"]'); if (def) { out.no = clean(def.textContent); break; } } var art = panel &amp;&amp; panel.closest ? panel.closest('[data-sentry-component="ArticleMain"]') : null; var area = (art &amp;&amp; art.querySelector('[class*="area-agent"]')) || document.querySelector('[class*="area-agent"]'); if (area) { var off = area.querySelector('[class*="office"]'); if (off) out.office = clean(off.textContent); var tels = qa('a[class*="link-telephone"],button[class*="link-telephone"]', area) .map(function (e) { return clean(e.textContent); }) .filter(function (s) { return /^0\d{1,2}-\d{3,4}-\d{4}$/.test(s); }); out.tel = tels[0] || telOf(area.textContent); } return out; } /* ---------- 구버전 PC: new.land.naver.com ---------- */ function fromOld(p) { var name = txt(p.querySelector('.info_title_name')); var pe = p.querySelector('.info_article_price'); var type = pe ? txt(pe.querySelector('.type')) : ''; var price = pe ? txt(pe.querySelector('.price')) : ''; var map = {}; qa('tr', p).forEach(function (tr) { var c = Array.prototype.slice.call(tr.children); for (var i = 0; i < c.length - 1; i++) { if (c[i].tagName === 'TH' &amp;&amp; c[i + 1].tagName === 'TD') { var k = String(c[i].textContent).replace(/\s+/g, ''); var td = c[i + 1].cloneNode(true); qa('button', td).forEach(function (b) { b.parentNode.removeChild(b); }); if (k &amp;&amp; !(k in map)) map[k] = clean(td.textContent); } } }); var ar = areas(map['공급/전용면적']); var ex = oldExtra(p, map); return { name: name, type: type, price: price, floor: map['해당층/총층'] || '', fee: map['관리비'] || '', sup: ar[0], ex: ar[1], st: map['방수/욕실수'] || '', dir: map['방향'] || '', move: map['입주가능일'] || '', feat: map['매물특징'] || '', office: ex.office, tel: ex.tel, no: ex.no }; } /* ---------- 신버전: fin.land.naver.com (글자 줄 단위로 읽음) ---------- */ function fromNew() { var els = qa('div'), best = null, i; for (i = 0; i < els.length; i++) { var t = els[i].innerText || ''; if (t.indexOf('기본 정보') < 0 || t.indexOf('매물번호') < 0) continue; if (!best || t.length < (best.innerText || '').length) best = els[i]; } if (!best) return null; var p = best, k; for (k = 0; k < 6 &amp;&amp; p; k++) { if (/(^|\n)\s*(월세|전세|매매)\s*[\d억]/.test(p.innerText || '')) break; p = p.parentElement; } p = p || best; var L = String(p.innerText || '').split('\n').map(function (s) { return s.replace(/\s+/g, ' ').trim(); }) .filter(function (s) { return s !== ''; }); function val(label) { for (var a = 0; a < L.length; a++) { if (L[a].replace(/\s+/g, '') !== label) continue; for (var b = a + 1; b < Math.min(a + 4, L.length); b++) { if (L[b] === '도움말 보기' || L[b] === '면적 단위 변경' || L[b] === '평') continue; return L[b]; } } return ''; } var tix = -1, type = '', price = ''; for (i = 0; i < L.length; i++) { var m = L[i].match(/^(월세|전세|매매)\s*([\d억][^가-힣]*.*)$/); if (m) { tix = i; type = m[1]; price = m[2]; break; } } var name = ''; for (var n = tix; n >= 0; n--) { if (n < L.length &amp;&amp; /^(.*\S)\s*(\d+동|\d+호)$/.test(L[n])) { name = L[n]; break; } } if (!name &amp;&amp; tix > 0) name = L[tix - 1]; if (!price) { var pl = val('보증금/월세') || val('매매가') || val('전세금') || val('보증금'); if (pl) { price = pl; type = val('매매가') ? '매매' : (val('전세금') ? '전세' : type || '월세'); } } var feat = ''; var gi = L.indexOf('기본 정보'); for (var j = gi - 1; j >= 0; j--) { var v = L[j]; if (/확인매물|^등록\s*\d{4}|^(알림|관심매물|공유하기|도움말 보기|면적 단위 변경|평|집주인)/.test(v)) continue; if (/^(아파트|오피스텔|빌라|주택|원룸|투룸|상가|업무|공장|토지|분양|단독)/.test(v)) break; feat = v; break; } var ex = newExtra(best); return { name: name, type: type, price: price, floor: val('해당층/총층'), fee: val('관리비'), sup: (val('공급면적').match(/([\d.]+)/) || [])[0] || '', ex: (val('전용면적').match(/([\d.]+)/) || [])[0] || '', st: val('방수/욕실수'), dir: val('향'), move: val('입주가능일'), feat: feat, office: ex.office, tel: ex.tel, no: ex.no }; } /* ---------- 거래유형 판별 ---------- */ function dealOf(o) { var t = clean(o.type || ''); var pr = clean(o.price || ''); if (/매매/.test(t) || /매매/.test(pr)) return '매매'; if (/전세/.test(t) || /전세/.test(pr)) return '전세'; if (/월세|임대|반전세/.test(t) || /월세/.test(pr)) return '월세'; return '월세'; } /* ---------- 15칸으로 ---------- */ function toRow(o) { var m = String(o.name || '').match(/^(.*?)\s*(\d+동|\d+호)$/); var cx = m ? m[1] : String(o.name || ''); var dong = m ? m[2] : ''; var fp = String(o.floor || '').split('/'); var fl = toFloor(fp[0]); var tt = clean(String(fp[1] || '').replace(/\(.*?\)/g, '')); var dh = (dong ? dong + ' ' : '') + fl + (tt ? ' / ' + tt : ''); var deal = dealOf(o); var pr = String(o.price || '').split('/'); var dep = toMan(pr[0]); var mraw = pr.length > 1 ? clean(pr[1]) : ''; var mon = deal === '월세' ? (mraw ? (toMan(mraw) || (/^-/.test(mraw) ? '-' : '0')) : (dep ? '0' : '')) : '0'; return [cx, clean(dh), dep, mon, o.fee ? toFee(o.fee) : '-', o.sup || '', o.ex || '', toStruct(o.st), toDir(o.dir), toMove(o.move), clean(o.feat), deal === '월세' ? '' : deal, clean(o.office), clean(o.tel), clean(o.no)]; } function comma(v) { var n = Number(String(v == null ? '' : v).replace(/[,\s]/g, '')); return isFinite(n) &amp;&amp; n > 0 ? n.toLocaleString('ko-KR') : String(v == null || v === '' ? '-' : v); } var panel = document.querySelector('.detail_contents.is-article'); var o = panel ? fromOld(panel) : null; if (!o || !o.name) o = fromNew(); if (!o || !o.name) { alert('네이버 부동산 매물 상세 화면을 연 상태에서 눌러주세요.'); return; } var row = toRow(o); var deal = row[11] || '월세'; var json = JSON.stringify([row]); var line = deal === '월세' ? '보증금 ' + comma(row[2]) + ' / 월세 ' + comma(row[3]) + ' (만원)' : (row[2] ? (deal === '매매' ? '매매가 ' : '전세금 ') + comma(row[2]) + '만원' : '금액을 읽지 못했습니다. 12칸에서 직접 채워 주세요'); var src = (row[12] || row[13] || row[14]) ? '\n부동산 ' + (row[12] || '-') + (row[13] ? ' ☎ ' + row[13] : '') + (row[14] ? ' · 매물번호 ' + row[14] : '') : '\n부동산·매물번호는 읽지 못했습니다(15·14·13번째 칸에 직접 채워 주세요).'; var head = '✅ 매물 1건 복사 완료 (' + deal + ')\n' + row[0] + ' ' + row[1] + '\n' + line + src + '\n\n' + '신동아 도구함 → 📋 매물안내표 에서 [붙여넣기로 불러오기] 를 누르고 붙여넣으세요.'; function fallback() { window.prompt('자동 복사가 막혔습니다. 아래 내용을 복사하세요.', json); } try { if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) { navigator.clipboard.writeText(json).then(function () { alert(head); }, fallback); } else fallback(); } catch (e) { fallback(); } })();" draggable="true" title="북마크바로 끌어다 놓으세요">📌 매물안내표 북마클릿</a>
       <button class="btn sm ghost" id="mmBmCopy" type="button">주소 복사</button>
     </div>
     <div class="mm-meta">
@@ -2045,7 +2065,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       </table>
     </div>
     <div class="mm-hint warn" id="mmCnt"></div>
-    <div class="mm-hint">금액은 만원 단위 숫자로 입력(예 6000, 매매 85000). 관리비는 21만/없으면 -. <b>구분</b>을 [매매]·[전세]로 고르면 가격 칸이 매매가·전세금으로 바뀝니다. [자동]은 비고의 매매/전세로 판별하고, 비고가 없는데 월세가 0·비어 있으면 전세로 봅니다. 입력 내용은 이 브라우저에 자동 저장됩니다. 매물번호·개인정보는 넣지 마세요.</div>
+    <div class="mm-hint">금액은 만원 단위 숫자로 입력(예 6000, 매매 85000). 관리비는 21만/없으면 -. <b>구분</b>을 [매매]·[전세]로 고르면 가격 칸이 매매가·전세금으로 바뀝니다. [자동]은 비고의 매매/전세로 판별하고, 비고가 없는데 월세가 0·비어 있으면 전세로 봅니다. 입력 내용은 이 브라우저에 자동 저장됩니다. 오른쪽 <b>부동산·부동산 전화·매물번호</b>는 <b>[🏢 우리용]</b> 양식에서만 카드에 나오고, <b>[👤 손님 안내용]</b>으로 저장·인쇄하면 표시되지 않습니다.</div>
     <div class="mm-hint mm-scroll-note">📱 표와 미리보기는 옆으로 밀어서 볼 수 있습니다.</div>
     <div class="mm-wrap"><div id="mmSheet"></div></div>
   </div>
@@ -2086,9 +2106,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 (function () {
   "use strict";
   var KEY = "sindonga.maemul.v1";
-  var COLS = 12;
+  var COLS = 15;       /* 12칸 + 우리용 3칸(부동산·부동산 전화·매물번호) */
+  var COLS_BASE = 12;  /* 손님 안내용이 쓰는 기본 12칸 */
   var META = ["mmTitle", "mmDate", "mmOffice", "mmTel"];
-  var HEADS = ["단지", "동/층", "보증금", "월세", "관리비", "공급㎡", "전용㎡", "구조", "향", "입주", "특징", "비고"];
+  var HEADS = ["단지", "동/층", "보증금", "월세", "관리비", "공급㎡", "전용㎡", "구조", "향", "입주", "특징", "비고", "부동산(중개사)", "부동산 전화", "매물번호"];
   var DEALS = ["auto", "월세", "전세", "매매"];
   var TITLES = { auto: "매물 안내", "월세": "월세 매물 안내", "전세": "전세 매물 안내", "매매": "매매 매물 안내" };
   var SAMPLE = [
@@ -2117,7 +2138,8 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  function pad12(a) {
+  /* 옛 저장값·붙여넣기(12칸)도 15칸으로 늘려 받는다. */
+  function padRow(a) {
     a = Array.isArray(a) ? a.slice(0, COLS) : [];
     while (a.length < COLS) a.push("");
     return a.map(function (x) { return x == null ? "" : String(x); });
@@ -2128,6 +2150,22 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     var el = $("mmDeal");
     var v = el ? String(el.value || "") : "auto";
     return DEALS.indexOf(v) >= 0 ? v : "auto";
+  }
+
+  /* ---------- 양식: 👤 손님 안내용 / 🏢 우리용 ---------- */
+  var form = "guest";
+  function formMode() { return form === "ours" ? "ours" : "guest"; }
+  function formUI() {
+    var g = $("mmFormGuest"), o = $("mmFormOurs");
+    if (g) g.setAttribute("aria-pressed", formMode() === "guest" ? "true" : "false");
+    if (o) o.setAttribute("aria-pressed", formMode() === "ours" ? "true" : "false");
+    if (document.body) document.body.classList.toggle("mm-ours", formMode() === "ours");
+  }
+  function setForm(f, persist) {
+    form = (f === "ours") ? "ours" : "guest";
+    formUI();
+    if (persist) { try { localStorage.setItem(KEY + ".form", form); } catch (e) {} }
+    sheet();
   }
   function num(v) {
     var t = String(v == null ? "" : v).replace(/[,\s]/g, "");
@@ -2220,7 +2258,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     /* 저장된 매물이 없거나 비어 있으면 예시 없이 빈 목록으로 시작한다. */
-    if (Array.isArray(saved)) rows = saved.map(pad12);
+    if (Array.isArray(saved)) rows = saved.map(padRow);
     else rows = [];
     var m = null;
     try { m = JSON.parse(localStorage.getItem(KEY + ".m") || "null"); } catch (e) {}
@@ -2234,6 +2272,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       var d = localStorage.getItem(KEY + ".deal");
       if (d && DEALS.indexOf(d) >= 0 && $("mmDeal")) $("mmDeal").value = d;
     } catch (e) {}
+    try {
+      form = localStorage.getItem(KEY + ".form") === "ours" ? "ours" : "guest";
+    } catch (e) { form = "guest"; }
+    formUI();
   }
 
   /* ---------- 편집 표 ---------- */
@@ -2246,12 +2288,16 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     else hd[2] = "보증금/전세금/매매가";
     var table = $("mmEd");
     table.tHead.innerHTML = "<tr>" + hd.map(function (h, j) {
-      return "<th" + (j === 3 && off ? ' class="mm-off" title="' + esc(m) + ' 모드에서는 쓰지 않습니다"' : "") + ">" + esc(h) + "</th>";
+      var cls = j === 3 && off ? "mm-off" : (j >= COLS_BASE ? "mm-our" : "");
+      var ttl = j === 3 && off ? ' title="' + esc(m) + ' 모드에서는 쓰지 않습니다"'
+        : (j >= COLS_BASE ? ' title="🏢 우리용 양식에서만 카드에 나옵니다"' : "");
+      return "<th" + (cls ? ' class="' + cls + '"' : "") + ttl + ">" + esc(h) + "</th>";
     }).join("") + "<th></th></tr>";
     var tb = table.tBodies[0];
     tb.innerHTML = rows.map(function (r, i) {
       return "<tr>" + r.map(function (v, j) {
-        return '<td' + (j === 3 && off ? ' class="mm-off"' : "") + '><input data-mi="' + i + '" data-mj="' + j + '" value="' + esc(v) + '" aria-label="' + esc(hd[j] || "") + '"></td>';
+        var cls = j === 3 && off ? "mm-off" : (j >= COLS_BASE ? "mm-our" : "");
+        return '<td' + (cls ? ' class="' + cls + '"' : "") + '><input data-mi="' + i + '" data-mj="' + j + '" value="' + esc(v) + '" aria-label="' + esc(hd[j] || "") + '"></td>';
       }).join("") + '<td class="mm-x"><button type="button" class="mm-del" data-mdel="' + i + '">삭제</button></td></tr>';
     }).join("");
   }
@@ -2261,6 +2307,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     var el = $("mmSheet");
     if (!el) return;
     var m = mode();
+    var fm = formMode();
     var title = $("mmTitle").value, date = $("mmDate").value, office = $("mmOffice").value, tel = $("mmTel").value;
     var types = rows.map(function (r) { return typeOf(r, m); });
     var mixed = types.some(function (t) { return t !== types[0]; });
@@ -2279,10 +2326,13 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         "<dt>향</dt><dd>" + esc(dir) + "</dd>" +
         "<dt>입주</dt><dd>" + esc(mv) + "</dd></dl>" +
         ((ft || nt) ? '<div class="mm-ft">' + esc(ft) + (nt ? '<span class="mm-warn">※ ' + esc(nt) + "</span>" : "") + "</div>" : "") +
+        ownHtml(r, fm) +
         "</div>";
     }).join("");
     var cntHead = (m !== "auto" ? esc(m) + " · " : "") + "총 " + rows.length + "건";
-    el.innerHTML = "<header><h2>" + esc(title) + "<small>" + cntHead + "</small></h2>" +
+    el.dataset.form = fm;
+    el.innerHTML = (fm === "ours" ? '<div class="mm-stamp">🏢 사무소 보관용 · 우리용 양식</div>' : "") +
+      "<header><h2>" + esc(title) + "<small>" + cntHead + "</small></h2>" +
       '<div class="mm-office"><b>' + esc(office) + '</b><br><span class="mm-tel">☎ ' + esc(tel) + "</span><br>" + esc(date) + " 확인 기준</div></header>" +
       (rows.length ? '<div class="mm-grid">' + cards + "</div>" : '<div class="mm-empty">매물을 추가하면 여기에 카드가 그려집니다.</div>') +
       '<div class="mm-foot">* 위 내용은 ' + esc(date) + " 확인 기준이며, 조건은 집주인 사정에 따라 변동될 수 있습니다. 자세한 사항은 전화 주세요. (" + esc(tel) + ")</div>";
@@ -2290,11 +2340,20 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     if (cnt) cnt.textContent = rows.length > 6 ? "⚠ 7건 이상이면 A4 1페이지를 넘을 수 있어요(6건까지 권장)" : "";
   }
 
+  /* 우리용 카드 아래쪽 — 부동산·부동산 연락처·네이버 매물번호. 손님 안내용에서는 그리지 않는다. */
+  function ownHtml(r, fm) {
+    if (fm !== "ours") return "";
+    function v(k) { var t = String(r[k] == null ? "" : r[k]).trim(); return t ? esc(t) : "-"; }
+    return '<div class="mm-own"><span class="mm-own-l">부동산</span><b>' + v(12) + "</b>" +
+      '<span class="mm-own-t">☎ ' + v(13) + "</span>" +
+      '<span class="mm-own-no">매물번호 <b>' + v(14) + "</b></span></div>";
+  }
+
   function all() { save(); sheet(); }
 
   /* ---------- 붙여넣기 ---------- */
   function doImport() {
-    var t = prompt("매물 JSON 또는 탭/쉼표 구분 줄(단지, 동/층, 보증금·전세금·매매가, 월세, 관리비, 공급, 전용, 구조, 향, 입주, 특징, 비고)을 붙여넣으세요.\n기존 목록에 추가됩니다. 매매·전세는 비고에 [매매]·[전세]를 적으면 자동으로 구분됩니다.");
+    var t = prompt("매물 JSON 또는 탭/쉼표 구분 줄(단지, 동/층, 보증금·전세금·매매가, 월세, 관리비, 공급, 전용, 구조, 향, 입주, 특징, 비고[, 부동산, 부동산 전화, 매물번호])을 붙여넣으세요.\n기존 목록에 추가됩니다. 매매·전세는 비고에 [매매]·[전세]를 적으면 자동으로 구분됩니다.");
     if (!t) return;
     var text = t.trim();
     var added = 0;
@@ -2303,7 +2362,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         var j = JSON.parse(text);
         if (Array.isArray(j)) {
           j.forEach(function (r) {
-            if (Array.isArray(r)) { rows.push(pad12(r)); added++; }
+            if (Array.isArray(r)) { rows.push(padRow(r)); added++; }
           });
         }
       } catch (e) { added = 0; }
@@ -2430,9 +2489,19 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     });
     var deal = $("mmDeal");
     if (deal) deal.addEventListener("change", function () { syncTitle(); editor(); all(); });
+    ["mmFormGuest", "mmFormOurs"].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      b.addEventListener("click", function () {
+        var f = b.dataset && b.dataset.form === "ours" ? "ours" : "guest";
+        if (f === formMode()) return;
+        setForm(f, true);
+        toast(f === "ours" ? "🏢 우리용 양식 — 부동산·매물번호까지 인쇄됩니다" : "👤 손님 안내용 양식 — 부동산·매물번호는 숨깁니다");
+      });
+    });
     $("mmAdd").addEventListener("click", function () {
       var m = mode();
-      var row = pad12([]);
+      var row = padRow([]);
       if (m === "매매" || m === "전세") { row[4] = "-"; row[11] = m; }
       rows.push(row);
       editor(); all();
@@ -2486,6 +2555,8 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     sheet();
     window.__mm = {
       rows: function () { return rows.map(function (r) { return r.slice(); }); },
+      form: function () { return formMode(); },
+      setForm: function (f) { setForm(f, true); },
       render: function () { save(); sheet(); },
       print: function () { sheet(); window.print(); },
       ready: function () { return ready; }

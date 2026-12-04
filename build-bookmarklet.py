@@ -15,8 +15,9 @@ def build() -> str:
     text = SRC.read_text(encoding="utf-8")
     idx = text.index("javascript:")
     code = " ".join(line.strip() for line in text[idx:].splitlines() if line.strip())
-    # HTML 속성값 안에서 안전하도록 & 만 이스케이프한다.
-    return code.replace("&", "&amp;")
+    # HTML 속성값 안에서 안전하도록 & 와 큰따옴표를 이스케이프한다.
+    # (& 먼저, 그다음 ") 브라우저는 속성값의 문자 참조를 다시 풀어 주므로 실행되는 코드는 그대로다.
+    return code.replace("&", "&amp;").replace('"', "&quot;")
 
 
 def main() -> int:

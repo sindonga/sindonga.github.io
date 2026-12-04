@@ -1,8 +1,9 @@
-/* 매물안내표 북마클릿 (source) — 네이버 부동산 매물 상세 → 12칸 JSON 클립보드 복사
+/* 매물안내표 북마클릿 (source) — 네이버 부동산 매물 상세 → 15칸 JSON 클립보드 복사
    수정 후에는 build-bookmarklet.py 로 한 줄로 눌러 index.html의 #mmBm 링크 href 에 넣는다.
    지원: 구버전 PC(new.land.naver.com) / 신버전(fin.land.naver.com), 거래유형 월세·전세·매매
    금액 단위는 만원. 면적 단위가 '㎡'(기본)일 때 정확하다.
-   12칸 순서: 단지, 동/층, 금액(보증금·전세금·매매가), 월세, 관리비, 공급㎡, 전용㎡, 구조, 향, 입주, 특징, 비고 */
+   15칸 순서: 단지, 동/층, 금액(보증금·전세금·매매가), 월세, 관리비, 공급㎡, 전용㎡, 구조, 향, 입주, 특징, 비고,
+              부동산(중개사무소명), 부동산 전화, 네이버 매물번호    ← 뒤 3칸은 [🏢 우리용] 양식에서만 나온다. */
 javascript:(function () {
   'use strict';
   function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -63,6 +64,53 @@ javascript:(function () {
     var a = t.match(/([\d.]+)\s*㎡/);
     return a ? [a[1], ''] : ['', ''];
   }
+  function telOf(s) {
+    var m = String(s == null ? '' : s).match(/0\d{1,2}-\d{3,4}-\d{4}/);
+    return m ? m[0] : '';
+  }
+
+  /* ---------- 부동산(중개사) 정보 ----------
+     구버전: 매물정보 표의 '매물번호' 줄과 '중개사' 줄(사무소명은 .info_title / strong, 전화는 0xx-xxx-xxxx)
+     신버전: '기본 정보' 목록의 '매물번호' 항목, '중개사' 영역의 office·link-telephone */
+  function oldExtra(p, map) {
+    var out = { no: map['매물번호'] || '', office: '', tel: '' };
+    var tr = null;
+    qa('tr', p).forEach(function (x) {
+      if (tr) return;
+      var th = x.querySelector('th');
+      if (th && th.textContent.replace(/\s+/g, '') === '중개사') tr = x;
+    });
+    if (tr) {
+      var td = tr.children[1] || tr.querySelector('td');
+      if (td) {
+        var t = td.querySelector('.info_title') || td.querySelector('strong');
+        if (t) out.office = clean(t.textContent);
+        out.tel = telOf(td.textContent);
+      }
+    }
+    return out;
+  }
+  function newExtra(panel) {
+    var out = { no: '', office: '', tel: '' };
+    var lis = qa('li', panel);
+    for (var i = 0; i < lis.length; i++) {
+      var term = lis[i].querySelector('[class*="term"]');
+      if (!term || term.textContent.replace(/\s+/g, '') !== '매물번호') continue;
+      var def = lis[i].querySelector('[class*="definition"]');
+      if (def) { out.no = clean(def.textContent); break; }
+    }
+    var art = panel && panel.closest ? panel.closest('[data-sentry-component="ArticleMain"]') : null;
+    var area = (art && art.querySelector('[class*="area-agent"]')) || document.querySelector('[class*="area-agent"]');
+    if (area) {
+      var off = area.querySelector('[class*="office"]');
+      if (off) out.office = clean(off.textContent);
+      var tels = qa('a[class*="link-telephone"],button[class*="link-telephone"]', area)
+        .map(function (e) { return clean(e.textContent); })
+        .filter(function (s) { return /^0\d{1,2}-\d{3,4}-\d{4}$/.test(s); });
+      out.tel = tels[0] || telOf(area.textContent);
+    }
+    return out;
+  }
 
   /* ---------- 구버전 PC: new.land.naver.com ---------- */
   function fromOld(p) {
@@ -83,10 +131,12 @@ javascript:(function () {
       }
     });
     var ar = areas(map['공급/전용면적']);
+    var ex = oldExtra(p, map);
     return {
       name: name, type: type, price: price, floor: map['해당층/총층'] || '',
       fee: map['관리비'] || '', sup: ar[0], ex: ar[1], st: map['방수/욕실수'] || '',
-      dir: map['방향'] || '', move: map['입주가능일'] || '', feat: map['매물특징'] || ''
+      dir: map['방향'] || '', move: map['입주가능일'] || '', feat: map['매물특징'] || '',
+      office: ex.office, tel: ex.tel, no: ex.no
     };
   }
 
@@ -139,11 +189,13 @@ javascript:(function () {
       if (/^(아파트|오피스텔|빌라|주택|원룸|투룸|상가|업무|공장|토지|분양|단독)/.test(v)) break;
       feat = v; break;
     }
+    var ex = newExtra(best);
     return {
       name: name, type: type, price: price, floor: val('해당층/총층'),
       fee: val('관리비'), sup: (val('공급면적').match(/([\d.]+)/) || [])[0] || '',
       ex: (val('전용면적').match(/([\d.]+)/) || [])[0] || '', st: val('방수/욕실수'),
-      dir: val('향'), move: val('입주가능일'), feat: feat
+      dir: val('향'), move: val('입주가능일'), feat: feat,
+      office: ex.office, tel: ex.tel, no: ex.no
     };
   }
 
@@ -157,7 +209,7 @@ javascript:(function () {
     return '월세';
   }
 
-  /* ---------- 12칸으로 ---------- */
+  /* ---------- 15칸으로 ---------- */
   function toRow(o) {
     var m = String(o.name || '').match(/^(.*?)\s*(\d+동|\d+호)$/);
     var cx = m ? m[1] : String(o.name || '');
@@ -175,7 +227,8 @@ javascript:(function () {
       : '0';
     return [cx, clean(dh), dep, mon, o.fee ? toFee(o.fee) : '-', o.sup || '', o.ex || '',
       toStruct(o.st), toDir(o.dir), toMove(o.move), clean(o.feat),
-      deal === '월세' ? '' : deal];
+      deal === '월세' ? '' : deal,
+      clean(o.office), clean(o.tel), clean(o.no)];
   }
 
   function comma(v) {
@@ -198,8 +251,11 @@ javascript:(function () {
     : (row[2]
       ? (deal === '매매' ? '매매가 ' : '전세금 ') + comma(row[2]) + '만원'
       : '금액을 읽지 못했습니다. 12칸에서 직접 채워 주세요');
+  var src = (row[12] || row[13] || row[14])
+    ? '\n부동산 ' + (row[12] || '-') + (row[13] ? ' ☎ ' + row[13] : '') + (row[14] ? ' · 매물번호 ' + row[14] : '')
+    : '\n부동산·매물번호는 읽지 못했습니다(15·14·13번째 칸에 직접 채워 주세요).';
   var head = '✅ 매물 1건 복사 완료 (' + deal + ')\n' + row[0] + ' ' + row[1] + '\n' +
-    line + '\n\n' +
+    line + src + '\n\n' +
     '신동아 도구함 → 📋 매물안내표 에서 [붙여넣기로 불러오기] 를 누르고 붙여넣으세요.';
   function fallback() { window.prompt('자동 복사가 막혔습니다. 아래 내용을 복사하세요.', json); }
   try {
