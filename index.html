@@ -900,6 +900,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 #view-fee{padding:0}
 .fee-wrap{max-width:760px; margin:0 auto; padding:16px 16px 64px}
 
+/* 입금 계좌 입력 (계산서 공통) */
+.fee-acct-f{background:#F8FAFF; border:1px solid #DBEAFE; border-radius:14px; padding:13px 14px 0; margin:0 0 14px}
+.fee-acct-f .fee-f{margin-bottom:12px}
+
 /* 서브 탭 */
 .fee-tabs{display:flex; border-bottom:2px solid #0F172A; margin:0 0 18px; gap:2px}
 .fee-tabs button{flex:1; border:0; background:none; padding:12px 4px; font-size:15px; font-weight:800; color:#94A3B8; cursor:pointer; position:relative; font-family:inherit}
@@ -964,6 +968,12 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .fee-sub-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
 .fee-sub-btns .fee-btn{padding:13px 8px; font-size:14px; border-radius:11px}
 .fee-doc-note{font-size:11.5px; color:#94A3B8; text-align:center; margin:12px 0 0; line-height:1.5}
+/* 입금 계좌 + 복사 (관리자 결과) */
+.fee-acct{display:flex; align-items:center; gap:10px; border:1px solid #DBEAFE; background:#F8FAFF; border-radius:12px; padding:12px 13px; margin:0 0 14px; flex-wrap:wrap}
+.fee-acct .k{font-size:11.5px; font-weight:900; color:#1D4ED8; flex:none}
+.fee-acct .v{flex:1; min-width:0; font-size:14px; font-weight:800; color:#0F172A; word-break:break-all}
+.fee-acct .fee-btn{flex:none}
+.fee-acct .fee-btn.done{background:#F0FDF4; border-color:#BBF7D0; color:#15803D}
 .fee-linkres{margin-top:12px; border:1px solid #BBF7D0; background:#F0FDF4; border-radius:12px; padding:12px 13px; font-size:12.5px; color:#166534; line-height:1.5; word-break:break-all}
 .fee-linkres[hidden]{display:none}
 .fee-linkres b{display:block; margin-bottom:5px}
@@ -1034,6 +1044,12 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .fec-sec{padding:26px 18px 0}
 .fec-sec > h2{font-size:14px; font-weight:900; margin:0 0 4px; letter-spacing:-.2px}
 .fec-note{margin:22px 16px 0; padding:13px 15px; border-left:3px solid #CBD5E1; font-size:13px; color:#64748B; line-height:1.55; background:#FBFCFE}
+.fec-acct{margin:14px 16px 0; border:1px solid #DBEAFE; background:#F8FAFF; border-radius:14px; padding:13px 15px}
+.fec-acct .k{font-size:11.5px; font-weight:800; color:#1D4ED8; letter-spacing:.02em}
+.fec-acct .row{display:flex; align-items:center; gap:10px; margin-top:6px}
+.fec-acct .v{flex:1; min-width:0; font-size:14.5px; font-weight:800; color:#0F172A; word-break:break-all}
+.fec-acct button{flex:none; border:1px solid #BFD5FE; background:#fff; color:#1D4ED8; font-size:12px; font-weight:800; border-radius:9px; padding:7px 11px; cursor:pointer; font-family:inherit; -webkit-appearance:none}
+.fec-acct button.done{background:#F0FDF4; border-color:#BBF7D0; color:#15803D}
 .fec-office{margin:22px 16px 0; border:1px solid #E6EAF1; border-radius:14px; padding:13px 14px; display:flex; align-items:center; gap:12px}
 .fec-office .of-t{flex:1; min-width:0}
 .fec-office .of-n{font-size:13.5px; font-weight:800}
@@ -1060,6 +1076,11 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .ctc-fee .fee-row .l{font-size:12.5px}
 .ctc-fee .fee-row .r{font-size:12.5px}
 .ctc-fee-link{display:inline-flex; align-items:center; gap:6px; margin:6px 0 10px; font-size:12.5px; font-weight:800; color:#1D4ED8; text-decoration:none}
+.ctc-fee-acct{display:flex; align-items:center; gap:8px; margin:10px 0 8px; padding:10px 12px; background:#F8FAFF; border:1px solid #DBEAFE; border-radius:10px; flex-wrap:wrap}
+.ctc-fee-acct .k{font-size:11px; font-weight:900; color:#1D4ED8; flex:none}
+.ctc-fee-acct .v{flex:1; min-width:0; font-size:12.5px; font-weight:800; color:#0F172A; word-break:break-all}
+.ctc-fee-acct button{flex:none; border:1px solid #BFD5FE; background:#fff; color:#1D4ED8; font-size:11.5px; font-weight:800; border-radius:8px; padding:5px 9px; cursor:pointer; font-family:inherit; -webkit-appearance:none}
+.ctc-fee-acct button.done{background:#F0FDF4; border-color:#BBF7D0; color:#15803D}
 .ctc-fee-h .tag{font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border-radius:999px; padding:2px 8px; align-self:center; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .ctc-fee-sum{margin:16px 16px 0; border:1px solid #DBEAFE; border-radius:16px; padding:13px 15px; background:#F8FAFF; display:flex; align-items:baseline; gap:8px}
 .ctc-fee-sum b{font-size:13.5px; font-weight:900; color:#1E3A8A}
@@ -1823,6 +1844,13 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       </div>
 
       <div id="feePanel" hidden>
+        <!-- 입금 계좌 — 등기비용·중개보수 계산서 공통, 마지막 값을 이 기기에 기억 -->
+        <div class="fee-acct-f">
+          <label class="fee-f"><span>입금 계좌 <small>손님 화면·계산서에 함께 표시 · 비워 두면 표시하지 않음</small></span>
+            <input type="text" id="feeAccount" placeholder="예: 신한 110-000-000000 (신동아공인중개사)" maxlength="80" autocomplete="off">
+          </label>
+        </div>
+
         <div class="fee-tabs" role="tablist" aria-label="부대비용 계산 종류">
           <button type="button" role="tab" data-ftab="deunggi" aria-selected="true" class="on">등기비용</button>
           <button type="button" role="tab" data-ftab="junggae" aria-selected="false">중개보수</button>
@@ -9263,6 +9291,28 @@ document.addEventListener("DOMContentLoaded", init);
     $$('#ctcChecks input[type="checkbox"]').forEach(cb => {
       cb.addEventListener("change", () => toggleItem(cb.dataset.item, cb.checked));
     });
+    bindFeeAcctCopy($("#ctShare"));
+  }
+
+  /* 부대비용 카드의 입금 계좌 복사 버튼 (위임 1회 등록) */
+  function bindFeeAcctCopy(root) {
+    if (!root || root.dataset.acctBound) return;
+    root.dataset.acctBound = "1";
+    root.addEventListener("click", async e => {
+      const b = e.target.closest("[data-acct]");
+      if (!b || !root.contains(b)) return;
+      const v = b.getAttribute("data-acct") || "";
+      if (!v) return;
+      try {
+        await copyText(v);
+        toastMsg("계좌를 복사했습니다");
+        if (!b.dataset.label) b.dataset.label = b.textContent;
+        b.textContent = "복사됨";
+        b.classList.add("done");
+        clearTimeout(b._t);
+        b._t = setTimeout(() => { b.textContent = b.dataset.label; b.classList.remove("done"); }, 1600);
+      } catch (err) { window.prompt("아래 계좌를 복사하세요", v); }
+    });
   }
 
   async function toggleItem(itemId, checked) {
@@ -9629,6 +9679,7 @@ document.addEventListener("DOMContentLoaded", init);
       ${groups.map(g => `<details><summary>${esc(g.label)}<span class="v">${esc(wonFee(g.amount))}</span><span class="ch">▾</span></summary>
         <div class="fee-acc-b">${(g.rows || []).map(r => `<div class="fee-row${r.minus ? " minus" : ""}"><div class="l">${esc(r.l)}</div><div class="r">${esc(r.r)}</div></div>${r.s ? `<div class="fee-sub">${esc(r.s)}</div>` : ""}`).join("")}</div>
       </details>`).join("")}
+      ${d.account ? `<div class="ctc-fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(d.account)}">복사</button></div>` : ""}
       <a class="ctc-fee-link" href="?f=${encodeURIComponent(d.id || "")}" target="_blank" rel="noopener">상세 계산서 보기 →</a>
     </section>`;
   }
@@ -9708,6 +9759,37 @@ document.addEventListener("DOMContentLoaded", init);
   const OFFICE = { name: "신동아공인중개사사무소", tel: "031-388-7788" };
   const DEFAULT_DISC = 14.4645;          // 2026-12-04 국민주택채권 고객부담률(고시)
   const DISC_NOTE = "2026-12-04 기준 14.4645%";
+
+  /* ---------- 입금 계좌 (계산서 공통) ---------- */
+  function acctValue() {
+    const el = $("#feeAccount");
+    return el ? String(el.value || "").replace(/\s+/g, " ").trim() : "";
+  }
+  function acctBoxHtml(account) {
+    const a = String(account || "").trim();
+    if (!a) return "";
+    return `<div class="fee-acct"><span class="k">입금 계좌</span><span class="v">${esc(a)}</span><button class="fee-btn sm" type="button" data-acct="${esc(a)}">복사</button></div>`;
+  }
+  function flashCopyBtn(b) {
+    if (!b) return;
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.textContent = "복사됨";
+    b.classList.add("done");
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { b.textContent = b.dataset.label; b.classList.remove("done"); }, 1600);
+  }
+  function bindAcctCopy(root) {
+    if (!root || root.dataset.acctBound) return;
+    root.dataset.acctBound = "1";
+    root.addEventListener("click", async e => {
+      const b = e.target.closest("[data-acct]");
+      if (!b || !root.contains(b)) return;
+      const v = b.getAttribute("data-acct") || "";
+      if (!v) return;
+      try { await copyText(v); toastMsg("계좌를 복사했습니다"); flashCopyBtn(b); }
+      catch (err) { window.prompt("아래 계좌를 복사하세요", v); }
+    });
+  }
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -10094,7 +10176,7 @@ document.addEventListener("DOMContentLoaded", init);
   }
   function saveDraft() {
     try {
-      const ids = ["feePrice", "feeStd", "feeCount", "feeArea", "feeMetro", "feeDisc", "feeRegType", "feeLegalManual", "feeBrokerRate", "feeBrokerAmt", "fjPrice", "fjRent", "fjKind", "fjRate", "fjFeeAmt", "fgStd"];
+      const ids = ["feeAccount", "feePrice", "feeStd", "feeCount", "feeArea", "feeMetro", "feeDisc", "feeRegType", "feeLegalManual", "feeBrokerRate", "feeBrokerAmt", "fjPrice", "fjRent", "fjKind", "fjRate", "fjFeeAmt", "fgStd"];
       const o = {};
       ids.forEach(id => { const el = $("#" + id); if (el) o[id] = el.value; });
       o.feeAdjust = $("#feeAdjust").checked;
@@ -10167,6 +10249,7 @@ document.addEventListener("DOMContentLoaded", init);
     return {
       v: 1, kind: "fee",
       customer: "", property: "",
+      account: acctValue(),
       dealType: "매매", priceText: eok(f.price), price: f.price,
       groups, total,
       calcAt: new Date().toISOString(),
@@ -10180,6 +10263,7 @@ document.addEventListener("DOMContentLoaded", init);
     const b = calcBroker(r.amount, r.deal, r.kind, r.rate, r.vat, r.feeAmt);
     return {
       v: 1, kind: "fee", customer: "", property: "",
+      account: acctValue(),
       dealType: r.dealType, priceText: eok(r.amount), price: r.amount,
       groups: [{ key: "broker", label: "중개보수", amount: b.amount, rows: b.rows }],
       total: b.amount, calcAt: new Date().toISOString(),
@@ -10252,6 +10336,7 @@ document.addEventListener("DOMContentLoaded", init);
     return hasDoc ? "등기비용 계산서" : "중개보수 계산서";
   }
   function showResult(sheet) {
+    sheet.account = acctValue();
     currentSheet = sheet;
     const box = $("#feeResult");
     $("#feePanes").hidden = true;
@@ -10262,6 +10347,7 @@ document.addEventListener("DOMContentLoaded", init);
       ${sheet.customer || sheet.property ? `<div class="fee-sub" style="margin:-4px 0 12px;font-size:12.5px;color:#475569">${esc(sheet.customer || "")}${sheet.customer ? "님" : ""}${sheet.property ? " · " + esc(sheet.property) : ""}${sheet.dealType ? " · " + esc(sheet.dealType) + " " + esc(sheet.priceText || "") : ""}</div>` : `<div class="fee-sub" style="margin:-4px 0 12px;font-size:12.5px;color:#475569">매매 ${esc(sheet.priceText || "")}</div>`}
       ${accHtml(sheet.groups)}
       <div class="fee-total"><b>예상 합계</b><span class="v">${won(sheet.total)}</span></div>
+      <div id="feeAcctSlot">${acctBoxHtml(sheet.account)}</div>
       <button class="fee-main-btn" type="button" id="feeMakeLink">🔗 링크 만들기</button>
       <div class="fee-sub-btns">
         <button class="fee-btn" type="button" id="feePng">이미지 저장</button>
@@ -10326,6 +10412,7 @@ document.addEventListener("DOMContentLoaded", init);
     L.push("");
     L.push("합계 " + won(s.total));
     L.push("");
+    if (s.account) { L.push("입금 계좌 " + s.account); L.push(""); }
     L.push("예상 금액이에요. 실제 금액은 조금 달라질 수 있어요.");
     L.push(OFFICE.name + " " + OFFICE.tel);
     if (s.sentId) L.push(shareUrlOf(s.sentId));
@@ -10400,7 +10487,18 @@ document.addEventListener("DOMContentLoaded", init);
     ctx.fillText(won(s.total), W - PAD - 26, y + bh / 2);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
 
-    y += bh + 40;
+    y += bh + 30;
+    if (s.account) {
+      ctx.fillStyle = "#F1F5F9";
+      roundRect(ctx, PAD, y, W - PAD * 2, 58, 12); ctx.fill();
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#64748B"; ctx.font = font(13, 800);
+      ctx.fillText("입금 계좌", PAD + 18, y + 29);
+      ctx.fillStyle = "#0F172A"; ctx.font = font(15, 800);
+      ctx.fillText(clip(ctx, s.account, W - PAD * 2 - 130), PAD + 92, y + 29);
+      ctx.textBaseline = "alphabetic";
+      y += 74;
+    }
     ctx.font = font(13, 500); ctx.fillStyle = "#94A3B8";
     ctx.fillText("예상 금액이며 실제 고지·청구 금액과 다를 수 있습니다.", PAD, y);
     y += 24;
@@ -10482,6 +10580,7 @@ document.addEventListener("DOMContentLoaded", init);
     btn.disabled = true; btn.textContent = "만드는 중…";
     currentSheet.customer = nm;
     currentSheet.property = prop;
+    currentSheet.account = acctValue();
     currentSheet.contract_id = cid || "";
     const id = currentSheet.sentId || newId();
     const data = Object.assign({}, currentSheet);
@@ -10600,6 +10699,7 @@ document.addEventListener("DOMContentLoaded", init);
         <h2>항목별 금액</h2>
         ${accHtml(groups.map(g => ({ key: g.key, label: g.label, amount: g.amount, rows: g.rows })))}
       </div>
+      ${d.account ? `<div class="fec-acct"><div class="k">입금 계좌</div><div class="row"><span class="v">${esc(d.account)}</span><button type="button" data-acct="${esc(d.account)}">복사</button></div></div>` : ""}
       <div class="fec-note">예상 금액이에요. 실제 금액은 조금 달라질 수 있어요.</div>
       <div class="fec-office">
         <div class="of-t">
@@ -10612,6 +10712,7 @@ document.addEventListener("DOMContentLoaded", init);
       <div class="fec-foot">${d.calcAt ? "계산일 " + dShort(d.calcAt) : ""}${d.calcAt ? " · " : ""}예상 금액이며 실제와 다를 수 있습니다.</div>
     </div>`;
     bindAcc($("#feeShare"));
+    bindAcctCopy(el);
   }
   async function enterShare() {
     $("#feeAdmin").hidden = true;
@@ -10715,6 +10816,21 @@ document.addEventListener("DOMContentLoaded", init);
     ensureModals();
     loadDraft();
     syncChk(); syncFirst(); priceNote();
+
+    // 입금 계좌 — 마지막 입력값을 이 기기에 기억하고, 결과 화면의 계좌 박스도 바로 갱신
+    bindAcctCopy($("#feePanel"));
+    const acctEl = $("#feeAccount");
+    if (acctEl) {
+      acctEl.addEventListener("input", () => {
+        saveDraft();
+        if (currentSheet) {
+          currentSheet.account = acctValue();
+          const slot = $("#feeAcctSlot");
+          if (slot) slot.innerHTML = acctBoxHtml(currentSheet.account);
+        }
+      });
+      acctEl.addEventListener("blur", saveDraft);
+    }
 
     // 서브 탭
     $$(".fee-tabs button").forEach(b => b.addEventListener("click", () => setTab(b.dataset.ftab)));
