@@ -4054,9 +4054,9 @@ function cxModel() {
   m.series = rows.filter(r => inWin(r.date)).sort((a, b) => String(a.date).localeCompare(String(b.date)))
     .map(r => ({ date: r.date, amount: r.amount }));
 
-  /* 같은 평형대(전용면적 ±2㎡) 3년 최고 */
+  /* 같은 평형대(전용면적 ±2㎡) 최고 — 타입 최고와 같은 기준(가진 자료 전체) */
   const bArea = Math.round(base.area);
-  const bandAmts = (cstate.pool || []).filter(r => Math.abs(Math.round(r.area) - bArea) <= 2 && inWin(r.date))
+  const bandAmts = (cstate.pool || []).filter(r => Math.abs(Math.round(r.area) - bArea) <= 2)
     .map(r => r.amount);
   m.bandMax = bandAmts.length ? Math.max(...bandAmts) : null;
 
@@ -4143,11 +4143,13 @@ function cxDrawChart(ctx, x, y, w, h, series, color, from6, to6, label) {
 
 /* 하단 사무소 정보 — #inFooter 문자열을 상호와 번호로 나눈다 */
 function cxFooter(ctx, W, H, padX) {
+  const C = CX_C;
   const foot = (state.footer || "").trim() || "신동아공인중개사사무소 · 031-388-7788";
   const parts = foot.split(/\s*[·|,]\s*/).filter(Boolean);
   const phone = parts.find(p => /\d{2,4}-\d{3,4}-\d{4}/.test(p)) || "";
   const name = parts.find(p => p !== phone) || "신동아공인중개사사무소";
   const y = H - Math.round(H * 0.042);
+  if (state.showFooter) { cxHLine(ctx, padX, W - padX, H - Math.round(H * 0.082), C.footerLine); }
   const s = Math.round(W * 0.035);
   const ix = padX, iy = y - s * 0.98;
   ctx.save();
