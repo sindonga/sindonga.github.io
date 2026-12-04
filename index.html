@@ -4074,8 +4074,8 @@ function cxModel() {
   m.bands = Array.from(g.entries()).sort((a, b) => a[0] - b[0]).slice(0, 5)
     .map(([a, n]) => ({ label: `${a}㎡`, n }));
   m.recent = rows.slice(0, 6).map(r => ({ date: r.date, floor: r.floor, amount: r.amount }));
-  m.dong = rows[0].dong || "";
-  m.buildYear = rows[0].buildYear || "";
+  m.dong = cstate.src === "api" ? (rows[0].dong || "") : "";
+  m.buildYear = cstate.src === "api" ? (rows[0].buildYear || "") : "";
   return m;
 }
 
@@ -4269,7 +4269,7 @@ function drawComplexCard(ctx, W, H, m) {
   const priceTxt = cxWon(m.base.amount);
   const diffTxt = m.prev && m.diff ? `${m.diff > 0 ? "▲" : "▼"} ${cxWon(Math.abs(m.diff))}` : "";
   const diffSize = Math.round(W * 0.0265);
-  let priceSize = Math.round(W * 0.092);
+  let priceSize = Math.round(W * 0.096);
   ctx.font = `900 ${priceSize}px ${FONT_NUM}`;
   let priceW = ctx.measureText(priceTxt).width;
   ctx.font = `800 ${diffSize}px ${FONT_SANS}`;
@@ -4277,6 +4277,7 @@ function drawComplexCard(ctx, W, H, m) {
   const priceMaxW = iw - (diffW ? diffW + Math.round(W * 0.020) : 0);
   while (priceSize > 52 && priceW > priceMaxW) { priceSize -= 3; ctx.font = `900 ${priceSize}px ${FONT_NUM}`; priceW = ctx.measureText(priceTxt).width; }
   const priceBase = priceTop + Math.round(priceSize * 0.80);
+  ctx.font = `900 ${priceSize}px ${FONT_NUM}`;   // 증감 폭을 쟀다가 작은 글꼴로 남은 것을 되돌린다
   ctx.fillStyle = C.ink;
   setLetterSpacing(ctx, -2.6);
   ctx.fillText(priceTxt, ix, priceBase);
