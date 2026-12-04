@@ -442,8 +442,35 @@
   .arow .a-nh3{text-align:right; font-size:11.5px; color:#475569; white-space:nowrap}
   .atable-head > span:nth-last-child(-n+3){text-align:right}
   /* 카드 디자인 — 순위 표 견본 */
-  .themes{grid-template-columns:repeat(5,1fr)}
+  .themes{grid-template-columns:repeat(3,1fr)}
   .sw-rank{background:#F0F1F3; padding:8px 9px}
+  /* 🏢 단지별 카드 견본 */
+  .sw-cx{background:#F0F1F3; padding:7px 9px; gap:3px}
+  .sw-cx .cx-card{position:absolute; left:9px; right:9px; top:22px; bottom:7px; background:#fff; border-radius:5px; box-shadow:0 1px 2px rgba(16,24,40,.08)}
+  .sw-cx .cx-badge{position:absolute; left:15px; top:29px; width:20px; height:8px; border-radius:3px; background:#E8483A}
+  .sw-cx .cx-price{position:absolute; left:15px; top:41px; width:66px; height:11px; border-radius:2px; background:#111318}
+  .sw-cx .cx-line{position:absolute; left:15px; right:15px; top:62px; height:16px; border-bottom:2px solid #E8483A; border-radius:0 6px 0 0; transform:skewY(-4deg)}
+  .sw-cx .cx-b1{position:absolute; left:8px; top:6px; width:26px; height:4px; border-radius:2px; background:#3C424B}
+  .sw-cx .cx-b2{position:absolute; left:8px; top:13px; width:46px; height:6px; border-radius:2px; background:#111318}
+  .cx-panel{margin-top:12px; border:1px solid #CBD5E1; border-radius:12px; background:#F8FAFF; padding:12px 12px 13px}
+  .cx-note{font-size:11.5px; color:#475569; line-height:1.55; background:#fff; border:1px solid #DCE5F5; border-radius:9px; padding:9px 10px; margin-bottom:10px}
+  .cx-src{margin-bottom:10px}
+  .cx-h{font-size:11.5px; font-weight:800; color:#475569; margin:12px 0 6px; display:flex; align-items:center; gap:6px}
+  .cx-h:first-child{margin-top:0}
+  .cx-gate{border:1px dashed #CBD5E1; border-radius:10px; background:#fff; padding:10px 11px}
+  .cx-gate .mini{display:block; margin-bottom:7px}
+  .cx-chips{display:flex; flex-wrap:wrap; gap:5px}
+  .cx-pick{width:100%; border:1px solid #CBD5E1; border-radius:9px; background:#fff; font-size:12.5px; font-weight:600; color:#334155; padding:4px 6px; outline:none}
+  .cx-pick:focus{border-color:#93B4FF; box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+  .cx-aptlist{max-height:150px; overflow:auto; border:1px solid #DCE3EE; border-radius:9px; background:#fff}
+  .cx-aptlist button{display:flex; justify-content:space-between; gap:8px; width:100%; padding:6px 9px; border:0; background:#fff; font-size:12px; color:#334155; cursor:pointer; text-align:left; border-bottom:1px solid #F1F4F9}
+  .cx-aptlist button:last-child{border-bottom:0}
+  .cx-aptlist button:hover{background:#F6FAFF}
+  .cx-aptlist button[aria-pressed="true"]{background:#EFF6FF; color:#1D4ED8; font-weight:800}
+  .cx-aptlist .n{color:#94A3B8; font-size:11px; font-weight:700; flex:none}
+  .cx-aptlist .empty{padding:14px 10px; font-size:11.5px; color:#94A3B8; text-align:center}
+  #view-cardmaker.cx-on #secData,
+  #view-cardmaker.cx-on #secDeals{display:none}
   .sw-rank .b1{background:#3B4048; height:4px; width:26px}
   .sw-rank .b2{background:#111318; height:8px; width:82%}
   .sw-rank .b3{background:#fff; height:22px; width:100%; border-radius:5px; opacity:1}
@@ -454,7 +481,7 @@
     .arow .a-ratio em{display:inline; margin-left:3px}
   }
   @media (max-width:1080px){
-    .themes{grid-template-columns:repeat(4,1fr)}
+    .themes{grid-template-columns:repeat(3,1fr)}
   }
   @media (max-width:900px){
     .sum{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1090,7 +1117,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
   <div class="col-controls">
 
     <!-- 1) data -->
-    <section class="card">
+    <section class="card" id="secData">
       <div class="card-h" style="padding-bottom:10px">
         <h2>1. 거래 데이터</h2>
         <span class="hint">불러오기 → 선택 → 카드</span>
@@ -1236,7 +1263,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     </section>
 
     <!-- 2) deals -->
-    <section class="card">
+    <section class="card" id="secDeals">
       <div class="card-h">
         <h2>2. 카드에 넣을 거래</h2>
         <span class="hint" id="selCount">0 / 8 선택</span>
@@ -1296,8 +1323,91 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
             <div class="sw sw-rank"><div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="b4"></div></div>
             <div class="theme-name">🏆 순위 표</div>
           </button>
+          <button class="theme" data-theme="complex" aria-pressed="false" title="한 단지·한 평형의 3년 시세를 한 장으로">
+            <div class="sw sw-cx">
+              <div class="cx-b1"></div><div class="cx-b2"></div>
+              <div class="cx-card"></div><div class="cx-badge"></div><div class="cx-price"></div><div class="cx-line"></div>
+            </div>
+            <div class="theme-name">🏢 단지별 카드</div>
+          </button>
         </div>
-        <div class="note" style="margin-top:8px" id="themeNote">🏆 <b>순위 표</b>는 금액 높은 순으로 번호를 매기고, 평형 신고가(직전 최고 · 상승액 · 대비 · 석 달 거래)를 함께 보여 줍니다. 세로(1080×1350)에 가장 잘 맞습니다.</div>
+        <div class="note" style="margin-top:8px" id="themeNote">🏆 <b>순위 표</b>는 금액 높은 순으로 번호를 매기고, 평형 신고가(직전 최고 · 상승액 · 대비 · 석 달 거래)를 함께 보여 줍니다. 세로(1080×1350)에 가장 잘 맞습니다. 🏢 <b>단지별 카드</b>는 한 단지·한 평형의 최근 3년 시세를 그래프와 함께 한 장으로 만듭니다(1080×1350).</div>
+
+        <!-- 🏢 단지별 카드 설정 -->
+        <div class="cx-panel" id="cxPanel" hidden>
+          <div class="cx-note">🏢 <b>단지별 카드</b> — 한 단지의 한 평형을 골라 <b>최근 3년 시세·최고가·석 달 거래</b>를 한 장으로 만듭니다. 아실 등록 14개 단지는 10년치 자료에서, 그 외 단지는 국토부 API 3년치에서 불러옵니다.</div>
+
+          <div class="seg cx-src" id="cxSrc" role="group" aria-label="자료">
+            <button type="button" data-src="asil" aria-pressed="true">🏢 아실 등록 단지</button>
+            <button type="button" data-src="api" aria-pressed="false">🌐 국토부 조회</button>
+          </div>
+
+          <div id="cxAsilPane">
+            <div class="cx-gate" id="cxAsilLock" hidden>
+              <span class="mini" id="cxLockMsg">아실 자료는 비밀번호로 잠겨 있습니다. 비밀번호를 넣으면 이 브라우저 안에서만 열립니다.</span>
+              <div class="row" style="margin-top:0">
+                <div class="f grow">
+                  <label class="lbl" for="cxPass">🔐 아실 데이터 비밀번호</label>
+                  <input type="password" id="cxPass" autocomplete="current-password" spellcheck="false" placeholder="비밀번호를 입력하세요">
+                </div>
+                <button class="btn primary" id="cxUnlock" type="button" style="height:38px">열기</button>
+              </div>
+              <div class="status" id="cxLockStatus"></div>
+            </div>
+            <div id="cxAsilPick" hidden>
+              <div class="cx-h">단지 <span class="mini" id="cxAsilNote"></span></div>
+              <div class="cx-chips" id="cxCmplxChips"></div>
+            </div>
+          </div>
+
+          <div id="cxApiPane" hidden>
+            <div class="row" style="margin-top:0">
+              <div class="f" style="width:140px">
+                <label class="lbl" for="cxCode">시군구</label>
+                <select id="cxCode"></select>
+              </div>
+              <button class="btn primary" id="cxFetch" type="button" style="height:38px">3년치 불러오기</button>
+              <button class="btn ghost" id="cxStop" type="button" style="height:38px" hidden>중단</button>
+            </div>
+            <div class="status" id="cxStatus"></div>
+            <div id="cxApiPick" hidden>
+              <div class="cx-h">단지 <span class="mini" id="cxAptNote"></span></div>
+              <div class="row" style="margin-top:0; margin-bottom:6px">
+                <div class="f grow"><input type="text" id="cxAptSearch" placeholder="단지명 검색 (예: 목련, 삼성)"></div>
+              </div>
+              <div class="cx-aptlist" id="cxAptList" role="group" aria-label="단지 선택"></div>
+            </div>
+          </div>
+
+          <div class="cx-h">거래 · 평형</div>
+          <div class="row" style="margin-top:0">
+            <div class="f" style="width:104px">
+              <label class="lbl" for="cxDeal">거래구분</label>
+              <select id="cxDeal"><option value="매매">매매</option><option value="전세">전세</option></select>
+            </div>
+            <div class="f grow">
+              <label class="lbl" for="cxType">평형</label>
+              <select id="cxType"></select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="f grow">
+              <label class="lbl" for="cxBase">기준 거래 (카드에 크게 넣을 건)</label>
+              <select id="cxBase"></select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="f" style="width:112px">
+              <label class="lbl" for="cxHH">세대수 (선택)</label>
+              <input type="text" id="cxHH" inputmode="numeric" placeholder="예: 557">
+            </div>
+            <div class="f grow">
+              <label class="lbl" for="cxMeta">위치 · 준공 (선택)</label>
+              <input type="text" id="cxMeta" placeholder="예: 호계동 · 1994년">
+            </div>
+          </div>
+          <div class="note" style="margin-top:8px">세대수·위치·준공은 자료에 없는 값이라 비워 두면 표시하지 않습니다. 단지별로 입력한 값은 이 브라우저에 기억합니다.</div>
+        </div>
 
         <div class="sec-title">제목 · 사무소<span class="line"></span></div>
         <div class="row">
@@ -3134,6 +3244,14 @@ const THEMES = {
       ctx.fillStyle = r2; ctx.fillRect(0, 0, W, H);
     }
   },
+  /* 🏢 단지별 카드 — 자체 렌더러(drawComplexCard)를 쓴다. */
+  complex: {
+    label: "🏢 단지별", complex: true, pad: 56, fontTitle: FONT_SANS, fontBody: FONT_SANS, fontPrice: FONT_NUM,
+    bg: "#F0F1F3", title: "#111318", subtitle: "#6C7280", kicker: "#3C424B",
+    name: "#111318", sub: "#6C7280", price: "#111318", divider: "#ECEDF0",
+    footerLine: "#E4E6EA", footerText: "#6C7280", chips: {},
+    bgPaint(ctx, W, H) { ctx.fillStyle = "#F0F1F3"; ctx.fillRect(0, 0, W, H); }
+  },
   /* 🏆 순위 표 — 자체 렌더러(drawRankCard)를 쓴다. 여기 값은 미리보기 라벨용. */
   rank: {
     label: "🏆 순위 표", rank: true, pad: 56, fontTitle: FONT_SANS, fontBody: FONT_SANS, fontPrice: FONT_NUM,
@@ -3795,6 +3913,796 @@ function drawRankCard(ctx, W, H, dealsIn) {
   if (state.showFooter) drawRankFooter(ctx, W, H, padX);
 }
 
+/* ============================ 🏢 단지별 카드 ============================ */
+const CX_C = {
+  bg: "#F0F1F3", panel: "#FFFFFF", ink: "#111318", sub: "#6C7280", sub2: "#8A9099",
+  line: "#ECEDF0", grid: "#EFF1F4", red: "#E8483A", redBg: "#FCEBE9",
+  blue: "#2563EB", blueBg: "#E8EFFC", rowLine: "#F2F3F5"
+};
+const CX_STORE = "recm.cx.v1";              // 단지별 카드 마지막 설정
+const CX_META_STORE = "shindonga.complexMeta.v1"; // 단지별 세대수·위치 기억
+const CX_MONTHS = 36;                        // 그래프에 쓰는 기간(3년)
+
+const cstate = {
+  src: "asil", deal: "매매", code: "41173", cmplx: "", tk: "", baseKey: "",
+  hh: "", meta: "", pool: [], apiRows: null, apiTag: "", apiCache: {},
+  aptList: [], busy: false, stop: false, triedUnlock: false
+};
+
+function cxName(n) { return String(n == null ? "" : n).replace(/\s+/g, ""); }
+/* 단지별 카드 금액 표기 — "21억 5,000" (만원 단위는 쉼표만) */
+function cxWon(man) {
+  const v = Math.round(Number(man) || 0);
+  if (v >= 10000) {
+    const eok = Math.floor(v / 10000), rest = v % 10000;
+    return rest ? `${eok}억 ${rest.toLocaleString("ko-KR")}` : `${eok}억`;
+  }
+  return v.toLocaleString("ko-KR");
+}
+function cxMonth6(iso) { return String(iso || "").slice(0, 7).replace("-", ""); }
+function cxPlace() {
+  if (cstate.src === "asil") return "안양 동안구";
+  return (placeLabel(cstate.code) || "");
+}
+/* 공급평 표기 — 아실은 받은 값을 그대로, 국토부는 전용률 환산(추정이면 '약') */
+function cxPyTxt(row) {
+  if (!row) return "";
+  if (cstate.src === "asil" && row.py) return `${row.py}평`;
+  if (!(Number(row.area) > 0)) return "";
+  const si = supplyInfo(cstate.cmplx, row.area);
+  if (!si.pyeong) return "";
+  return si.exact ? `${si.pyeong}평` : `약 ${si.pyeong}평`;
+}
+function cxTypeKey(r) {
+  if (cstate.src === "asil" && r.py) return "py:" + r.py;
+  return "m2:" + Math.round(r.area);
+}
+
+/* ---------- 자료 준비 ---------- */
+function cxAsilPool() {
+  const out = [];
+  if (!astate.unlocked || !astate.rows || !astate.rows.length) return out;
+  const want = cxName(cstate.cmplx);
+  if (!want) return out;
+  astate.rows.forEach(r => {
+    if (r.deal !== cstate.deal) return;
+    if (cxName(r.__cmplx) !== want) return;
+    out.push({
+      id: r.__id, date: r.__date || "",
+      floor: String(r.floor || "").replace(/[^\d]/g, ""),
+      area: r.__area || 0, py: aPyNum(r.py) || 0,
+      amount: r.__amount || 0,
+      dong: r.dong && r.dong !== "-" ? r.dong : "",
+      type: /직거래/.test(String(r.gubun || "")) ? "직거래" : "중개",
+      buildYear: ""
+    });
+  });
+  return out;
+}
+function cxApiPool() {
+  const rows = cstate.apiRows || [];
+  const want = cxName(cstate.cmplx);
+  if (!want) return [];
+  return rows.filter(r => cxName(r.name) === want)
+    .filter(r => cstate.deal !== "전세" || !(Number(r.rent) > 0))   // 전월세 응답에서 월세는 제외
+    .map(r => ({
+    id: r.id, date: r.date || "", floor: String(r.floor || "").replace(/[^\d]/g, ""),
+    area: Number(r.area) || 0, py: calcSupplyPyeong(r.name, r.area) || 0,
+    amount: r.amount || 0, dong: r.dong || "",
+    type: r.type === "직거래" ? "직거래" : "중개",
+    buildYear: r.buildYear || ""
+  }));
+}
+function cxTypeRows() {
+  if (!cstate.tk) return [];
+  return (cstate.pool || []).filter(r => cxTypeKey(r) === cstate.tk)
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+}
+function cxTypes() {
+  const map = new Map();
+  (cstate.pool || []).forEach(r => {
+    const k = cxTypeKey(r);
+    let o = map.get(k);
+    if (!o) { o = { key: k, n: 0, area: r.area, py: r.py, latest: "" }; map.set(k, o); }
+    o.n++;
+    if (!o.latest || r.date > o.latest) { o.latest = r.date; o.area = r.area; o.py = r.py; }
+  });
+  const out = Array.from(map.values());
+  out.forEach(o => {
+    const area = `${Math.round(o.area)}㎡`;
+    const si = supplyInfo(cstate.cmplx, o.area);
+    const py = cstate.src === "asil" && o.py ? `${o.py}평` : (si.pyeong ? (si.exact ? `${si.pyeong}평` : `약 ${si.pyeong}평`) : "");
+    o.label = `${py ? py + " · " : ""}${area} (${o.n}건)`;
+  });
+  return out.sort((a, b) => (b.py || 0) - (a.py || 0) || b.area - a.area);
+}
+function cxLatestTypeKey() {
+  let best = null;
+  (cstate.pool || []).forEach(r => { if (!best || String(r.date) > String(best.date)) best = r; });
+  return best ? cxTypeKey(best) : "";
+}
+
+/* ---------- 카드에 쓸 값 계산 ---------- */
+function cxModel() {
+  const m = {
+    ok: false, name: cstate.cmplx || "", deal: cstate.deal, src: cstate.src,
+    place: cxPlace(), dong: "", buildYear: "", hh: (cstate.hh || "").trim(), meta: (cstate.meta || "").trim()
+  };
+  const rows = cxTypeRows();
+  if (!rows.length) return m;
+  const base = rows.find(r => r.id === cstate.baseKey) || rows[0];
+  const bi = rows.indexOf(base);
+  const prev = bi >= 0 && bi + 1 < rows.length ? rows[bi + 1] : null;   // desc 정렬 → 바로 다음이 직전 거래
+  m.ok = true;
+  m.n = rows.length;
+  m.base = base;
+  m.prev = prev;
+  m.diff = prev ? base.amount - prev.amount : 0;
+
+  /* 직전 최고가(같은 타입 · 기준 거래 이전) */
+  const priorMax = rows.reduce((mx, r) => (r.date < base.date ? Math.max(mx, r.amount) : mx), 0);
+  m.typeMax = priorMax || null;
+  m.isNewHigh = priorMax > 0 && base.amount > priorMax;
+  m.ratio = priorMax ? Math.round((base.amount / priorMax) * 1000) / 10 : null;
+
+  /* 기간: 가장 최근 거래월 기준 최근 36개월 */
+  const end6 = cxMonth6(rows[0].date) || thisMonth();
+  const from6 = numYm(ymNum(end6) - (CX_MONTHS - 1));
+  m.from6 = from6; m.to6 = end6;
+  const inWin = d => { const k = cxMonth6(d); return !!k && k >= from6 && k <= end6; };
+
+  m.series = rows.filter(r => inWin(r.date)).sort((a, b) => String(a.date).localeCompare(String(b.date)))
+    .map(r => ({ date: r.date, amount: r.amount }));
+
+  /* 같은 평형대(전용면적 ±2㎡) 3년 최고 */
+  const bArea = Math.round(base.area);
+  const bandAmts = (cstate.pool || []).filter(r => Math.abs(Math.round(r.area) - bArea) <= 2 && inWin(r.date))
+    .map(r => r.amount);
+  m.bandMax = bandAmts.length ? Math.max(...bandAmts) : null;
+
+  /* 석 달 거래 · 평형별 석 달 거래 (가장 최근 거래월 기준 3개월) */
+  const last6 = cxMonth6(rows[0].date) || end6;
+  const m3from = numYm(ymNum(last6) - 2);
+  const in3 = d => { const k = cxMonth6(d); return !!k && k >= m3from && k <= last6; };
+  const g = new Map();
+  (cstate.pool || []).forEach(r => {
+    if (!in3(r.date)) return;
+    const k = Math.round(r.area);
+    g.set(k, (g.get(k) || 0) + 1);
+  });
+  m.monthCount = g.get(bArea) || 0;
+  m.bands = Array.from(g.entries()).sort((a, b) => a[0] - b[0]).slice(0, 5)
+    .map(([a, n]) => ({ label: `${a}㎡`, n }));
+  m.recent = rows.slice(0, 6).map(r => ({ date: r.date, floor: r.floor, amount: r.amount }));
+  m.dong = rows[0].dong || "";
+  m.buildYear = rows[0].buildYear || "";
+  return m;
+}
+
+/* ---------- 그리기 도우미 ---------- */
+function cxPill(ctx, x, y, text, bg, fg, size) {
+  ctx.font = `800 ${size}px ${FONT_SANS}`;
+  const tw = ctx.measureText(text).width;
+  const w = tw + size * 1.30;
+  const h = Math.round(size * 1.78);
+  roundRect(ctx, x, y, w, h, Math.round(h * 0.26));
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.fillStyle = fg;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, x + w / 2, y + h / 2 + 1);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  return w;
+}
+function cxHLine(ctx, x1, x2, y, color) {
+  ctx.strokeStyle = color; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x1, Math.round(y) + 0.5); ctx.lineTo(x2, Math.round(y) + 0.5); ctx.stroke();
+}
+
+/* 3년 시세 꺾은선 */
+function cxDrawChart(ctx, x, y, w, h, series, color, from6, to6, label) {
+  const C = CX_C;
+  for (let i = 0; i < 4; i++) cxHLine(ctx, x, x + w, y + (h * i) / 3, C.grid);
+  if (!series || !series.length) {
+    ctx.font = `600 ${Math.round(w * 0.020)}px ${FONT_SANS}`;
+    ctx.fillStyle = "#98A0AA";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("최근 3년 시세 자료가 없습니다", x + w / 2, y + h / 2);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    return;
+  }
+  const amts = series.map(s => s.amount);
+  let mn = Math.min(...amts), mx = Math.max(...amts);
+  if (mx === mn) { mx = mn + 2000; mn = Math.max(0, mn - 2000); }
+  else { const padv = (mx - mn) * 0.16; mn = Math.max(0, mn - padv); mx = mx + padv; }
+  const span = (mx - mn) || 1;
+  const a0 = ymNum(from6), a1 = ymNum(to6) + 1;
+  const fx = d => {
+    const mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ""));
+    if (!mm) return 0;
+    const n = ymNum(mm[1] + mm[2]) + (Number(mm[3]) - 1) / 31;
+    return clamp((n - a0) / (a1 - a0), 0, 1);
+  };
+  const pt = s => ({ x: x + fx(s.date) * w, y: y + h - ((s.amount - mn) / span) * h });
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = Math.max(2.4, w * 0.0028);
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  series.forEach((s, i) => { const p = pt(s); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+  ctx.stroke();
+  ctx.restore();
+  const last = pt(series[series.length - 1]);
+  ctx.beginPath(); ctx.arc(last.x, last.y, Math.max(5, w * 0.006), 0, Math.PI * 2);
+  ctx.fillStyle = color; ctx.fill();
+  ctx.font = `800 ${Math.round(w * 0.0195)}px ${FONT_SANS}`;
+  ctx.fillStyle = color;
+  ctx.textAlign = "left";
+  const lx = Math.min(last.x + Math.round(w * 0.014), x + w - Math.round(w * 0.08));
+  const ly = clamp(last.y + Math.round(w * 0.006), y + Math.round(w * 0.022), y + h - Math.round(w * 0.006));
+  ctx.fillText(label, lx, ly);
+}
+
+/* 하단 사무소 정보 — #inFooter 문자열을 상호와 번호로 나눈다 */
+function cxFooter(ctx, W, H, padX) {
+  const foot = (state.footer || "").trim() || "신동아공인중개사사무소 · 031-388-7788";
+  const parts = foot.split(/\s*[·|,]\s*/).filter(Boolean);
+  const phone = parts.find(p => /\d{2,4}-\d{3,4}-\d{4}/.test(p)) || "";
+  const name = parts.find(p => p !== phone) || "신동아공인중개사사무소";
+  const y = H - Math.round(H * 0.042);
+  const s = Math.round(W * 0.035);
+  const ix = padX, iy = y - s * 0.98;
+  ctx.save();
+  ctx.strokeStyle = "#22262C"; ctx.lineWidth = Math.max(2.4, W * 0.003); ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(ix, iy + s * 0.42);
+  ctx.lineTo(ix + s * 0.5, iy);
+  ctx.lineTo(ix + s, iy + s * 0.42);
+  ctx.moveTo(ix + s * 0.12, iy + s * 0.36);
+  ctx.lineTo(ix + s * 0.12, iy + s);
+  ctx.lineTo(ix + s * 0.88, iy + s);
+  ctx.lineTo(ix + s * 0.88, iy + s * 0.36);
+  ctx.stroke();
+  ctx.restore();
+  const tx = ix + s + Math.round(W * 0.016);
+  const phoneW = phone ? Math.round(W * 0.22) : 0;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = `800 ${Math.round(W * 0.0235)}px ${FONT_SANS}`;
+  ctx.fillStyle = "#15181D";
+  ctx.fillText(fitText(ctx, name, W - padX - tx - phoneW), tx, y);
+  if (phone) {
+    ctx.textAlign = "right";
+    ctx.font = `800 ${Math.round(W * 0.0275)}px ${FONT_SANS}`;
+    ctx.fillText(phone, W - padX, y);
+    ctx.textAlign = "left";
+  }
+}
+
+/* 단지별 카드 본체 */
+function drawComplexCard(ctx, W, H, m) {
+  const C = CX_C;
+  const padX = Math.round(W * 0.052);
+  const iw0 = W - padX * 2;
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+  /* 상단 라벨 */
+  ctx.font = `800 ${Math.round(W * 0.0215)}px ${FONT_SANS}`;
+  ctx.fillStyle = "#3C424B";
+  ctx.fillText("아파트 실거래가", padX, Math.round(H * 0.055));
+
+  /* 기준일 */
+  const now = new Date();
+  const dateTxt = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+  const dateSize = Math.round(W * 0.0195);
+  ctx.font = `500 ${dateSize}px ${FONT_SANS}`;
+  const dateW = ctx.measureText(dateTxt).width;
+
+  /* 단지명 */
+  const title = (m.name || "단지별 실거래가").trim();
+  let tSize = Math.round(W * 0.058);
+  const titleMaxW = iw0 - dateW - Math.round(W * 0.028);
+  ctx.font = `900 ${tSize}px ${FONT_SANS}`;
+  while (tSize > 28 && ctx.measureText(title).width > titleMaxW) { tSize -= 2; ctx.font = `900 ${tSize}px ${FONT_SANS}`; }
+  const titleBase = Math.round(H * 0.126);
+  ctx.fillStyle = C.ink;
+  setLetterSpacing(ctx, -1.6);
+  ctx.fillText(fitText(ctx, title, titleMaxW), padX, titleBase);
+  setLetterSpacing(ctx, 0);
+  ctx.font = `500 ${dateSize}px ${FONT_SANS}`;
+  ctx.fillStyle = "#3C424B";
+  ctx.textAlign = "right";
+  ctx.fillText(dateTxt, W - padX, titleBase);
+  ctx.textAlign = "left";
+
+  /* 흰 패널 */
+  const panelX = padX, panelW = iw0;
+  const panelTop = titleBase + Math.round(H * 0.030);
+  const panelBottom = H - Math.round(H * 0.095);
+  const padI = Math.round(W * 0.036);
+  const ix = panelX + padI, ir = panelX + panelW - padI, iw = ir - ix;
+  ctx.save();
+  ctx.shadowColor = "rgba(16,24,40,0.07)"; ctx.shadowBlur = Math.round(W * 0.018); ctx.shadowOffsetY = Math.round(H * 0.004);
+  roundRect(ctx, panelX, panelTop, panelW, panelBottom - panelTop, Math.round(W * 0.026));
+  ctx.fillStyle = C.panel; ctx.fill();
+  ctx.restore();
+
+  if (!m.ok) {
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = C.ink;
+    ctx.font = `800 ${Math.round(W * 0.030)}px ${FONT_SANS}`;
+    ctx.fillText(`${m.name || "단지"} ${m.deal}`, panelX + panelW / 2, panelTop + (panelBottom - panelTop) * 0.40);
+    ctx.fillStyle = C.sub2;
+    ctx.font = `500 ${Math.round(W * 0.0215)}px ${FONT_SANS}`;
+    ctx.fillText("왼쪽 🏢 단지별 카드 설정에서 단지·평형을 고르면", panelX + panelW / 2, panelTop + (panelBottom - panelTop) * 0.40 + Math.round(H * 0.045));
+    ctx.fillText("3년 시세와 최고가·석 달 거래를 카드로 만듭니다", panelX + panelW / 2, panelTop + (panelBottom - panelTop) * 0.40 + Math.round(H * 0.083));
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    if (state.showFooter) cxFooter(ctx, W, H, padX);
+    return;
+  }
+
+  /* 배지 줄 */
+  const chipH = Math.round(W * 0.037), chipSize = Math.round(W * 0.0195);
+  const cy = panelTop + Math.round(H * 0.030);
+  let bx = ix;
+  const wDeal = cxPill(ctx, bx, cy, m.deal, m.deal === "매매" ? C.red : C.blue, "#fff", chipSize);
+  bx += wDeal + Math.round(W * 0.009);
+  if (m.isNewHigh) cxPill(ctx, bx, cy, "신고가", C.redBg, C.red, chipSize);
+
+  /* 우측: 시군구 동 · 준공연도 · 세대수 */
+  const locBits = [];
+  if (m.meta) locBits.push(m.meta);
+  else {
+    if (m.place) locBits.push(m.place + (m.dong ? " " + m.dong : ""));
+    if (m.buildYear) locBits.push(`${m.buildYear}년`);
+  }
+  if (m.hh) locBits.push(`${m.hh}세대`);
+  const locTxt = locBits.join(" · ");
+  if (locTxt) {
+    ctx.font = `500 ${Math.round(W * 0.0186)}px ${FONT_SANS}`;
+    ctx.fillStyle = "#7A828C";
+    ctx.textAlign = "right";
+    ctx.fillText(fitText(ctx, locTxt, iw * 0.50), ir, cy + Math.round(chipH * 0.74));
+    ctx.textAlign = "left";
+  }
+
+  /* 대표 가격 + 증감 */
+  const priceTop = cy + chipH + Math.round(H * 0.026);
+  const priceTxt = cxWon(m.base.amount);
+  const diffTxt = m.prev && m.diff ? `${m.diff > 0 ? "▲" : "▼"} ${cxWon(Math.abs(m.diff))}` : "";
+  const diffSize = Math.round(W * 0.0265);
+  let priceSize = Math.round(W * 0.092);
+  ctx.font = `900 ${priceSize}px ${FONT_NUM}`;
+  let priceW = ctx.measureText(priceTxt).width;
+  ctx.font = `800 ${diffSize}px ${FONT_SANS}`;
+  const diffW = diffTxt ? ctx.measureText(diffTxt).width : 0;
+  const priceMaxW = iw - (diffW ? diffW + Math.round(W * 0.020) : 0);
+  while (priceSize > 52 && priceW > priceMaxW) { priceSize -= 3; ctx.font = `900 ${priceSize}px ${FONT_NUM}`; priceW = ctx.measureText(priceTxt).width; }
+  const priceBase = priceTop + Math.round(priceSize * 0.80);
+  ctx.fillStyle = C.ink;
+  setLetterSpacing(ctx, -2.6);
+  ctx.fillText(priceTxt, ix, priceBase);
+  setLetterSpacing(ctx, 0);
+  if (diffTxt) {
+    ctx.font = `800 ${diffSize}px ${FONT_SANS}`;
+    ctx.fillStyle = m.diff > 0 ? C.red : C.blue;
+    ctx.fillText(diffTxt, ix + priceW + Math.round(W * 0.018), priceBase - Math.round(priceSize * 0.02));
+  }
+
+  /* 상세 줄 */
+  const bits1 = [`${Math.round(m.base.area)}㎡`];
+  const pyTxt = cxPyTxt(m.base);
+  if (pyTxt) bits1.push(pyTxt);
+  if (m.base.floor) bits1.push(`${m.base.floor}층`);
+  if (m.base.date) bits1.push(`${dateLong(m.base.date)} 계약`);
+  bits1.push(m.base.type === "직거래" ? "직거래" : "중개거래");
+  const d1Base = priceBase + Math.round(H * 0.040);
+  ctx.font = `600 ${Math.round(W * 0.0215)}px ${FONT_SANS}`;
+  ctx.fillStyle = "#3A4048";
+  ctx.fillText(fitText(ctx, bits1.join(" · "), iw), ix, d1Base);
+
+  const d2 = m.prev
+    ? `직전 ${dateShort(m.prev.date)} · ${m.prev.floor ? m.prev.floor + "층 " : ""}${cxWon(m.prev.amount)}`
+    : "직전 같은 평형 거래 없음";
+  const d2Base = d1Base + Math.round(H * 0.027);
+  ctx.font = `500 ${Math.round(W * 0.0182)}px ${FONT_SANS}`;
+  ctx.fillStyle = C.sub2;
+  ctx.fillText(fitText(ctx, d2, iw), ix, d2Base);
+
+  /* 구분선 + 4칸 KPI */
+  const divY = d2Base + Math.round(H * 0.023);
+  cxHLine(ctx, ix, ir, divY, C.line);
+  const kLab = Math.round(W * 0.0182), kVal = Math.round(W * 0.0295);
+  const kLabBase = divY + Math.round(H * 0.036);
+  const kValBase = kLabBase + Math.round(H * 0.034);
+  const kpis = [
+    { k: "최고가 대비", v: m.ratio != null ? `${m.ratio.toFixed(1)}%` : "—" },
+    { k: "석 달 거래", v: `${m.monthCount}건` },
+    { k: "타입 최고", v: m.typeMax ? cxWon(m.typeMax) : "—" },
+    { k: "평형 최고", v: m.bandMax ? cxWon(m.bandMax) : "—" }
+  ];
+  const colW = iw / 4;
+  kpis.forEach((o, i) => {
+    const x = ix + colW * i;
+    ctx.textAlign = "left";
+    ctx.font = `600 ${kLab}px ${FONT_SANS}`;
+    ctx.fillStyle = C.sub2;
+    ctx.fillText(o.k, x, kLabBase);
+    ctx.font = `800 ${kVal}px ${FONT_NUM}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(fitText(ctx, o.v, colW - 14), x, kValBase);
+  });
+
+  /* 3년 시세 그래프 */
+  const chartTop = kValBase + Math.round(H * 0.030);
+  const chartBottom = chartTop + Math.round(H * 0.150);
+  cxDrawChart(ctx, ix, chartTop, iw, chartBottom - chartTop, m.series, m.deal === "매매" ? C.red : C.blue, m.from6, m.to6, m.deal);
+  const labBase = chartBottom + Math.round(H * 0.030);
+  ctx.font = `500 ${Math.round(W * 0.0165)}px ${FONT_SANS}`;
+  ctx.fillStyle = "#98A0AA";
+  ctx.fillText(ymLabelShort(m.from6), ix, labBase);
+  ctx.textAlign = "right";
+  ctx.fillText(ymLabelShort(m.to6), ir, labBase);
+  ctx.textAlign = "left";
+
+  /* 하단 2단 표 */
+  const tblTop = labBase + Math.round(H * 0.036);
+  const headSize = Math.round(W * 0.0195);
+  const gapX = Math.round(iw * 0.055);
+  const lw = Math.round(iw * 0.47);
+  const lx = ix, rx = ix + lw + gapX, rw = ir - rx;
+  ctx.font = `800 ${headSize}px ${FONT_SANS}`;
+  ctx.fillStyle = C.ink;
+  ctx.fillText(m.deal === "매매" ? "최근 매매" : "최근 전세", lx, tblTop);
+  ctx.fillText("평형별 석 달 거래", rx, tblTop);
+  const rowsTop = tblTop + Math.round(H * 0.030);
+  const nRows = clamp(Math.max(m.recent.length, m.bands.length), 1, 6);
+  const rowH = clamp(Math.floor((panelBottom - Math.round(H * 0.022) - rowsTop) / nRows), 30, Math.round(H * 0.0345));
+  const rowFont = clamp(Math.round(rowH * 0.54), 16, 21);
+  m.recent.forEach((r, i) => {
+    const y0 = rowsTop + rowH * i;
+    const yb = y0 + Math.round(rowH * 0.70);
+    ctx.textAlign = "left";
+    ctx.font = `500 ${rowFont}px ${FONT_SANS}`;
+    ctx.fillStyle = "#3A4048";
+    ctx.fillText(dateLong(r.date), lx, yb);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#6C7280";
+    ctx.fillText(r.floor ? `${r.floor}층` : "", lx + lw * 0.58, yb);
+    ctx.textAlign = "right";
+    ctx.font = `800 ${rowFont}px ${FONT_NUM}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(cxWon(r.amount), lx + lw, yb);
+    ctx.textAlign = "left";
+    cxHLine(ctx, lx, lx + lw, y0 + rowH, C.rowLine);
+  });
+  m.bands.forEach((b, i) => {
+    const y0 = rowsTop + rowH * i;
+    const yb = y0 + Math.round(rowH * 0.70);
+    ctx.textAlign = "left";
+    ctx.font = `500 ${rowFont}px ${FONT_SANS}`;
+    ctx.fillStyle = "#3A4048";
+    ctx.fillText(b.label, rx, yb);
+    ctx.textAlign = "right";
+    ctx.font = `800 ${rowFont}px ${FONT_NUM}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(`${b.n}건`, rx + rw, yb);
+    ctx.textAlign = "left";
+    cxHLine(ctx, rx, ir, y0 + rowH, C.rowLine);
+  });
+
+  if (state.showFooter) cxFooter(ctx, W, H, padX);
+}
+
+/* ---------- 단지별 카드: 화면 ---------- */
+function cxAsilReady() { return !!(astate && astate.unlocked && astate.rows && astate.rows.length); }
+function cxMetaAll() {
+  try { const o = JSON.parse(localStorage.getItem(CX_META_STORE) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; }
+}
+function cxMetaSave() {
+  const k = cxName(cstate.cmplx);
+  if (!k) return;
+  const all = cxMetaAll();
+  all[k] = { hh: cstate.hh || "", meta: cstate.meta || "" };
+  try { localStorage.setItem(CX_META_STORE, JSON.stringify(all)); } catch (e) {}
+}
+function cxMetaLoad() {
+  const o = cxMetaAll()[cxName(cstate.cmplx)] || {};
+  cstate.hh = typeof o.hh === "string" ? o.hh : "";
+  cstate.meta = typeof o.meta === "string" ? o.meta : "";
+}
+function cxSave() {
+  try {
+    localStorage.setItem(CX_STORE, JSON.stringify({
+      src: cstate.src, deal: cstate.deal, code: cstate.code, cmplx: cstate.cmplx,
+      tk: cstate.tk, baseKey: cstate.baseKey, hh: cstate.hh, meta: cstate.meta
+    }));
+  } catch (e) {}
+}
+function cxLoad() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CX_STORE) || "null");
+    if (!o || typeof o !== "object") return;
+    if (o.src === "api" || o.src === "asil") cstate.src = o.src;
+    if (o.deal === "매매" || o.deal === "전세") cstate.deal = o.deal;
+    if (/^\d{5}$/.test(String(o.code || ""))) cstate.code = o.code;
+    if (typeof o.cmplx === "string") cstate.cmplx = o.cmplx;
+    if (typeof o.tk === "string") cstate.tk = o.tk;
+    if (typeof o.baseKey === "string") cstate.baseKey = o.baseKey;
+    if (typeof o.hh === "string") cstate.hh = o.hh;
+    if (typeof o.meta === "string") cstate.meta = o.meta;
+  } catch (e) {}
+}
+
+function cxSyncGate() {
+  const lock = $("#cxAsilLock"), pick = $("#cxAsilPick");
+  const ok = cxAsilReady();
+  if (lock) lock.hidden = ok;
+  if (pick) pick.hidden = !ok;
+  if (ok) return;
+  let stored = "";
+  try { stored = localStorage.getItem(ASIL_PASS_STORE) || ""; } catch (e) {}
+  if (stored && !cstate.triedUnlock && !astate.busy) {
+    cstate.triedUnlock = true;
+    aUnlock(stored, true);
+  }
+}
+function cxAfterAsil() {
+  cxSyncGate();
+  cxRenderCmplxChips();
+  if (!cstate.cmplx || (astate.order && !astate.order.some(n => cxName(n) === cxName(cstate.cmplx)))) {
+    cstate.cmplx = (astate.order && astate.order[0]) || "";
+    cxMetaLoad();
+  }
+  if (cstate.src === "asil") { cstate.tk = ""; cstate.baseKey = ""; cstate.pool = cxAsilPool(); cxBuildTypes(); cxSyncSelects(); renderCard(); renderSNS(); }
+}
+async function cxTryAsilUnlock(pw, silent) {
+  const ok = await aUnlock(pw, silent);
+  if (ok) {
+    const p = $("#cxPass"); if (p) p.value = "";
+    setStatus("#cxLockStatus", "", "info");
+    cxAfterAsil();
+  }
+  else if (!silent) setStatus("#cxLockStatus", "비밀번호가 맞지 않거나 자료를 열지 못했습니다.", "err");
+  return ok;
+}
+function cxRenderCmplxChips() {
+  const box = $("#cxCmplxChips");
+  if (!box) return;
+  const list = (astate.order && astate.order.length) ? astate.order.slice()
+    : ((astate.data && astate.data.complexes) ? astate.data.complexes.map(c => c.name) : []);
+  box.innerHTML = list.map(n => `<button type="button" class="achip" data-cmplx="${esc(n)}" aria-pressed="${cxName(n) === cxName(cstate.cmplx)}">${esc(n)}</button>`).join("") || `<span class="mini">아실 단지 목록이 없습니다.</span>`;
+  const note = $("#cxAsilNote");
+  if (note) note.textContent = list.length ? `등록 ${list.length}곳 · 아실 실거래 기준` : "";
+}
+function cxApplySrc() {
+  const asil = cstate.src === "asil";
+  $$("#cxSrc button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.src === "asil") === asil)));
+  const ap = $("#cxAsilPane"), pp = $("#cxApiPane");
+  if (ap) ap.hidden = !asil;
+  if (pp) pp.hidden = asil;
+  if (asil) { cxSyncGate(); cxRenderCmplxChips(); }
+  else cxRenderAptList();
+}
+function cxBuildTypes() {
+  const sel = $("#cxType");
+  if (!sel) return;
+  const types = cxTypes();
+  if (!types.some(t => t.key === cstate.tk)) cstate.tk = cxLatestTypeKey() || (types[0] ? types[0].key : "");
+  sel.innerHTML = types.map(t => `<option value="${esc(t.key)}">${esc(t.label)}</option>`).join("") || `<option value="">평형 자료 없음</option>`;
+  sel.value = cstate.tk;
+  cxBuildBases();
+}
+function cxBuildBases() {
+  const sel = $("#cxBase");
+  if (!sel) return;
+  const rows = cxTypeRows();
+  if (!rows.some(r => r.id === cstate.baseKey)) cstate.baseKey = rows.length ? rows[0].id : "";
+  sel.innerHTML = rows.slice(0, 80).map(r =>
+    `<option value="${esc(r.id)}">${esc(dateLong(r.date))} · ${esc(r.floor ? r.floor + "층" : "층 미상")} · ${esc(cxWon(r.amount))}</option>`
+  ).join("") || `<option value="">거래 없음</option>`;
+  sel.value = cstate.baseKey;
+}
+function cxSyncSelects() {
+  const d = $("#cxDeal"); if (d) d.value = cstate.deal;
+  const c = $("#cxCode"); if (c) c.value = cstate.code;
+  const hh = $("#cxHH"); if (hh && document.activeElement !== hh) hh.value = cstate.hh || "";
+  const mt = $("#cxMeta"); if (mt && document.activeElement !== mt) mt.value = cstate.meta || "";
+  cxApplySrc();
+}
+function cxPickComplex(name) {
+  if (!name) return;
+  if (cxName(name) !== cxName(cstate.cmplx)) { cxMetaSave(); cstate.cmplx = name; cxMetaLoad(); }
+  else cstate.cmplx = name;
+  cstate.tk = ""; cstate.baseKey = "";
+  cstate.pool = cstate.src === "asil" ? cxAsilPool() : cxApiPool();
+  cxRenderCmplxChips(); cxRenderAptList(); cxBuildTypes(); cxSyncSelects(); cxSave(); renderCard(); renderSNS();
+}
+function cxApplyMode() {
+  const on = state.theme === "complex";
+  const view = $("#view-cardmaker");
+  if (view) view.classList.toggle("cx-on", on);
+  const panel = $("#cxPanel");
+  if (panel) panel.hidden = !on;
+  if (!on) return;
+  if (state.size !== "portrait") { state.size = "portrait"; const s = $("#inSize"); if (s) s.value = "portrait"; }
+  if (cstate.src === "asil" && !cstate.pool.length && cxAsilReady() && cstate.cmplx) {
+    cstate.pool = cxAsilPool(); cxBuildTypes();
+  }
+}
+
+/* 국토부 조회 — 3년치 */
+function cxRenderAptList() {
+  const box = $("#cxAptList");
+  if (!box) return;
+  const rows = cstate.apiRows || [];
+  if (!rows.length) {
+    box.innerHTML = `<div class="empty">국토부 3년치를 불러오면 단지 목록이 나옵니다</div>`;
+    const pick = $("#cxApiPick"); if (pick) pick.hidden = true;
+    return;
+  }
+  const map = new Map();
+  rows.forEach(r => {
+    const k = cxName(r.name);
+    if (!k) return;
+    let o = map.get(k);
+    if (!o) { o = { name: r.name, n: 0, latest: "" }; map.set(k, o); }
+    o.n++;
+    if (r.date > o.latest) o.latest = r.date;
+  });
+  cstate.aptList = Array.from(map.values()).sort((a, b) => b.n - a.n);
+  const q = ($("#cxAptSearch").value || "").trim();
+  const list = q ? cstate.aptList.filter(o => o.name.includes(q)) : cstate.aptList;
+  box.innerHTML = list.slice(0, 120).map(o =>
+    `<button type="button" data-apt="${esc(o.name)}" aria-pressed="${cxName(o.name) === cxName(cstate.cmplx)}"><span>${esc(o.name)}</span><span class="n">${o.n}건</span></button>`
+  ).join("") || `<div class="empty">검색 결과가 없습니다</div>`;
+  const pick = $("#cxApiPick"); if (pick) pick.hidden = false;
+  const note = $("#cxAptNote"); if (note) note.textContent = `${cstate.aptList.length}곳 · 최근 3년`;
+}
+async function cxFetchApi() {
+  if (cstate.busy) return;
+  const code = cstate.code;
+  const kind = cstate.deal === "전세" ? "rent" : "trade";
+  const tag = `${code}:${kind}`;
+  const key = getApiKey();
+  if (!key) {
+    setStatus("#cxStatus", "국토부 API 키가 필요합니다. 오른쪽 위 <b>🔑 API 키 설정</b>에서 공공데이터포털 인증키를 저장해 주세요.", "err");
+    openKeyModal("fetch");
+    return;
+  }
+  if (cstate.apiCache[tag]) {
+    cstate.apiRows = cstate.apiCache[tag]; cstate.apiTag = tag;
+    cxAfterApiFetch();
+    return;
+  }
+  const btn = $("#cxFetch"), stop = $("#cxStop");
+  cstate.busy = true; cstate.stop = false;
+  if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
+  if (stop) { stop.hidden = false; stop.disabled = false; }
+  const months = ymList(thisMonth(), CX_MONTHS);
+  const all = [];
+  let netFail = false, apiErr = "";
+  for (let i = 0; i < months.length; i++) {
+    if (cstate.stop) break;
+    const ym = months[i];
+    if (btn) btn.textContent = `불러오는 중… ${i + 1}/${months.length}`;
+    setStatus("#cxStatus", `${esc(placeLabel(code) || code)} · <b>${ymLabel(ym)}</b> 불러오는 중… (${i + 1}/${months.length}개월)${all.length ? ` · 지금까지 ${all.length.toLocaleString("ko-KR")}건` : ""}`, "info");
+    try {
+      let page = 1, got = 0, tot = 0, again = true;
+      while (again && page <= 8) {
+        if (cstate.stop) break;
+        const p = await sFetchPage(kind, code, ym, page, key);
+        all.push(...p.rows);
+        got += p.count || p.rows.length;
+        tot = p.total || got;
+        again = (p.count || p.rows.length) > 0 && got < tot;
+        page++;
+      }
+    } catch (e) {
+      if (e instanceof TypeError) { netFail = true; break; }   // CORS·네트워크
+      /* 거래가 없는 달(<item> 없음)은 그냥 넘어간다. 키·한도 오류는 기억해 둔다. */
+      const em = String((e && e.message) || "");
+      if (/^(API 오류|HTTP )/.test(em)) apiErr = em;
+    }
+  }
+  cstate.busy = false;
+  if (btn) { btn.disabled = false; btn.textContent = "3년치 불러오기"; }
+  if (stop) stop.hidden = true;
+  if (!all.length) {
+    setStatus("#cxStatus", netFail
+      ? "국토부 API에 연결하지 못했습니다. 인터넷 연결과 API 키를 확인해 주세요."
+      : (apiErr
+        ? `국토부 API 오류: ${esc(apiErr)} · 키·한도·지역코드를 확인해 주세요.`
+        : `${esc(placeLabel(code) || code)}에 ${esc(cstate.deal)} 3년 거래가 없습니다. 다른 시군구로 해보세요.`), "err");
+    return;
+  }
+  all.forEach(r => { if (!r.id) r.id = "x" + (uidSeq++); });
+  cstate.apiCache[tag] = all;
+  cstate.apiRows = all;
+  cstate.apiTag = tag;
+  cxAfterApiFetch();
+}
+function cxAfterApiFetch() {
+  cxRenderAptList();
+  const n = cstate.apiRows ? cstate.apiRows.length : 0;
+  setStatus("#cxStatus", `<b>${n.toLocaleString("ko-KR")}건</b>을 불러왔습니다 · 단지를 고르면 카드가 바로 만들어집니다.`, "ok");
+  const has = (cstate.apiRows || []).some(r => cxName(r.name) === cxName(cstate.cmplx));
+  if (!cstate.cmplx || !has) {
+    const top = (cstate.aptList || []).slice().sort((a, b) => String(b.latest).localeCompare(String(a.latest)))[0];
+    if (top) { cxMetaSave(); cstate.cmplx = top.name; cxMetaLoad(); }
+  }
+  cstate.tk = ""; cstate.baseKey = "";
+  cstate.pool = cxApiPool();
+  cxBuildTypes(); cxSyncSelects(); cxSave(); renderCard(); renderSNS();
+}
+function cxDealChanged() {
+  if (cstate.src === "asil") {
+    cstate.pool = cxAsilPool();
+    cxBuildTypes(); cxSyncSelects(); cxSave(); renderCard(); renderSNS();
+    return;
+  }
+  const tag = `${cstate.code}:${cstate.deal === "전세" ? "rent" : "trade"}`;
+  if (cstate.apiCache[tag]) {
+    cstate.apiRows = cstate.apiCache[tag]; cstate.apiTag = tag;
+    cxRenderAptList();
+    cstate.pool = cxApiPool();
+    cxBuildTypes(); cxSyncSelects(); cxSave(); renderCard(); renderSNS();
+  } else {
+    cstate.apiRows = null; cstate.apiTag = ""; cstate.pool = [];
+    cxBuildTypes(); cxSyncSelects(); renderCard(); renderSNS();
+    setStatus("#cxStatus", `국토부 <b>${esc(cstate.deal)}</b> 3년치가 아직 없습니다. <b>3년치 불러오기</b>를 눌러 주세요.`, "info");
+  }
+}
+function cxInit() {
+  if (!$("#cxPanel")) return;
+  cxLoad();
+  const codeSel = $("#cxCode");
+  if (codeSel) {
+    codeSel.innerHTML = PRESETS.map(p => `<option value="${p.code}">${p.name}</option>`).join("");
+    codeSel.value = cstate.code;
+  }
+  $("#cxSrc").addEventListener("click", e => {
+    const b = e.target.closest("button[data-src]"); if (!b) return;
+    if (cstate.src === b.dataset.src) return;
+    cstate.src = b.dataset.src;
+    cstate.tk = ""; cstate.baseKey = "";
+    cstate.pool = cstate.src === "asil" ? cxAsilPool() : cxApiPool();
+    cxSyncSelects(); cxBuildTypes(); cxSave(); renderCard(); renderSNS();
+  });
+  $("#cxCmplxChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-cmplx]"); if (!b) return;
+    cxPickComplex(b.dataset.cmplx);
+  });
+  $("#cxDeal").addEventListener("change", e => { cstate.deal = e.target.value; cstate.tk = ""; cstate.baseKey = ""; cxDealChanged(); });
+  $("#cxType").addEventListener("change", e => { cstate.tk = e.target.value; cstate.baseKey = ""; cxBuildBases(); cxSave(); renderCard(); renderSNS(); });
+  $("#cxBase").addEventListener("change", e => { cstate.baseKey = e.target.value; cxSave(); renderCard(); renderSNS(); });
+  const onMeta = () => {
+    cstate.hh = ($("#cxHH").value || "").trim();
+    cstate.meta = ($("#cxMeta").value || "").trim();
+    cxMetaSave(); cxSave(); renderCard(); renderSNS();
+  };
+  $("#cxHH").addEventListener("input", onMeta);
+  $("#cxMeta").addEventListener("input", onMeta);
+  $("#cxCode").addEventListener("change", e => {
+    cstate.code = e.target.value; cstate.apiRows = null; cstate.apiTag = "";
+    cstate.pool = []; cstate.tk = ""; cstate.baseKey = "";
+    cxBuildTypes(); cxSyncSelects(); cxSave(); renderCard();
+    if (cstate.src === "api") setStatus("#cxStatus", "시군구를 바꿨습니다. <b>3년치 불러오기</b>를 눌러 주세요.", "info");
+  });
+  $("#cxFetch").addEventListener("click", () => cxFetchApi());
+  $("#cxStop").addEventListener("click", () => { cstate.stop = true; });
+  $("#cxAptSearch").addEventListener("input", cxRenderAptList);
+  $("#cxAptList").addEventListener("click", e => {
+    const b = e.target.closest("[data-apt]"); if (!b) return;
+    cxPickComplex(b.dataset.apt);
+  });
+  $("#cxPass").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); cxTryAsilUnlock($("#cxPass").value, false); } });
+  $("#cxUnlock").addEventListener("click", () => cxTryAsilUnlock($("#cxPass").value, false));
+
+  cxSyncSelects();
+  cxBuildTypes();
+  cxApplyMode();
+  if (state.theme === "complex" && cstate.src === "asil" && cxAsilReady()) cxAfterAsil();
+}
+
 /* ============================ 카드 렌더 ============================ */
 function syncPreview(cv, W, H, n, label) {
   const pImg = $("#previewImg");
@@ -3808,7 +4716,7 @@ function syncPreview(cv, W, H, n, label) {
 function renderCard() {
   const T = THEMES[state.theme] || THEMES.basic;
   const W = 1080;
-  const H = state.size === "portrait" ? 1350 : 1080;
+  const H = (state.theme === "complex" || state.size === "portrait") ? 1350 : 1080;
   const s = state.scale || 2;
   const cv = $("#cardCanvas");
   cv.width = Math.round(W * s);
@@ -3816,6 +4724,24 @@ function renderCard() {
   const ctx = cv.getContext("2d");
   ctx.setTransform(s, 0, 0, s, 0, 0);
   ctx.clearRect(0, 0, W, H);
+
+  /* 🏢 단지별 카드는 자체 렌더러 (항상 1080×1350) */
+  if (T.complex) {
+    let m = null;
+    try {
+      m = cxModel();
+      drawComplexCard(ctx, W, H, m);
+    } catch (e) {
+      console.error("단지별 카드 오류", e);
+      ctx.fillStyle = "#F0F1F3"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#6C7280"; ctx.textAlign = "center";
+      ctx.font = `700 30px ${FONT_SANS}`;
+      ctx.fillText("카드를 그리지 못했습니다 · 단지를 다시 골라 주세요", W / 2, H / 2);
+      ctx.textAlign = "left";
+    }
+    syncPreview(cv, W, H, (m && m.n) || 0, `${T.label}${m && m.ok ? ` · ${m.name} ${m.deal}` : ""}`);
+    return cv;
+  }
 
   const deals = getSelectedDeals();
   const n = deals.length;
@@ -4208,6 +5134,56 @@ function refresh() {
 /* ============================ SNS 문구 ============================ */
 let snsKind = "kakao";
 function buildSNS(kind) {
+  /* 🏢 단지별 카드용 글 */
+  if (state.theme === "complex") {
+    const m = cxModel();
+    if (!m.ok) return "단지와 평형을 고르면 SNS 글이 만들어집니다.";
+    const py = cxPyTxt(m.base);
+    const metaBits = [`${Math.round(m.base.area)}㎡`];
+    if (py) metaBits.push(py);
+    if (m.base.floor) metaBits.push(`${m.base.floor}층`);
+    if (m.base.date) metaBits.push(`${dateLong(m.base.date)} 계약`);
+    const meta = metaBits.join(" · ");
+    const diff = m.prev && m.diff ? ` (${m.diff > 0 ? "▲" : "▼"} ${cxWon(Math.abs(m.diff))})` : "";
+    const high = m.isNewHigh ? " 🔥 신고가" : "";
+    const kpi = `최고가 대비 ${m.ratio != null ? m.ratio.toFixed(1) + "%" : "—"} · 석 달 ${m.monthCount}건`;
+    const foot = (state.footer || "").trim();
+    const head = `🏢 ${m.name} ${py || ""} ${m.deal}`.replace(/\s+/g, " ").trim();
+    if (kind === "kakao") {
+      return [
+        head,
+        `${cxWon(m.base.amount)}${diff}${high}`,
+        "",
+        meta,
+        kpi,
+        "",
+        `문의 ${foot}`,
+        "※ 국토교통부 실거래가 공개자료 기준"
+      ].filter(x => x !== "").join("\n");
+    }
+    if (kind === "blog") {
+      return [
+        `[${m.name} ${m.deal}] ${py || ""} ${cxWon(m.base.amount)}${high}`,
+        "",
+        `- ${meta}`,
+        `- 거래금액 ${cxWon(m.base.amount)}${diff}`,
+        `- ${kpi}`,
+        m.typeMax ? `- 같은 타입 직전 최고 ${cxWon(m.typeMax)}` : "",
+        "",
+        "최근 3년 시세 흐름과 평형별 석 달 거래를 카드로 정리했습니다.",
+        "※ 본 자료는 국토교통부 실거래가 공개시스템 자료를 기준으로 작성했습니다.",
+        `문의 : ${foot}`
+      ].filter(x => x !== "").join("\n");
+    }
+    return [
+      `${m.name} ${py || ""} ${m.deal} ${cxWon(m.base.amount)}${high}`,
+      meta,
+      kpi,
+      "",
+      `#${titleCity(m.place || "안양")}부동산 #${cxName(m.name)} #실거래가 #${m.deal} #신동아공인중개사사무소`,
+      foot
+    ].filter(x => x !== "").join("\n");
+  }
   const sel = getSelectedDeals();
   const title = (state.title || "").trim();
   const sub = (state.subtitle || "").trim();
@@ -4785,7 +5761,13 @@ async function nhCardCalc() {
 /* ============================ PNG / 복사 ============================ */
 function fileName() {
   const d = new Date();
-  return `실거래카드_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}.png`;
+  const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  if (state.theme === "complex") {
+    const m = cxModel();
+    const nm = cxName(m.name || "단지").slice(0, 24) || "단지";
+    return `단지별카드_${nm}_${stamp}.png`;
+  }
+  return `실거래카드_${stamp}.png`;
 }
 function downloadPng() {
   const cv = renderCard();
@@ -5067,6 +6049,7 @@ function bind() {
     const b = e.target.closest(".theme"); if (!b) return;
     state.theme = b.dataset.theme;
     $$(".theme").forEach(t => t.setAttribute("aria-pressed", String(t === b)));
+    cxApplyMode();
     refresh();
   });
   const bindText = (sel, key) => $(sel).addEventListener("input", e => {
@@ -6188,6 +7171,8 @@ function aReady(data) {
   aShowMain();
   const src = $("#aSourceNote");
   if (src) src.textContent = `업데이트 ${aStamp(data.collected_at || data.updated_at)} 기준 · 아실 가맹점 관리자 실거래가`;
+  /* 🏢 단지별 카드도 같은 복호화 자료를 쓰므로 바로 반영 */
+  if (typeof cxAfterAsil === "function") { try { cxAfterAsil(); } catch (e) { console.error(e); } }
 }
 function aSyncInputs() {
   const f = $("#aFrom"), t = $("#aTo"), s = $("#aSort"), p = $("#aPeriod");
@@ -6952,6 +7937,7 @@ function init() {
   syncInputsFromState();
   sInit();
   aInit();
+  try { cxInit(); } catch (e) { console.error("단지별 카드 초기화 오류", e); }
   if (window.__mmInit) { try { window.__mmInit(); } catch (e) { console.error(e); } }
   renderSavedFilters();
   if (!state.deals.length) loadSample();
@@ -6994,7 +7980,10 @@ window.__app = {
   nhIndex, nhCalc, nhPctText, nhDiffUp, nhDaysBefore, NH_AREA_TOL,
   dealNh, cardNhIndex, nhCardApply, nhCardCalc, drawRankCard, rankDeals, rankSubLine,
   aNhIndex, aNhOf, sNhOf, sNhIndex, sNhHistory, sNhCountNow, nhFetchTradeMonths,
-  apiMonths: () => Array.from(apiMonthsDone)
+  apiMonths: () => Array.from(apiMonthsDone),
+  /* 🏢 단지별 카드 */
+  cstate, cxModel, cxBuildTypes, cxPickComplex, cxFetchApi, cxApplyMode, cxDealChanged,
+  cxAsilPool, cxApiPool, drawComplexCard, cxWon, cxInit
 };
 
 document.addEventListener("DOMContentLoaded", init);
