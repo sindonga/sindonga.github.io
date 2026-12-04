@@ -23,7 +23,7 @@ def build() -> str:
 def main() -> int:
     code = build()
     html = HTML.read_text(encoding="utf-8")
-    pattern = re.compile(r'(<a [^>]*id="mmBm"[^>]*href=")[^"]*(")')
+    pattern = re.compile(r'(<a [^>]*id="mmBm"[^>]*href=").*?(" draggable=)', re.DOTALL)
     if not pattern.search(html):
         print("mmBm 앵커를 찾지 못했습니다.", file=sys.stderr)
         return 1
