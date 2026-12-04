@@ -8488,7 +8488,7 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ctFDeal").addEventListener("change", () => { if (ed) ed.data.dealType = $("#ctFDeal").value; });
     // 부대비용 계산서 다중 연결: 드롭다운에서 고르면 추가 연결, 칩의 '해제'를 누르면 그 건만 해제
     const ctFeeSel = $("#ctFeeSel");
-    if (ctFeeSel) ctFeeSel.addEventListener("change", () => { if (ed && ctFeeSel.value) addFeeLink(ctFeeSel.value); });
+    if (ctFeeSel) ctFeeSel.addEventListener("change", e => { e.stopPropagation(); if (ed && ctFeeSel.value) addFeeLink(ctFeeSel.value); });
     const ctFeeList = $("#ctFeeList");
     if (ctFeeList) ctFeeList.addEventListener("click", e => {
       const b = e.target.closest("[data-feeunlink]");
