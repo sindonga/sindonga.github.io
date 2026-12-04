@@ -8209,9 +8209,18 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ctDelete").addEventListener("click", async () => {
       if (!ed) return;
       if (!confirm("이 계약을 삭제할까요?\n손님 링크도 함께 사용할 수 없게 됩니다.")) return;
+      const delId = ed.id;
       try {
         const res = await rpc("contract_admin", { p_pin: pin, p_action: "delete", p_payload: { id: ed.id } });
         if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+        try {
+          const fl = await feeList(true);
+          const linked = fl.filter(r => r.contract_id === delId);
+          for (let i = 0; i < linked.length; i++) {
+            await rpc("fee_admin", { p_pin: pin, p_action: "link", p_payload: { id: linked[i].id, contract_id: null } });
+          }
+          feeCache = null;
+        } catch (e2) { /* 부대비용 연결 해제 실패는 계약 삭제를 막지 않습니다 */ }
         ed = null; $("#ctEditor").hidden = true;
         await loadList();
         toastMsg("삭제했습니다");
