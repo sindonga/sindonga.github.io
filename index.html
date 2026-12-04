@@ -5416,6 +5416,23 @@ function acctNumberOnly(text) {
   return s;
 }
 
+/* 중개보수 탭(#fjMake)으로 만든 계산서인가 — 중개보수 한 그룹뿐이고 취득세·채권 같은 등기비용 항목이 없으면 중개수수료 안내로 표기한다.
+   등기비용 탭에서 '중개보수 포함'을 켠 계산서는 등기비용 항목이 있어 예전처럼 부대비용으로 남는다.
+   계산서를 보여주는 화면(?f= · ?c= · 관리자 결과 · PNG · 텍스트 복사)이 서로 다른 모듈에 있어 최상위에 둔다. */
+function isBrokerSheet(s) {
+  const groups = (s && s.groups) || [];
+  return !groups.some(g => g && g.key && g.key !== "broker");
+}
+/* 화면·출력물에 쓰는 계산서 이름 */
+function feeNames(s) {
+  const broker = isBrokerSheet(s);
+  return {
+    broker,
+    doc: broker ? "중개수수료 안내" : "부대비용",
+    totalLabel: broker ? "중개수수료 합계" : "예상 합계"
+  };
+}
+
 /* ============================ XML/CSV 파싱 ============================ */
 function parseXMLDeals(text) {
   const doc = new DOMParser().parseFromString(text, "application/xml");
@@ -9715,7 +9732,7 @@ document.addEventListener("DOMContentLoaded", init);
     const groups = d.groups || [];
     const total = feeTotalOf(d);
     return `<section class="ctc-fee">
-      <div class="ctc-fee-h"><b>💰 예상 부대비용</b>${label ? `<span class="tag">${esc(label)}</span>` : ""}<span class="v">${wonFee(total)}</span></div>
+      <div class="ctc-fee-h"><b>${isBrokerSheet(d) ? "💰 중개수수료 안내" : "💰 예상 부대비용"}</b>${label ? `<span class="tag">${esc(label)}</span>` : ""}<span class="v">${wonFee(total)}</span></div>
       ${groups.map(g => `<details><summary>${esc(g.label)}<span class="v">${esc(wonFee(g.amount))}</span><span class="ch">▾</span></summary>
         <div class="fee-acc-b">${(g.rows || []).map(r => `<div class="fee-row${r.minus ? " minus" : ""}"><div class="l">${esc(r.l)}</div><div class="r">${esc(r.r)}</div></div>${r.s ? `<div class="fee-sub">${esc(r.s)}</div>` : ""}`).join("")}</div>
       </details>`).join("")}
@@ -9729,7 +9746,8 @@ document.addEventListener("DOMContentLoaded", init);
     if (!arr.length) return "";
     if (arr.length === 1) return feeCardHtml(arr[0]);
     const sum = arr.reduce((s, d) => s + feeTotalOf(d), 0);
-    return `<div class="ctc-fee-sum"><b>💰 예상 부대비용 총합계</b><span class="n">${arr.length}건</span><span class="v">${wonFee(sum)}</span></div>`
+    const allBroker = arr.every(isBrokerSheet);
+    return `<div class="ctc-fee-sum"><b>${allBroker ? "💰 중개수수료 총합계" : "💰 예상 부대비용 총합계"}</b><span class="n">${arr.length}건</span><span class="v">${wonFee(sum)}</span></div>`
       + arr.map((d, i) => feeCardHtml(d, feeLabelOf(d, i))).join("");
   }
 
@@ -10421,8 +10439,7 @@ document.addEventListener("DOMContentLoaded", init);
      계산서 결과
      ========================================================== */
   function docTitle(s) {
-    const hasDoc = (s.groups || []).some(g => g.key !== "broker");
-    return hasDoc ? "등기비용 계산서" : "중개보수 계산서";
+    return isBrokerSheet(s) ? "중개수수료 안내" : "등기비용 계산서";
   }
   function showResult(sheet) {
     Object.assign(sheet, acctData());
@@ -10435,7 +10452,7 @@ document.addEventListener("DOMContentLoaded", init);
       <div class="fee-doc-h"><h2>${esc(docTitle(sheet))}</h2><span class="sp"></span><button class="fee-btn" type="button" id="feeBack">처음으로</button></div>
       ${sheet.customer || sheet.property ? `<div class="fee-sub" style="margin:-4px 0 12px;font-size:12.5px;color:#475569">${esc(sheet.customer || "")}${sheet.customer ? "님" : ""}${sheet.property ? " · " + esc(sheet.property) : ""}${sheet.dealType ? " · " + esc(sheet.dealType) + " " + esc(sheet.priceText || "") : ""}</div>` : `<div class="fee-sub" style="margin:-4px 0 12px;font-size:12.5px;color:#475569">매매 ${esc(sheet.priceText || "")}</div>`}
       ${accHtml(sheet.groups)}
-      <div class="fee-total"><b>예상 합계</b><span class="v">${won(sheet.total)}</span></div>
+      <div class="fee-total"><b>${esc(feeNames(sheet).totalLabel)}</b><span class="v">${won(sheet.total)}</span></div>
       <div id="feeAcctSlot">${acctBoxHtml(sheet.account, sheet.accountNo)}</div>
       <button class="fee-main-btn" type="button" id="feeMakeLink">🔗 링크 만들기</button>
       <div class="fee-sub-btns">
@@ -10486,7 +10503,7 @@ document.addEventListener("DOMContentLoaded", init);
   function sheetText(s) {
     const L = [];
     L.push("[신동아공인중개사무소]");
-    L.push((s.customer || "고객") + "님 부대비용 예상");
+    L.push(isBrokerSheet(s) ? (s.customer || "고객") + "님 중개수수료 안내" : (s.customer || "고객") + "님 부대비용 예상");
     L.push("");
     if (s.property) L.push("물건: " + s.property);
     if (s.dealType) L.push("거래: " + s.dealType + " " + (s.priceText || ""));
@@ -10526,7 +10543,8 @@ document.addEventListener("DOMContentLoaded", init);
 
     let y = 60;
     ctx.fillStyle = "#0F172A"; ctx.font = font(34, 800); ctx.textBaseline = "alphabetic";
-    ctx.fillText(s.customer ? s.customer + "님 부대비용" : "부대비용 계산서", PAD, y);
+    const nm = feeNames(s);
+    ctx.fillText(s.customer ? s.customer + "님 " + nm.doc : (nm.broker ? nm.doc : "부대비용 계산서"), PAD, y);
     ctx.font = font(15, 500); ctx.fillStyle = "#94A3B8"; ctx.textAlign = "right";
     ctx.fillText(dShort(s.calcAt || new Date().toISOString()), W - PAD, y - 4);
     ctx.textAlign = "left";
@@ -10571,7 +10589,7 @@ document.addEventListener("DOMContentLoaded", init);
     ctx.fillStyle = "#FBBF24";
     roundRect(ctx, PAD, y, W - PAD * 2, bh, 16); ctx.fill();
     ctx.fillStyle = "#111827"; ctx.font = font(19, 800); ctx.textBaseline = "middle";
-    ctx.fillText("예상 합계", PAD + 26, y + bh / 2);
+    ctx.fillText(nm.totalLabel, PAD + 26, y + bh / 2);
     ctx.textAlign = "right"; ctx.font = font(30, 900);
     ctx.fillText(won(s.total), W - PAD - 26, y + bh / 2);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
@@ -10615,7 +10633,7 @@ document.addEventListener("DOMContentLoaded", init);
   function savePng(s) {
     try {
       const cv = drawSheet(s);
-      const name = "부대비용_" + (s.customer || "계산서") + "_" + dShort(s.calcAt || new Date().toISOString()).replace(".", "") + ".png";
+      const name = (isBrokerSheet(s) ? "중개수수료_" : "부대비용_") + (s.customer || "계산서") + "_" + dShort(s.calcAt || new Date().toISOString()).replace(".", "") + ".png";
       cv.toBlob(blob => {
         if (!blob) { toastMsg("이미지를 만들지 못했습니다"); return; }
         const url = URL.createObjectURL(blob);
@@ -10904,19 +10922,20 @@ document.addEventListener("DOMContentLoaded", init);
     const total = Number(d.total) || groupsTotal(groups);
     const sum = summaryOf(groups, total);
     const el = $("#feeShare");
-    document.title = (d.customer ? d.customer + "님의 부대비용" : "부대비용 안내") + " | " + OFFICE.name;
-    const hasDoc = groups.some(g => g.key !== "broker");
+    const nm = feeNames(d);
+    document.title = (d.customer ? d.customer + "님의 " + nm.doc : (nm.broker ? nm.doc : "부대비용 안내")) + " | " + OFFICE.name;
+    const hasDoc = !nm.broker;
     const subLine = (hasDoc && sum.broker)
       ? `등기비용 ${won(sum.doc)} + 중개보수 ${won(sum.broker)}`
       : (hasDoc ? `등기비용 ${won(sum.doc)}` : "");
     el.innerHTML = `<div class="fec">
       <div class="fec-head">
         <div class="fec-kicker">${esc(OFFICE.name)}</div>
-        <h1>${esc(d.customer || "고객")}님의 부대비용${preview ? '<span class="fec-badge">미리보기</span>' : ""}</h1>
+        <h1>${esc(d.customer || "고객")}님의 ${esc(nm.doc)}${preview ? '<span class="fec-badge">미리보기</span>' : ""}</h1>
         <div class="fec-sub">${esc(d.property || "")}${d.dealType ? ` · <b>${esc(d.dealType)} ${esc(d.priceText || "")}</b>` : ""}</div>
       </div>
       <div class="fec-sum">
-        <div class="fec-sum-l">모두 합쳐 예상 합계</div>
+        <div class="fec-sum-l">${nm.broker ? "중개수수료 합계" : "모두 합쳐 예상 합계"}</div>
         <div class="fec-sum-v">${won(total)}</div>
         ${subLine ? `<div class="fec-sum-s">${esc(subLine)}</div>` : ""}
       </div>
@@ -10929,7 +10948,7 @@ document.addEventListener("DOMContentLoaded", init);
       <div class="fec-office">
         <div class="of-t">
           <div class="of-n">${esc(OFFICE.name)}</div>
-          <div class="of-s">부대비용 안내</div>
+          <div class="of-s">${nm.broker ? "중개수수료 안내" : "부대비용 안내"}</div>
           <div class="of-p">${esc(OFFICE.tel)}</div>
         </div>
         <a class="ctc-tel" href="tel:${OFFICE.tel.replace(/[^0-9+]/g, "")}">📞 전화</a>
