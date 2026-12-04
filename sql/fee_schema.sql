@@ -76,7 +76,9 @@ revoke all on function public.fee_get(text, boolean) from public;
 grant execute on function public.fee_get(text, boolean) to anon, authenticated;
 
 -- ---------------------------------------------------------------------
--- 3) 손님용: 계약진행(?c=)에 연결된 계산서 읽기 (+ 열람 시각 기록)
+-- 3) 손님용: 계약진행(?c=)에 연결된 계산서 읽기 - 여러 건 (+ 열람 시각 기록)
+--    2026-12-04: 한 계약에 계산서를 2건 이상 연결할 수 있게 items 배열로 반환.
+--    (예: 임대+임차, 매도+매수) 첫 행은 기존 호환용으로 id/data 에도 담는다.
 -- ---------------------------------------------------------------------
 create or replace function public.fee_by_contract(p_cid text)
 returns jsonb
@@ -85,32 +87,39 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_row public.fee_shares;
+  v_items jsonb;
 begin
   if p_cid is null or char_length(p_cid) < 16 or char_length(p_cid) > 40 then
     return null;
   end if;
-  select * into v_row from public.fee_shares
-   where contract_id = p_cid
-   order by updated_at desc
-   limit 1;
-  if not found then
-    return null;
-  end if;
 
+  -- 연결된 모든 계산서의 열람 시각 기록 (손님이 계약 화면을 연 시점)
   update public.fee_shares
      set viewed_at = coalesce(viewed_at, now()),
          view_count = view_count + 1
-   where id = v_row.id
-   returning * into v_row;
+   where contract_id = p_cid;
+
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', id,
+           'data', data,
+           'created_at', created_at,
+           'updated_at', updated_at,
+           'viewed_at', viewed_at
+         ) order by created_at asc), '[]'::jsonb)
+    into v_items
+    from public.fee_shares
+   where contract_id = p_cid;
+
+  if jsonb_array_length(v_items) = 0 then
+    return null;
+  end if;
 
   return jsonb_build_object(
     'ok', true,
-    'id', v_row.id,
-    'data', v_row.data,
-    'created_at', v_row.created_at,
-    'updated_at', v_row.updated_at,
-    'viewed_at', v_row.viewed_at
+    'id', v_items->0->>'id',
+    'data', v_items->0->'data',
+    'items', v_items,
+    'count', jsonb_array_length(v_items)
   );
 end;
 $$;

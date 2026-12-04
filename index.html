@@ -1033,10 +1033,23 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .ctc-fee .fee-row .l{font-size:12.5px}
 .ctc-fee .fee-row .r{font-size:12.5px}
 .ctc-fee-link{display:inline-flex; align-items:center; gap:6px; margin:6px 0 10px; font-size:12.5px; font-weight:800; color:#1D4ED8; text-decoration:none}
+.ctc-fee-h .tag{font-size:11.5px; font-weight:800; color:#1D4ED8; background:#EFF6FF; border-radius:999px; padding:2px 8px; align-self:center; max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ctc-fee-sum{margin:16px 16px 0; border:1px solid #DBEAFE; border-radius:16px; padding:13px 15px; background:#F8FAFF; display:flex; align-items:baseline; gap:8px}
+.ctc-fee-sum b{font-size:13.5px; font-weight:900; color:#1E3A8A}
+.ctc-fee-sum .n{font-size:11.5px; font-weight:800; color:#1D4ED8; background:#DBEAFE; border-radius:999px; padding:2px 8px; align-self:center}
+.ctc-fee-sum .v{margin-left:auto; font-size:16px; font-weight:900; font-variant-numeric:tabular-nums; color:#1E3A8A}
+.ctc-fee-sum + .ctc-fee,.ctc-fee + .ctc-fee{margin-top:8px}
 .ct-feebox{border:1px solid #DBEAFE; background:#F8FAFF; border-radius:12px; padding:11px 12px; margin:6px 0 4px}
 .ct-feebox-h{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:7px}
 .ct-feebox-h b{font-size:13px}
 .ct-feebox select{width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:13px; background:#fff}
+.ct-feelist{display:flex; flex-direction:column; gap:6px; margin-bottom:7px}
+.ct-feelist .ct-hint{font-size:12px}
+.ct-feechip{display:flex; align-items:center; gap:7px; background:#fff; border:1px solid #DBEAFE; border-radius:9px; padding:8px 10px; font-size:12.5px; min-width:0}
+.ct-feechip .nm{font-weight:800; color:#1E3A8A; white-space:nowrap}
+.ct-feechip .pr{color:#475569; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
+.ct-feechip .am{margin-left:auto; font-weight:800; color:#0F172A; white-space:nowrap; font-variant-numeric:tabular-nums}
+.ct-feechip button{flex:none; border:0; background:#FEE2E2; color:#B91C1C; border-radius:7px; padding:4px 8px; font-size:11.5px; font-weight:800; cursor:pointer}
 
 </style>
 <script>
@@ -1964,7 +1977,8 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
                 <b>💰 부대비용 계산서</b>
                 <span class="ct-hint" id="ctFeeHint">손님 화면에 예상 부대비용 카드가 함께 보입니다</span>
               </div>
-              <select id="ctFeeSel"><option value="">연결 안 함</option></select>
+              <div class="ct-feelist" id="ctFeeList"></div>
+              <select id="ctFeeSel"><option value="">+ 계산서 추가 연결</option></select>
             </div>
 
             <div class="ct-stages" id="ctStages"></div>
@@ -7790,7 +7804,6 @@ document.addEventListener("DOMContentLoaded", init);
     setDirty(false);
     setEdMsg("", "");
     $("#ctShareUrl").textContent = "";
-    ed.feeId = "";
     syncFeeBox();
     $("#ctFName").focus();
   }
@@ -8005,7 +8018,6 @@ document.addEventListener("DOMContentLoaded", init);
       const ttl = $("#ctEdTitle");
       if (ttl) ttl.textContent = (ed.data.name || "계약") + " 수정";
       await loadList();
-      await applyFeeLink();
       return true;
     } catch (e) {
       if (String(e.message) === "bad_pin") { lockOut(); return false; }
@@ -8057,13 +8069,13 @@ document.addEventListener("DOMContentLoaded", init);
       }
       const prev = share && share.updated_at;
       share = { data: res.data, checks: res.checks || {}, updated_at: res.updated_at };
-      if (share.fee === undefined) {
+      if (share.fees === undefined) {
         const cidNow = cid;
         rpc("fee_by_contract", { p_cid: cidNow }).then(f => {
           if (!share || cid !== cidNow) return;
-          share.fee = (f && f.ok && f.data) ? Object.assign({ id: f.id }, f.data) : null;
-          if (share.fee) paintShare();
-        }).catch(() => { if (share) share.fee = null; });
+          share.fees = feesFromRpc(f);
+          if (share.fees.length) paintShare();
+        }).catch(() => { if (share) share.fees = []; });
       }
       if (quiet && prev === share.updated_at) return;
       paintShare();
@@ -8076,6 +8088,16 @@ document.addEventListener("DOMContentLoaded", init);
 
   function activeStages(d) {
     return (d.stages || []).filter(s => s && s.on !== false);
+  }
+
+  /* fee_by_contract 응답 → 계산서 배열 (items 다건, 없으면 단건 폴백) */
+  function feesFromRpc(f) {
+    if (!f || !f.ok) return [];
+    if (Array.isArray(f.items) && f.items.length) {
+      return f.items.map(function (it) { return Object.assign({}, it.data || {}, { id: it.id }); });
+    }
+    if (f.data) return [Object.assign({}, f.data, { id: f.id })];
+    return [];
   }
 
   /* 단계의 챙길 것을 모두 체크했는지 — 항목이 1개 이상 있어야 인정 */
@@ -8171,7 +8193,7 @@ document.addEventListener("DOMContentLoaded", init);
       ${d.memo ? `<div class="ctc-memo">${esc(d.memo)}</div>` : ""}
       ${st.length ? `<ol class="ctc-steps${st.length > 5 ? " many" : ""}">${stepsHtml}</ol>` : ""}
       ${nextHtml}
-      ${share.fee ? feeCardHtml(share.fee) : ""}
+      ${feeCardsHtml(share.fees)}
       <section class="ctc-sec">
         <h2>단계별 날짜 · 금액</h2>
         <ul class="ctc-tl">${tlHtml || '<li><div class="tl-off">등록된 단계가 없습니다.</div></li>'}</ul>
@@ -8464,6 +8486,14 @@ document.addEventListener("DOMContentLoaded", init);
       el.addEventListener("input", () => { if (ed) ed.data[key] = el.value; });
     });
     $("#ctFDeal").addEventListener("change", () => { if (ed) ed.data.dealType = $("#ctFDeal").value; });
+    // 부대비용 계산서 다중 연결: 드롭다운에서 고르면 추가 연결, 칩의 '해제'를 누르면 그 건만 해제
+    const ctFeeSel = $("#ctFeeSel");
+    if (ctFeeSel) ctFeeSel.addEventListener("change", () => { if (ed && ctFeeSel.value) addFeeLink(ctFeeSel.value); });
+    const ctFeeList = $("#ctFeeList");
+    if (ctFeeList) ctFeeList.addEventListener("click", e => {
+      const b = e.target.closest("[data-feeunlink]");
+      if (b && ed) unlinkFee(b.dataset.feeunlink);
+    });
     // 편집기 안에서 값이 바뀌면 "저장 안 됨" 표시 (체크 해제·날짜·금액·챙길 것 포함)
     const edBox = $("#ctEditor");
     if (edBox) {
@@ -8499,54 +8529,97 @@ document.addEventListener("DOMContentLoaded", init);
     } catch (e) { feeCache = []; }
     return feeCache;
   }
+  function feeRowLabel(r) {
+    return [r.customer || "이름 없음", r.property, r.dealType].filter(Boolean).join(" · ");
+  }
+  /* 계약에 연결된 계산서 전부를 칩으로, 아직 연결 안 된 계산서를 드롭다운으로 */
   async function syncFeeBox() {
+    const box = $("#ctFeeList");
     const sel = $("#ctFeeSel");
-    if (!sel || !ed) return;
+    if (!box || !sel || !ed) return;
     const cur = ed;
     const list = await feeList(true);
     if (!ed || ed !== cur) return;
-    const linked = list.find(r => r.contract_id === ed.id);
-    ed.feeId = linked ? linked.id : "";
-    sel.innerHTML = '<option value="">연결 안 함</option>' + list.map(r =>
-      '<option value="' + esc(r.id) + '">' + esc((r.customer || "이름 없음") + " · " + (r.property || "")) + " · " + esc(wonFee(r.total)) + "</option>"
+
+    const linked = list.filter(r => r.contract_id === ed.id);
+    const rest = list.filter(r => r.contract_id !== ed.id);
+
+    box.innerHTML = linked.length
+      ? linked.map(r => `<div class="ct-feechip" data-feeid="${esc(r.id)}">
+          <span class="nm">${esc(r.customer || "이름 없음")}</span>
+          <span class="pr">${esc([r.property, r.dealType].filter(Boolean).join(" · "))}</span>
+          <span class="am">${esc(wonFee(r.total))}</span>
+          <button type="button" data-feeunlink="${esc(r.id)}" title="이 계약에서 연결 해제">해제</button>
+        </div>`).join("")
+      : '<div class="ct-hint">연결된 계산서가 없습니다.</div>';
+
+    sel.innerHTML = '<option value="">+ 계산서 추가 연결</option>' + rest.map(r =>
+      `<option value="${esc(r.id)}">${esc(feeRowLabel(r))} · ${esc(wonFee(r.total))}</option>`
     ).join("");
-    if (ed.feeId && !list.some(r => r.id === ed.feeId)) {
-      sel.innerHTML = '<option value="' + esc(ed.feeId) + '">(연결된 계산서)</option>' + sel.innerHTML;
-    }
-    sel.value = ed.feeId || "";
+    sel.value = "";
+    sel.disabled = !rest.length;
+
     const hint = $("#ctFeeHint");
-    if (hint) hint.textContent = sel.value
-      ? "이 계약 손님 화면에 부대비용 카드가 표시됩니다"
-      : (list.length ? "손님 화면에 예상 부대비용 카드가 함께 보입니다" : "부대비용 계산기에서 링크를 만들면 여기서 연결할 수 있습니다");
+    if (hint) hint.textContent = linked.length
+      ? "손님 화면에 부대비용 카드 " + linked.length + "건이 함께 표시됩니다"
+      : (list.length ? "계산서를 골라 이 계약에 연결할 수 있습니다" : "부대비용 계산기에서 링크를 만들면 여기서 연결할 수 있습니다");
   }
-  async function applyFeeLink() {
-    if (!ed) return;
+  async function feeLinkChange(id, cidVal) {
+    const cid = ed ? ed.id : null;
+    await rpc("fee_admin", { p_pin: pin, p_action: "link", p_payload: { id: id, contract_id: cidVal } });
+    feeCache = null;
+    if (window.__fee) { try { window.__fee.reload(); } catch (e) { /* noop */ } }
+    if (ed && ed.id === cid) await syncFeeBox();
+  }
+  async function addFeeLink(id) {
+    if (!ed || !id) return;
     const sel = $("#ctFeeSel");
-    if (!sel) return;
-    const want = sel.value || "";
-    const prev = ed.feeId || "";
-    if (want === prev) return;
+    const r = (feeCache || []).find(x => x.id === id);
+    if (sel) sel.disabled = true;
     try {
-      if (want) await rpc("fee_admin", { p_pin: pin, p_action: "link", p_payload: { id: want, contract_id: ed.id } });
-      if (prev) await rpc("fee_admin", { p_pin: pin, p_action: "link", p_payload: { id: prev, contract_id: null } });
-      ed.feeId = want;
-      feeCache = null;
-      setEdMsg(want ? "부대비용 계산서를 이 계약에 연결했습니다." : "부대비용 연결을 해제했습니다.", "ok");
-      if (window.__fee) { try { window.__fee.reload(); } catch (e) { /* noop */ } }
+      await feeLinkChange(id, ed.id);
+      setEdMsg("부대비용 계산서" + (r ? " (" + (r.customer || "이름 없음") + ")" : "") + "를 이 계약에 추가로 연결했습니다. 손님 링크에 바로 반영됩니다.", "ok");
     } catch (e) {
       setEdMsg("부대비용 연결을 저장하지 못했습니다.", "warn");
+      if (sel) { sel.value = ""; sel.disabled = false; }
     }
   }
-  function feeCardHtml(d) {
+  async function unlinkFee(id) {
+    if (!ed || !id) return;
+    try {
+      await feeLinkChange(id, null);
+      setEdMsg("부대비용 연결을 해제했습니다.", "ok");
+    } catch (e) {
+      setEdMsg("부대비용 연결을 해제하지 못했습니다.", "warn");
+    }
+  }
+  function feeTotalOf(d) {
     const groups = d.groups || [];
-    const total = Number(d.total) || groups.reduce((s, g) => s + (Number(g.amount) || 0), 0);
+    return Number(d.total) || groups.reduce((s, g) => s + (Number(g.amount) || 0), 0);
+  }
+  function feeLabelOf(d, i) {
+    const kind = [d.property, d.dealType].filter(Boolean).join(" ");
+    return kind || ("계산서 " + (i + 1));
+  }
+  function feeCardHtml(d, label) {
+    const groups = d.groups || [];
+    const total = feeTotalOf(d);
     return `<section class="ctc-fee">
-      <div class="ctc-fee-h"><b>💰 예상 부대비용</b><span class="v">${wonFee(total)}</span></div>
+      <div class="ctc-fee-h"><b>💰 예상 부대비용</b>${label ? `<span class="tag">${esc(label)}</span>` : ""}<span class="v">${wonFee(total)}</span></div>
       ${groups.map(g => `<details><summary>${esc(g.label)}<span class="v">${esc(wonFee(g.amount))}</span><span class="ch">▾</span></summary>
         <div class="fee-acc-b">${(g.rows || []).map(r => `<div class="fee-row${r.minus ? " minus" : ""}"><div class="l">${esc(r.l)}</div><div class="r">${esc(r.r)}</div></div>${r.s ? `<div class="fee-sub">${esc(r.s)}</div>` : ""}`).join("")}</div>
       </details>`).join("")}
       <a class="ctc-fee-link" href="?f=${encodeURIComponent(d.id || "")}" target="_blank" rel="noopener">상세 계산서 보기 →</a>
     </section>`;
+  }
+  /* 계산서 0건이면 없음, 1건이면 기존과 같은 카드 1개, 2건 이상이면 합계 요약 + 구분 카드들 */
+  function feeCardsHtml(fees) {
+    const arr = (fees || []).filter(Boolean);
+    if (!arr.length) return "";
+    if (arr.length === 1) return feeCardHtml(arr[0]);
+    const sum = arr.reduce((s, d) => s + feeTotalOf(d), 0);
+    return `<div class="ctc-fee-sum"><b>💰 예상 부대비용 총합계</b><span class="n">${arr.length}건</span><span class="v">${wonFee(sum)}</span></div>`
+      + arr.map((d, i) => feeCardHtml(d, feeLabelOf(d, i))).join("");
   }
 
   function onEnter() {
