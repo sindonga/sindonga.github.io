@@ -129,7 +129,7 @@ create or replace function public.fee_admin(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = public, extensions, pg_temp   -- pgcrypto(crypt/gen_salt)는 extensions 스키마에 있음
 as $$
 declare
   v_hash text;

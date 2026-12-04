@@ -843,6 +843,7 @@ html.fee-customer body{background:#FFFFFF}
 html.fee-customer .view{display:none !important}
 html.fee-customer #view-fee{display:block !important}
 html.fee-customer .fee-wrap{max-width:none; padding:0}
+#view-fee [hidden]{display:none !important}
 #view-fee{padding:0}
 .fee-wrap{max-width:760px; margin:0 auto; padding:16px 16px 64px}
 
@@ -1654,7 +1655,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         <label class="ct-chk"><input type="checkbox" id="feePinSave" checked> 이 기기에 기억하기 (다음부터 자동 열림)</label>
         <button class="ct-btn pri" id="feeUnlock" style="width:100%; padding:11px">열기</button>
         <div class="ct-msg" id="feeGateMsg"></div>
-        <p class="ct-small">PIN은 계약진행(`?tab=contract`)과 같습니다. 이 기기 브라우저에만 저장되고, 서버에는 암호화된 해시만 있습니다.</p>
+        <p class="ct-small">PIN은 계약진행(?tab=contract)과 같습니다. 이 기기 브라우저에만 저장되고, 서버에는 암호화된 해시만 있습니다.</p>
       </div>
 
       <div class="ct-gate" id="feeBoot" hidden>
@@ -9138,7 +9139,7 @@ document.addEventListener("DOMContentLoaded", init);
     const groups = s.groups || [];
     const H = 2600;
     cv.width = W; cv.height = H;
-    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, h);
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
 
     let y = 60;
     ctx.fillStyle = "#0F172A"; ctx.font = font(34, 800); ctx.textBaseline = "alphabetic";
