@@ -1777,9 +1777,14 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
                 <label class="fee-chk on"><input type="checkbox" id="feeBrokerOn" checked> 중개보수 포함</label>
                 <label class="fee-chk on"><input type="checkbox" id="feeBrokerVat" checked> 중개보수 부가세 포함</label>
               </div>
-              <label class="fee-f"><span>중개보수 요율 <small>% · 비우면 법정 상한</small></span>
-                <input type="text" id="feeBrokerRate" inputmode="decimal" placeholder="자동 (법정 상한요율)">
-              </label>
+              <div class="fee-f2">
+                <label class="fee-f"><span>중개보수 요율 <small>% · 비우면 법정 상한</small></span>
+                  <input type="text" id="feeBrokerRate" inputmode="decimal" placeholder="자동 (법정 상한요율)">
+                </label>
+                <label class="fee-f"><span>직접 입력 금액 <small>원 · 비우면 요율 계산</small></span>
+                  <input type="text" id="feeBrokerAmt" inputmode="numeric" placeholder="비우면 요율 계산">
+                </label>
+              </div>
 
               <button class="fee-run" type="button" id="feeCalc">계산하기</button>
               <div class="fee-foot">참고용 예상 금액입니다. 실제 고지·청구 금액과 다를 수 있습니다.</div>
@@ -1820,6 +1825,9 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
                 </label>
               </div>
               <div class="fee-note" style="margin:-4px 0 12px">월세는 거래금액 = 보증금 + (월세 × 100), 5천만원 미만이면 보증금 + (월세 × 70)으로 계산합니다.</div>
+              <label class="fee-f"><span>직접 입력 금액 <small>원 · 비우면 요율 계산 · 조율 금액을 그대로 넣을 때</small></span>
+                <input type="text" id="fjFeeAmt" inputmode="numeric" placeholder="비우면 요율 계산">
+              </label>
             </div>
             <div class="fee-card" id="fjResult"></div>
             <button class="fee-run" type="button" id="fjMake">이 중개보수로 계산서 만들기</button>
@@ -8954,21 +8962,27 @@ document.addEventListener("DOMContentLoaded", init);
     }
     return { rate: 0.007, cap: 0, note: "주택" };
   }
-  function calcBroker(amount, deal, kind, ratePct, vat) {
+  function calcBroker(amount, deal, kind, ratePct, vat, feeDirect) {
     const auto = brokerRateOf(amount, deal, kind);
     const useRate = ratePct > 0 ? ratePct / 100 : auto.rate;
-    let fee = Math.floor(amount * useRate / 10) * 10;
-    let capped = false;
-    if (ratePct <= 0 && auto.cap && fee > auto.cap) { fee = auto.cap; capped = true; }
+    const direct = Number(feeDirect) > 0 ? Math.round(Number(feeDirect)) : 0;
+    let fee = 0, capped = false, shownRate = useRate;
+    const rows = [{ l: "거래금액", r: won(amount), s: eok(amount) }];
+    if (direct) {
+      // 협의(조율)해서 정한 금액을 그대로 중개보수(공급가액)로 쓴다
+      fee = direct;
+      shownRate = amount > 0 ? direct / amount : 0;
+      rows.push({ l: "협의 중개보수", r: won(fee), s: "직접 입력 금액" + (amount > 0 ? " · 거래금액의 " + pctText(shownRate) : "") });
+    } else {
+      fee = Math.floor(amount * useRate / 10) * 10;
+      if (ratePct <= 0 && auto.cap && fee > auto.cap) { fee = auto.cap; capped = true; }
+      rows.push({ l: ratePct > 0 ? "협의 요율" : "상한요율", r: pctText(useRate), s: auto.note + (capped ? " · 한도액 " + won(auto.cap) + " 적용" : "") });
+      rows.push({ l: "중개보수", r: won(fee), s: fmt(amount) + " × " + pctText(useRate) + (capped ? " → 한도 적용" : "") });
+    }
     const v = vat ? Math.floor(fee * 0.1 / 10) * 10 : 0;
-    const rows = [
-      { l: "거래금액", r: won(amount), s: eok(amount) },
-      { l: ratePct > 0 ? "협의 요율" : "상한요율", r: pctText(useRate), s: auto.note + (capped ? " · 한도액 " + won(auto.cap) + " 적용" : "") },
-      { l: "중개보수", r: won(fee), s: fmt(amount) + " × " + pctText(useRate) + (capped ? " → 한도 적용" : "") }
-    ];
-    if (vat) rows.push({ l: "부가세", r: won(v), s: "중개보수의 10%" });
+    if (vat) rows.push({ l: "부가세", r: won(v), s: direct ? "직접 입력 금액의 10%" : "중개보수의 10%" });
     rows.push({ l: "합계", r: won(fee + v), s: "한쪽(매도인·매수인) 기준", totalRow: true });
-    return { rows, amount: fee + v, fee, vat: v, rate: useRate, capped, cap: auto.cap, auto };
+    return { rows, amount: fee + v, fee, vat: v, rate: shownRate, capped, cap: auto.cap, auto, direct: !!direct };
   }
   function rentAmount(deposit, monthly) {
     if (!monthly) return deposit;
@@ -9057,12 +9071,13 @@ document.addEventListener("DOMContentLoaded", init);
       legalVat: $("#feeLegalVat").checked,
       brokerOn: $("#feeBrokerOn").checked,
       brokerVat: $("#feeBrokerVat").checked,
-      brokerRate: parseNum($("#feeBrokerRate").value)
+      brokerRate: parseNum($("#feeBrokerRate").value),
+      brokerAmt: parseNum($("#feeBrokerAmt").value)
     };
   }
   function saveDraft() {
     try {
-      const ids = ["feePrice", "feeStd", "feeCount", "feeArea", "feeMetro", "feeDisc", "feeRegType", "feeLegalManual", "feeBrokerRate", "fjPrice", "fjRent", "fjKind", "fjRate", "fgStd"];
+      const ids = ["feePrice", "feeStd", "feeCount", "feeArea", "feeMetro", "feeDisc", "feeRegType", "feeLegalManual", "feeBrokerRate", "feeBrokerAmt", "fjPrice", "fjRent", "fjKind", "fjRate", "fjFeeAmt", "fgStd"];
       const o = {};
       ids.forEach(id => { const el = $("#" + id); if (el) o[id] = el.value; });
       o.feeAdjust = $("#feeAdjust").checked;
@@ -9128,7 +9143,7 @@ document.addEventListener("DOMContentLoaded", init);
     const stamp = calcStamp(f.price, f.regType);
     groups.push({ key: "stamp", label: "등기 공과금", amount: stamp.amount, rows: stamp.rows });
     if (f.brokerOn) {
-      const br = calcBroker(f.price, "sale", "house", f.brokerRate, f.brokerVat);
+      const br = calcBroker(f.price, "sale", "house", f.brokerRate, f.brokerVat, f.brokerAmt);
       groups.push({ key: "broker", label: "중개보수", amount: br.amount, rows: br.rows });
     }
     const total = groupsTotal(groups);
@@ -9145,7 +9160,7 @@ document.addEventListener("DOMContentLoaded", init);
   function buildBrokerSheet() {
     const r = brokerInput();
     if (!r.amount) { toastMsg("금액을 넣어 주세요"); return null; }
-    const b = calcBroker(r.amount, r.deal, r.kind, r.rate, r.vat);
+    const b = calcBroker(r.amount, r.deal, r.kind, r.rate, r.vat, r.feeAmt);
     return {
       v: 1, kind: "fee", customer: "", property: "",
       dealType: r.dealType, priceText: eok(r.amount), price: r.amount,
@@ -9168,6 +9183,7 @@ document.addEventListener("DOMContentLoaded", init);
       deal, deposit: dep, monthly: mon, amount,
       kind: $("#fjKind").value,
       rate: parseNum($("#fjRate").value),
+      feeAmt: parseNum($("#fjFeeAmt").value),
       vat: $("#fjVat").value === "1",
       dealType: deal === "sale" ? "매매" : (mon > 0 ? "월세" : "전세")
     };
@@ -9180,17 +9196,21 @@ document.addEventListener("DOMContentLoaded", init);
       box.innerHTML = '<div class="fee-sent-empty" style="padding:14px 4px">금액을 넣으면 중개보수가 계산됩니다.</div>';
       return;
     }
-    const b = calcBroker(r.amount, r.deal, r.kind, r.rate, r.vat);
+    const b = calcBroker(r.amount, r.deal, r.kind, r.rate, r.vat, r.feeAmt);
     const kv = [];
     if (r.deal === "rent" && r.monthly) {
       kv.push(`<div class="fee-kv"><span class="k">월세 환산</span><span class="v">${esc(eok(r.amount))}</span></div>`);
     }
     kv.push(`<div class="fee-kv"><span class="k">거래금액</span><span class="v">${won(r.amount)}</span></div>`);
-    kv.push(`<div class="fee-kv"><span class="k">${r.rate > 0 ? "협의 요율" : "상한요율"}</span><span class="v">${pctText(b.rate)}</span></div>`);
-    kv.push(`<div class="fee-kv"><span class="k">중개보수${r.vat ? " (부가세 별도)" : ""}</span><span class="v">${won(b.fee)}</span></div>`);
+    if (b.direct) {
+      kv.push(`<div class="fee-kv"><span class="k">협의 중개보수</span><span class="v">${won(b.fee)}</span></div>`);
+    } else {
+      kv.push(`<div class="fee-kv"><span class="k">${r.rate > 0 ? "협의 요율" : "상한요율"}</span><span class="v">${pctText(b.rate)}</span></div>`);
+      kv.push(`<div class="fee-kv"><span class="k">중개보수${r.vat ? " (부가세 별도)" : ""}</span><span class="v">${won(b.fee)}</span></div>`);
+    }
     if (r.vat) kv.push(`<div class="fee-kv"><span class="k">부가세</span><span class="v">${won(b.vat)}</span></div>`);
     kv.push(`<div class="fee-kv big"><span class="k">합계${r.vat ? " (부가세 포함)" : ""}</span><span class="v">${won(b.amount)}</span></div>`);
-    kv.push(`<div class="fee-sub" style="margin-top:6px">${esc(b.capped ? "법정 한도액 " + won(b.cap) + " 적용" : b.auto.note)} · 한쪽(매도인·매수인 / 임대인·임차인) 기준</div>`);
+    kv.push(`<div class="fee-sub" style="margin-top:6px">${esc(b.direct ? "직접 입력 금액 기준 (거래금액의 " + pctText(b.rate) + ")" : (b.capped ? "법정 한도액 " + won(b.cap) + " 적용" : b.auto.note))} · 한쪽(매도인·매수인 / 임대인·임차인) 기준</div>`);
     box.innerHTML = kv.join("");
   }
 
@@ -9752,6 +9772,18 @@ document.addEventListener("DOMContentLoaded", init);
       const el = $("#" + id);
       el.addEventListener("input", () => { renderBroker(); });
       el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = rateText(n); renderBroker(); saveDraft(); });
+    });
+    // 직접 입력 금액(원) — 조율 금액을 그대로 넣을 때 (콤마 자동)
+    ["fjFeeAmt"].forEach(id => {
+      const el = $("#" + id);
+      el.addEventListener("input", () => { renderBroker(); });
+      el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = n ? fmt(n) : ""; renderBroker(); saveDraft(); });
+    });
+    ["feeBrokerAmt"].forEach(id => {
+      const el = $("#" + id);
+      if (!el) return;
+      el.addEventListener("blur", () => { const n = parseNum(el.value); el.value = n ? fmt(n) : ""; saveDraft(); });
+      el.addEventListener("change", saveDraft);
     });
     ["fjKind", "fjVat"].forEach(id => $("#" + id).addEventListener("change", () => { renderBroker(); saveDraft(); }));
     $("#fjMake").addEventListener("click", () => {
