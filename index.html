@@ -852,7 +852,12 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 
 .ctc-steps{list-style:none; margin:0; padding:20px 12px 6px; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; position:relative}
 .ctc-steps::before{content:""; position:absolute; top:26px; left:11%; right:11%; height:2px; background:#E6EAF1; z-index:0}
-.ctc-steps li{position:relative; z-index:1; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px}
+.ctc-steps li{position:relative; z-index:1; text-align:center; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .12s ease}
+.ctc-steps li:active{transform:scale(.96)}
+.ctc-steps li:focus-visible{outline:2px solid #2563EB; outline-offset:2px; border-radius:10px}
+.ctc-steps li.sel .dot{background:#2563EB; border-color:#2563EB; box-shadow:0 0 0 6px rgba(37,99,235,.13)}
+.ctc-steps li.sel b{color:#1D4ED8; background:#EEF4FF; border-radius:6px; padding:2px 6px; margin-top:2px}
+.ctc-steps li.sel i{color:#2563EB; font-weight:800}
 .ctc-steps .dot{width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid #CFD8E3; display:grid; place-items:center; font-size:8px; color:#fff; line-height:1}
 .ctc-steps li.done .dot{background:#2563EB; border-color:#2563EB}
 .ctc-steps li.now .dot{background:#fff; border-color:#2563EB; box-shadow:0 0 0 4px rgba(37,99,235,.15)}
@@ -871,16 +876,34 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ctc-next-date{font-size:12.5px; color:#7C8899; margin-top:8px}
 .ctc-next-amt{font-size:24px; font-weight:800; letter-spacing:-.8px; margin-top:4px; word-break:keep-all}
 .ctc-next-note{font-size:12px; color:#64748B; margin-top:7px; padding-top:8px; border-top:1px dashed #EEF1F6; line-height:1.5}
+.ctc-next.sel-other{border-color:#BFD6FA; box-shadow:0 0 0 4px rgba(37,99,235,.06)}
+.ctc-next-top .hero-r{display:flex; align-items:center; gap:6px; flex:none}
+.ctc-badge{font-size:11px; font-weight:800; border-radius:7px; padding:3px 8px; background:#EEF4FF; color:#1D4ED8; white-space:nowrap}
+.ctc-badge.hot{color:#B91C1C; background:#FEF2F2}
+.ctc-badge.done{color:#047857; background:#ECFDF5}
+.ctc-badge.wait{color:#64748B; background:#F1F5F9}
+.ctc-backnow{border:1px solid #DBE4F0; background:#fff; color:#475569; font-size:10.5px; font-weight:800; border-radius:7px; padding:4px 7px; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent}
+.ctc-backnow:hover{background:#F7FAFF; border-color:#BFD6FA; color:#1D4ED8}
+.ctc-next-when{margin-top:9px; display:flex; flex-wrap:wrap; align-items:center; gap:5px 14px; font-size:13px; font-weight:800; color:#1F2937; background:#F7FAFF; border:1px solid #E4EDFB; border-radius:10px; padding:8px 10px; word-break:keep-all; line-height:1.45}
+.ctc-next-when.undef{font-size:12px; font-weight:700; color:#94A3B8; background:#FAFBFD; border-color:#EEF1F6}
+.ctc-next-when .w-i{white-space:nowrap}
+.ctc-tap-hint{margin:12px 20px 0; text-align:center; font-size:11.5px; color:#A6B0BE; font-weight:700; word-break:keep-all}
 
 .ctc-sec{padding:22px 20px 4px}
 .ctc-sec > h2{font-size:13.5px; font-weight:800; margin:0 0 10px; letter-spacing:-.2px}
 .ctc-tl{list-style:none; margin:0; padding:0}
-.ctc-tl li{display:grid; grid-template-columns:14px 1fr auto; align-items:baseline; gap:9px; padding:9px 0; border-bottom:1px solid #F2F4F8}
+.ctc-tl li{display:grid; grid-template-columns:14px 1fr auto; align-items:baseline; gap:9px; padding:9px 8px; margin:0 -8px; border-radius:10px; border-bottom:1px solid #F2F4F8; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .16s ease}
 .ctc-tl li:last-child{border-bottom:0}
+.ctc-tl li:active{background:#F1F5F9}
+.ctc-tl li.sel{background:#EEF4FF}
+.ctc-tl li.sel .tl-lbl{color:#1D4ED8}
+.ctc-tl li.sel .tl-dot{background:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.ctc-tl li:focus-visible{outline:2px solid #2563EB; outline-offset:-2px}
+.ctc-tl .tl-tp{grid-column:2/4; font-size:11.5px; color:#7C8899; font-weight:700; margin-top:1px; word-break:keep-all}
 .ctc-tl .tl-dot{width:8px; height:8px; border-radius:50%; background:#D7DEE8; align-self:center}
 .ctc-tl li.on .tl-dot{background:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 .ctc-tl .tl-lbl{font-size:13px; font-weight:800; color:#1F2937}
-.ctc-tl .tl-date{font-size:11.5px; color:#94A3B8; margin-left:6px; font-weight:700}
+.ctc-tl .tl-date{font-size:11.5px; color:#94A3B8; display:block; margin:1px 0 0; font-weight:700}
 .ctc-tl .tl-amt{font-size:13px; font-weight:800; text-align:right; white-space:nowrap; word-break:keep-all}
 .ctc-tl .tl-chg{grid-column:2/4; font-size:11px; color:#B45309; font-weight:700; margin-top:-2px}
 .ctc-tl .tl-off{grid-column:2/4; font-size:11px; color:#94A3B8}
@@ -9161,6 +9184,7 @@ document.addEventListener("DOMContentLoaded", init);
   let polling = null;
   let cid = "";          // 손님 화면 공유 ID
   let share = null;      // {data, checks, updated_at}
+  let selStage = null;   // 손님 화면에서 손님이 눌러서 보고 있는 단계 key (없으면 현재 단계)
 
   /* ==========================================================
      관리자 화면
@@ -9409,7 +9433,7 @@ document.addEventListener("DOMContentLoaded", init);
           <input type="text" data-f="amount" data-key="${k}" value="${esc(s.amount || "")}" placeholder="금액 (예: 5,000만원)">
         </div>
         <div class="ct-stage-b" style="grid-template-columns:1fr; margin-top:6px">
-          <input type="text" data-f="note" data-key="${k}" value="${esc(s.note || "")}" placeholder="안내 문구 (선택 · 예: 신동아 사무실 2층)">
+          <input type="text" data-f="note" data-key="${k}" value="${esc(s.note || "")}" placeholder="시간·장소 (예: 10:30~11:00 신동아부동산)">
         </div>
         <div class="ct-items">
           ${items.map((it, j) => `<div class="ct-item-row"><button type="button" class="ct-btn mini mv" data-itemup="${esc(it.id)}" title="이 챙길 것을 위로" ${j === 0 ? "disabled" : ""}>▲</button><button type="button" class="ct-btn mini mv" data-itemdown="${esc(it.id)}" title="이 챙길 것을 아래로" ${j === items.length - 1 ? "disabled" : ""}>▼</button><input type="text" data-item="${esc(it.id)}" value="${esc(it.label)}"><button class="ct-btn mini danger" data-delitem="${esc(it.id)}" title="삭제">×</button></div>`).join("")}
@@ -9485,7 +9509,7 @@ document.addEventListener("DOMContentLoaded", init);
     const s = list.find(x => x.key === key);
     if (!s) return;
     const items = (ed.data.items || []).filter(it => it.stage === key);
-    const hasStuff = !!(items.length || s.date || s.amount || s.note);
+    const hasStuff = !!(items.length || s.date || s.amount || s.note || s.time || s.place);
     if (hasStuff) {
       const nm = (s.label || "이름 없는 단계");
       if (!confirm("'" + nm + "' 단계를 삭제할까요?\n" + (items.length ? "이 단계에 묶인 챙길 것 " + items.length + "개도 함께 지워집니다.\n" : "") + "(저장을 눌러야 손님 화면에서 사라집니다)")) return;
@@ -9734,6 +9758,7 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ctAdmin").hidden = true;
     const el = $("#ctShare");
     el.hidden = false;
+    selStage = null;               // 새 링크를 열면 기본은 현재(다음) 단계
     el.innerHTML = '<div class="ctc-loading">계약 진행 현황을 불러오는 중…</div>';
     await loadShare();
     if (polling) clearInterval(polling);
@@ -9829,38 +9854,81 @@ document.addEventListener("DOMContentLoaded", init);
     document.title = (d.name ? d.name + "님의 계약 진행" : "계약 진행") + " | " + off.name;
 
     const badgeCls = d.dealType === "매매" ? "sale" : (d.dealType === "전세" ? "jeonse" : "wolse");
+    const nxi = nx ? nx.index : -1;
+
+    /* 손님이 눌러서 보고 있는 단계 — 없으면 현재(다음) 단계. 30초 폴링으로 다시 그려도 selStage 는 유지된다. */
+    let selI = nxi;
+    if (selStage) {
+      const k = st.findIndex(s => s.key === selStage);
+      if (k >= 0) selI = k; else selStage = null;
+    }
+    const sel = selI >= 0 ? st[selI] : null;
+    const isNext = !!(sel && nx && sel.key === nx.stage.key);
 
     const stepsHtml = st.map((s, i) => {
-      const cls = i < nx.index ? "done" : (i === nx.index ? "now" : "");
-      return `<li class="${cls}">
-        <span class="dot">${i < nx.index ? "✓" : ""}</span>
+      let cls = i < nxi ? "done" : (i === nxi ? "now" : "");
+      const on = !!(sel && s.key === sel.key);
+      if (on) cls += " sel";
+      return `<li class="${cls}" data-stage-key="${esc(s.key)}" role="button" tabindex="0" aria-pressed="${on ? "true" : "false"}" title="${esc(s.label || "단계")} · 눌러서 시간·장소 보기">
+        <span class="dot">${i < nxi ? "✓" : ""}</span>
         <b>${esc(s.label || "단계")}</b>
         <i>${esc(dShort(s.date) || "-")}</i>
       </li>`;
     }).join("");
 
-    const nextHtml = nx ? (() => {
-      const s = nx.stage;
-      const dd = ddayText(s.date);
+    const heroHtml = sel ? (() => {
+      const dd = ddayText(sel.date);
       const hot = dd === "오늘" || dd === "내일" || /^D\+/.test(dd);
-      return `<div class="ctc-next">
-        <div class="ctc-next-top"><span>다음은 ${esc(s.label || "단계")}</span>${dd ? `<span class="dday${hot ? " hot" : ""}">${esc(dd)}</span>` : ""}</div>
-        <div class="ctc-next-date">${esc(dLabel(s.date) || "날짜 미정")}</div>
-        <div class="ctc-next-amt">${esc(s.amount || "금액 미정")}</div>
-        ${s.note ? `<div class="ctc-next-note">${esc(s.note)}</div>` : ""}
+      let badge = "";
+      if (isNext) {
+        if (dd) badge = `<span class="ctc-badge${hot ? " hot" : ""}">${esc(dd)}</span>`;
+      } else if (selI < nxi) {
+        badge = `<span class="ctc-badge done">완료</span>`;
+      } else if (dd) {
+        badge = `<span class="ctc-badge${hot ? " hot" : " wait"}">${esc(dd)}</span>`;
+      } else {
+        badge = `<span class="ctc-badge wait">예정</span>`;
+      }
+      const tTime = String(sel.time || "").trim();
+      const tPlace = String(sel.place || "").trim();
+      const note = String(sel.note || "").trim();
+      let when = "";
+      if (tTime || tPlace) {
+        when = `<div class="ctc-next-when">${tTime ? `<span class="w-i">🕒 ${esc(tTime)}</span>` : ""}${tPlace ? `<span class="w-i">📍 ${esc(tPlace)}</span>` : ""}</div>`;
+      } else if (note) {
+        /* 기존 계약은 시간·장소를 안내 문구(note)에 적어 둔 경우가 많다 — 그대로 보여 준다 */
+        const ic = /\d{1,2}\s*[:시]/.test(note) ? "🕒" : "📌";
+        when = `<div class="ctc-next-when"><span class="w-i">${ic} ${esc(note)}</span></div>`;
+      } else {
+        when = `<div class="ctc-next-when undef">시간·장소 미정</div>`;
+      }
+      return `<div class="ctc-next${isNext ? "" : " sel-other"}">
+        <div class="ctc-next-top">
+          <span>${isNext ? "다음은 " : ""}${esc(sel.label || "단계")}</span>
+          <span class="hero-r">${badge}${isNext ? "" : `<button type="button" class="ctc-backnow" data-stage-now="1">현재 단계로</button>`}</span>
+        </div>
+        <div class="ctc-next-date">${esc(dLabel(sel.date) || "날짜 미정")}</div>
+        <div class="ctc-next-amt">${esc(sel.amount || "금액 미정")}</div>
+        ${when}
+        ${note && (tTime || tPlace) ? `<div class="ctc-next-note">${esc(note)}</div>` : ""}
       </div>`;
     })() : "";
 
     const tlHtml = (d.stages || []).map(s => {
       if (s.on === false) return "";
       const on = nx && s.key === nx.stage.key;
+      const isSel = !!(sel && s.key === sel.key);
       const chg = [];
       if (s.prevDate && s.date) chg.push(`변경됨 ${dShort(s.prevDate)} → ${dShort(s.date)}`);
       if (s.prevAmount && s.amount) chg.push(`금액 변경 ${s.prevAmount} → ${s.amount}`);
-      return `<li class="${on ? "on" : ""}">
+      const tTime = String(s.time || "").trim(), tPlace = String(s.place || "").trim();
+      const tp = [tTime ? `🕒 ${tTime}` : "", tPlace ? `📍 ${tPlace}` : ""].filter(Boolean).join(" · ")
+        || String(s.note || "").trim();
+      return `<li class="${on ? "on" : ""}${isSel ? " sel" : ""}" data-stage-key="${esc(s.key)}" role="button" tabindex="0" aria-pressed="${isSel ? "true" : "false"}">
         <span class="tl-dot"></span>
         <div><span class="tl-lbl">${esc(s.label || "단계")}</span><span class="tl-date">${esc(dLabel(s.date) || "날짜 미정")}</span></div>
         <span class="tl-amt">${esc(s.amount || "-")}</span>
+        ${tp ? `<div class="tl-tp">${esc(tp)}</div>` : ""}
         ${chg.length ? `<div class="tl-chg">${esc(chg.join(" · "))}</div>` : ""}
       </li>`;
     }).join("");
@@ -9873,7 +9941,8 @@ document.addEventListener("DOMContentLoaded", init);
       </div>
       ${d.memo ? `<div class="ctc-memo">${esc(d.memo)}</div>` : ""}
       ${st.length ? `<ol class="ctc-steps${st.length > 5 ? " many" : ""}">${stepsHtml}</ol>` : ""}
-      ${nextHtml}
+      ${heroHtml}
+      ${st.length > 1 ? `<div class="ctc-tap-hint">단계를 누르면 그 날짜·시간·장소를 볼 수 있어요</div>` : ""}
       <section class="ctc-sec">
         <h2>단계별 날짜 · 금액</h2>
         <ul class="ctc-tl">${tlHtml || '<li><div class="tl-off">등록된 단계가 없습니다.</div></li>'}</ul>
@@ -9895,6 +9964,43 @@ document.addEventListener("DOMContentLoaded", init);
     </div>`;
     paintChecks();
     bindShare();
+    bindStageSelect(el);
+  }
+
+  /* 단계(가로 진행 바 · 단계별 목록)를 눌러 그 단계의 날짜·금액·시간·장소를 본다 */
+  function bindStageSelect(root) {
+    if (!root || root.dataset.stageSelBound) return;
+    root.dataset.stageSelBound = "1";
+    const pick = t => {
+      const k = t.getAttribute("data-stage-key") || "";
+      if (!k) return;
+      selStage = k;
+      const fromList = !!t.closest(".ctc-tl");
+      paintShare();
+      if (fromList) {
+        const hero = root.querySelector(".ctc-next");
+        if (hero) {
+          const r = hero.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > (window.innerHeight || 0)) {
+            try { hero.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { try { hero.scrollIntoView(); } catch (e2) { /* noop */ } }
+          }
+        }
+      }
+    };
+    root.addEventListener("click", e => {
+      const nowBtn = e.target.closest("[data-stage-now]");
+      if (nowBtn && root.contains(nowBtn)) { selStage = null; paintShare(); return; }
+      const t = e.target.closest("[data-stage-key]");
+      if (!t || !root.contains(t)) return;
+      pick(t);
+    });
+    root.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      const t = e.target.closest("[data-stage-key]");
+      if (!t || !root.contains(t)) return;
+      e.preventDefault();
+      pick(t);
+    });
   }
 
   function paintChecks() {
@@ -10373,7 +10479,10 @@ document.addEventListener("DOMContentLoaded", init);
     kakaoDef: () => (kakaoDef ? { text: kakaoDef.text, updatedAt: kakaoDef.updatedAt, source: kakaoDef.source } : null),
     loadKakaoDefault: loadKakaoDefault,
     persistKakaoDefault: persistKakaoDefault,
-    openKakaoModal: openKakaoModal
+    openKakaoModal: openKakaoModal,
+    /* 📑 손님 화면 단계 선택 (검증·디버그용) */
+    sharePaint: () => { if (share) paintShare(); },
+    shareSel: () => selStage
   };
 
   /* ---------- 시작 ---------- */
