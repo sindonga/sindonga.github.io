@@ -803,6 +803,22 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
 .ct-tpl-pick b{display:block; font-size:13px; color:#0F172A}
 .ct-tpl-pick span{display:block; font-size:11.5px; color:#7C8899; margin-top:3px; line-height:1.45; word-break:keep-all}
 .ct-tpl-empty{padding:20px 10px; text-align:center; color:#94A3B8; font-size:12.5px; line-height:1.65}
+/* ---------- 💬 카톡 안내 문구 편집 ---------- */
+.ct-kk-note{font-size:11.5px; color:#64748B; line-height:1.6; margin:2px 0 8px; word-break:keep-all}
+.ct-kk-tarea{display:block; width:100%; min-height:230px; padding:11px 12px; border:1px solid var(--line); border-radius:11px; font-size:13.5px; line-height:1.75; font-family:inherit; color:#0F172A; background:#fff; resize:vertical}
+.ct-kk-tarea:focus{outline:none; border-color:#93B4FD; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ct-kk-chips{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:8px 0 10px}
+.ct-kk-chips .ct-hint{font-size:11.5px}
+.ct-kk-chip{border:1px solid #C7D7FE; background:#F5F9FF; color:#1D4ED8; border-radius:999px; padding:5px 9px; font-size:12px; font-weight:800; cursor:pointer; font-family:inherit; line-height:1.2}
+.ct-kk-chip:hover{background:#EAF2FF; border-color:#93B4FD}
+.ct-kk-chip small{font-weight:600; color:#64748B; margin-left:3px}
+.ct-kk-prev-h{display:flex; align-items:center; gap:8px; margin:4px 0 6px; font-size:11.5px; font-weight:800; color:#64748B}
+.ct-kk-prev-h .sp{flex:1}
+.ct-kk-prev{white-space:pre-wrap; word-break:break-word; background:#F8FAFC; border:1px dashed #C9D6E5; border-radius:11px; padding:10px 12px; font-size:12.5px; line-height:1.7; color:#334155; max-height:220px; overflow:auto}
+.ct-kk-prev.empty{color:#94A3B8}
+.ct-kk-status{font-size:11.5px; font-weight:800; color:#15803D; min-height:16px; line-height:1.5}
+.ct-kk-status.err{color:#B91C1C}
+@media (max-width:520px){ .ct-kk-tarea{min-height:210px; font-size:14px; line-height:1.7} }
 .ct-hint.ok{color:#15803D; font-weight:800}
 .ct-hint.err{color:#B91C1C; font-weight:800}
 
@@ -2212,6 +2228,37 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
             <span class="ct-hint" id="ctTplNameCur"></span>
           </label>
           <div class="ct-tpl-list" id="ctTplPickList"></div>
+        </div>
+      </div>
+
+      <!-- ============ 💬 카톡 안내 문구 편집 (모달) ============ -->
+      <div class="ct-modal" id="ctKakaoModal" hidden>
+        <div class="ct-modal-card" role="dialog" aria-modal="true" aria-labelledby="ctKakaoTitle">
+          <div class="ct-modal-h">
+            <b id="ctKakaoTitle">💬 카톡 안내 문구</b>
+            <span class="ct-hint" id="ctKakaoFor"></span>
+            <span class="sp"></span>
+            <button class="ct-btn mini" id="ctKakaoClose" type="button">닫기</button>
+          </div>
+          <div class="ct-kk-note">문구를 직접 고쳐 쓰세요. <b>{고객}</b>·<b>{고객님}</b>·<b>{링크}</b>·<b>{사무소}</b>·<b>{전화}</b>는 복사·미리보기 때 이 계약의 값으로 바뀝니다. 아래 칩을 누르면 커서 위치에 들어갑니다. <b>문구 저장</b>을 눌러야 이 계약에 반영됩니다.</div>
+          <textarea id="ctKakaoTarea" class="ct-kk-tarea" spellcheck="false" placeholder="카톡으로 보낼 안내 문구를 입력하세요"></textarea>
+          <div class="ct-kk-chips">
+            <span class="ct-hint">토큰 넣기:</span>
+            <button type="button" class="ct-kk-chip" data-kktok="{고객}">{고객}<small>이름</small></button>
+            <button type="button" class="ct-kk-chip" data-kktok="{고객님}">{고객님}<small>이름+님</small></button>
+            <button type="button" class="ct-kk-chip" data-kktok="{링크}">{링크}<small>공유 주소</small></button>
+            <button type="button" class="ct-kk-chip" data-kktok="{사무소}">{사무소}<small>상호</small></button>
+            <button type="button" class="ct-kk-chip" data-kktok="{전화}">{전화}<small>전화번호</small></button>
+          </div>
+          <div class="ct-kk-prev-h"><span>미리보기</span><span class="ct-hint">손님에게 실제로 보일 문구</span><span class="sp"></span></div>
+          <div class="ct-kk-prev" id="ctKakaoPrev"></div>
+          <div class="ct-modal-f">
+            <button class="ct-btn" id="ctKakaoReset" type="button" title="내장 기본 문구로 되돌립니다">기본 문구</button>
+            <button class="ct-btn" id="ctKakaoCopy" type="button">복사</button>
+            <span class="sp"></span>
+            <span class="ct-kk-status" id="ctKakaoStatus"></span>
+            <button class="ct-btn pri" id="ctKakaoSave" type="button">문구 저장</button>
+          </div>
         </div>
       </div>
     </section>
@@ -8107,6 +8154,18 @@ document.addEventListener("DOMContentLoaded", init);
   ];
   const OFFICE = { name: "신동아공인중개사사무소", tel: "031-388-7788" };
   const OFFICE_STORE = "shindonga.contract.office.v1";
+  /* 카톡 안내 문구: 내장 기본값(토큰 포함) · 마지막 저장 문구(새 계약 기본값, 이 브라우저에만) */
+  const KAKAO_DEFAULT = [
+    "안녕하세요, {사무소}입니다.",
+    "{고객님} 계약 진행 현황을 아래 링크에서 확인하실 수 있습니다.",
+    "",
+    "{링크}",
+    "",
+    "· 날짜나 단계가 바뀌면 같은 링크에서 바로 반영됩니다.",
+    "· '챙길 것'을 체크하시면 저희 쪽에도 바로 보입니다.",
+    "문의: {전화}"
+  ].join("\n");
+  const KAKAO_STORE = "shindonga.ct.kakaoTpl.v1";
   const WD = ["일", "월", "화", "수", "목", "금", "토"];
 
   const TEMPLATES = {
@@ -8209,6 +8268,39 @@ document.addEventListener("DOMContentLoaded", init);
         tel: String(tel || "").trim() || OFFICE.tel
       }));
     } catch (e) { /* noop */ }
+  }
+  /* 마지막으로 저장한 카톡 문구 = 새 계약 기본값 (이 브라우저에만 저장) */
+  function rememberedKakaoTpl() {
+    try {
+      const v = localStorage.getItem(KAKAO_STORE);
+      if (typeof v === "string" && v.trim()) return v;
+    } catch (e) { /* noop */ }
+    return KAKAO_DEFAULT;
+  }
+  function rememberKakaoTpl(t) {
+    try {
+      const v = String(t == null ? "" : t);
+      if (v.trim()) localStorage.setItem(KAKAO_STORE, v);
+    } catch (e) { /* noop */ }
+  }
+  /* 이 계약의 문구: 저장된 문구가 있으면 그것, 비어 있으면 내장 기본 문구 */
+  function kakaoTplOf(d) {
+    const s = d || {};
+    return (typeof s.kakaoTemplate === "string" && s.kakaoTemplate.trim()) ? s.kakaoTemplate : KAKAO_DEFAULT;
+  }
+  /* {고객}·{고객님}·{링크}·{사무소}·{전화}만 치환하고 모르는 중괄호는 그대로 둔다 */
+  function kakaoFill(tpl) {
+    const d = (ed && ed.data) || {};
+    const nm = String(d.name || "").trim();
+    const off = officeOf(d);
+    const vals = {
+      "고객": nm || "고객",
+      "고객님": (nm || "고객") + "님",
+      "링크": shareUrlOf(ed ? ed.id : ""),
+      "사무소": off.name,
+      "전화": off.tel
+    };
+    return String(tpl == null ? "" : tpl).replace(/\{(고객님|고객|링크|사무소|전화)\}/g, (m, k) => (vals[k] == null ? m : vals[k]));
   }
   /* 날짜 입력 해석: 2026-12-03 / 2026.12.3 / 20261203 / 12-03 / 12.3 / 1203 모두 허용 */
   function parseDate(v) {
@@ -8827,6 +8919,7 @@ document.addEventListener("DOMContentLoaded", init);
     return {
       name: "", property: "", dealType: dealType || "매매", priceText: "", memo: "",
       office_name: off.name, office_tel: off.tel,
+      kakaoTemplate: rememberedKakaoTpl(),
       stages: STAGES.map(s => ({ key: s.key, label: s.label, on: s.key !== "mid", date: "", amount: "", note: "", prevDate: null, prevAmount: null, changedAt: null })),
       items: []
     };
@@ -8862,6 +8955,7 @@ document.addEventListener("DOMContentLoaded", init);
         name: r.name || "", property: r.property || "", dealType: r.dealType || "매매",
         priceText: r.priceText || "", memo: r.memo || "",
         office_name: r.office_name || OFFICE.name, office_tel: r.office_tel || OFFICE.tel,
+        kakaoTemplate: KAKAO_DEFAULT,
         stages: (r.stages && r.stages.length ? r.stages : blankData(r.dealType).stages).map(s => ({
           key: s.key, label: s.label || (STAGES.find(d => d.key === s.key) || {}).label || s.key,
           on: s.on !== false, date: s.date || "", amount: s.amount || "", note: s.note || "",
@@ -8885,6 +8979,7 @@ document.addEventListener("DOMContentLoaded", init);
           name: d.name || data.name, property: d.property || data.property, dealType: d.dealType || data.dealType,
           priceText: d.priceText || "", memo: d.memo || "",
           office_name: d.office_name || data.office_name, office_tel: d.office_tel || data.office_tel,
+          kakaoTemplate: kakaoTplOf(d),
           stages: (d.stages || data.stages).map(s => ({
             key: s.key, label: s.label, on: s.on !== false, date: s.date || "", amount: s.amount || "",
             note: s.note || "", prevDate: s.prevDate || null, prevAmount: s.prevAmount || null, changedAt: s.changedAt || null
@@ -9128,12 +9223,102 @@ document.addEventListener("DOMContentLoaded", init);
     }
   }
 
+  /* 카톡 안내 문구: 이 계약의 문구(없으면 기본 문구)에 토큰을 채운 결과 */
   function kakaoText() {
     if (!ed) return "";
-    const name = (ed.data.name || "고객") + "님";
-    const url = shareUrlOf(ed.id);
-    const off = officeOf(ed.data);
-    return `안녕하세요, ${off.name}입니다.\n${name} 계약 진행 현황을 아래 링크에서 확인하실 수 있습니다.\n\n${url}\n\n· 날짜나 단계가 바뀌면 같은 링크에서 바로 반영됩니다.\n· '챙길 것'을 체크하시면 저희 쪽에도 바로 보입니다.\n문의: ${off.tel}`;
+    return kakaoFill(kakaoTplOf(ed.data));
+  }
+
+  function paintKakaoPreview() {
+    const ta = $("#ctKakaoTarea"), box = $("#ctKakaoPrev");
+    if (!box) return;
+    const txt = kakaoFill(ta ? ta.value : "");
+    box.textContent = txt || "(문구가 비어 있습니다 · 손님에게 보낼 내용을 입력하세요)";
+    box.classList.toggle("empty", !txt);
+  }
+
+  function insertKakaoToken(tok) {
+    const ta = $("#ctKakaoTarea");
+    if (!ta) return;
+    const s = typeof ta.selectionStart === "number" ? ta.selectionStart : ta.value.length;
+    const e = typeof ta.selectionEnd === "number" ? ta.selectionEnd : s;
+    ta.value = ta.value.slice(0, s) + tok + ta.value.slice(e);
+    const pos = s + tok.length;
+    try { ta.focus(); ta.setSelectionRange(pos, pos); } catch (err) { /* noop */ }
+    paintKakaoPreview();
+  }
+
+  async function openKakaoModal() {
+    if (!ed) return;
+    if (!ed.orig) { const ok = await saveContract(true); if (!ok) return; }
+    const ta = $("#ctKakaoTarea");
+    if (!ta) return;
+    ta.value = kakaoTplOf(ed.data);
+    const forEl = $("#ctKakaoFor");
+    if (forEl) forEl.textContent = (String(ed.data.name || "").trim() || "이름 없음") + " 계약";
+    const st = $("#ctKakaoStatus");
+    if (st) { st.textContent = ""; st.className = "ct-kk-status"; }
+    paintKakaoPreview();
+    $("#ctKakaoModal").hidden = false;
+    setTimeout(() => { try { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) { /* noop */ } }, 30);
+  }
+
+  function closeKakaoModal() {
+    const m = $("#ctKakaoModal");
+    if (m) m.hidden = true;
+  }
+
+  function bindKakaoUI() {
+    const modal = $("#ctKakaoModal");
+    if (!modal) return;
+    const close = $("#ctKakaoClose"); if (close) close.addEventListener("click", closeKakaoModal);
+    const ta = $("#ctKakaoTarea");
+    if (ta) ta.addEventListener("input", paintKakaoPreview);
+    $$("#ctKakaoModal [data-kktok]").forEach(b => b.addEventListener("click", () => insertKakaoToken(b.dataset.kktok)));
+    modal.addEventListener("click", e => { if (e.target === modal) closeKakaoModal(); });
+    const reset = $("#ctKakaoReset");
+    if (reset) reset.addEventListener("click", () => {
+      if (!ta) return;
+      ta.value = KAKAO_DEFAULT;
+      paintKakaoPreview();
+      const st = $("#ctKakaoStatus");
+      if (st) { st.textContent = "기본 문구로 되돌렸습니다 · 문구 저장을 눌러야 반영됩니다"; st.className = "ct-kk-status"; }
+    });
+    const copy = $("#ctKakaoCopy");
+    if (copy) copy.addEventListener("click", async () => {
+      if (!ed || !ta) return;
+      const txt = kakaoFill(ta.value);
+      const st = $("#ctKakaoStatus");
+      if (!txt) { if (st) { st.textContent = "문구가 비어 있습니다"; st.className = "ct-kk-status err"; } return; }
+      try {
+        await copyText(txt);
+        toastMsg("카톡 안내 문구를 복사했습니다");
+        if (st) { st.textContent = "복사했습니다 · 카톡에 붙여넣으세요"; st.className = "ct-kk-status"; }
+      } catch (e) {
+        window.prompt("아래 문구를 복사하세요", txt);
+      }
+    });
+    const save = $("#ctKakaoSave");
+    if (save) save.addEventListener("click", async () => {
+      if (!ed || !ta) return;
+      const val = ta.value;
+      const st = $("#ctKakaoStatus");
+      ed.data.kakaoTemplate = val.trim() ? val : "";
+      ed.data.updatedAt = new Date().toISOString();
+      save.disabled = true; save.textContent = "저장 중…";
+      const ok = await saveContract(true);
+      save.disabled = false; save.textContent = "문구 저장";
+      if (ok) {
+        rememberKakaoTpl(val);
+        if (st) { st.textContent = "저장했습니다 · 새 계약의 기본 문구로도 기억됩니다"; st.className = "ct-kk-status"; }
+        toastMsg("카톡 안내 문구를 저장했습니다");
+      } else if (st) {
+        st.textContent = "저장하지 못했습니다"; st.className = "ct-kk-status err";
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !modal.hidden) closeKakaoModal();
+    });
   }
 
   function lockOut() {
@@ -9465,12 +9650,7 @@ document.addEventListener("DOMContentLoaded", init);
       if (!ed.orig) { const ok = await saveContract(true); if (!ok) return; }
       window.open(shareUrlOf(ed.id), "_blank");
     });
-    $("#ctKakao").addEventListener("click", async () => {
-      if (!ed) return;
-      if (!ed.orig) { const ok = await saveContract(true); if (!ok) return; }
-      try { await copyText(kakaoText()); toastMsg("카톡 안내 문구를 복사했습니다"); }
-      catch (e) { window.prompt("아래 문구를 복사하세요", kakaoText()); }
-    });
+    $("#ctKakao").addEventListener("click", () => openKakaoModal());
     $("#ctChangePin").addEventListener("click", async () => {
       const a = window.prompt("새 관리자 PIN (6자 이상)");
       if (!a) return;
@@ -9488,6 +9668,7 @@ document.addEventListener("DOMContentLoaded", init);
 
     // 대표 이벤트 위임
     bindTemplateUI();
+    bindKakaoUI();
     $("#ctList").addEventListener("click", async e => {
       const row = e.target.closest(".ct-row"); if (!row) return;
       const actEl = e.target.closest("[data-act]");
