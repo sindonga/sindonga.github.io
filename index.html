@@ -1180,6 +1180,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
   #view-imjang .ij-ch{display:flex; align-items:center; gap:6px; padding:7px 9px; background:var(--ij-soft); border-bottom:1px solid #E8EDF4; flex-wrap:wrap}
   #view-imjang .ij-no{width:23px; height:23px; border-radius:50%; background:var(--ij-navy); color:#fff; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; flex:none}
   #view-imjang .ij-time{font-size:12.5px; font-weight:900; color:#B45309; background:#FEF3C7; border-radius:7px; padding:2px 8px; font-variant-numeric:tabular-nums}
+  #view-imjang .ij-ref{font-size:11px; font-weight:800; color:#64748B; background:#E7EDF6; border-radius:6px; padding:2px 7px; white-space:nowrap}
   #view-imjang .ij-ch .sp{flex:1}
   #view-imjang .ij-mini{border:0; background:transparent; color:#64748B; font-size:12px; font-weight:900; padding:6px 6px; border-radius:7px; cursor:pointer; line-height:1}
   #view-imjang .ij-mini:hover{background:#E7EDF6; color:#1F3A5F}
@@ -12236,6 +12237,7 @@ document.addEventListener("DOMContentLoaded", init);
       '<div class="ij-ch">' +
         '<span class="ij-no">' + (i + 1) + '</span>' +
         (c.time ? '<span class="ij-time">' + esc(c.time) + '</span>' : "") +
+        (c.no ? '<span class="ij-ref">매물 ' + esc(c.no) + '</span>' : "") +
         '<span class="sp"></span>' +
         '<button class="ij-mini" type="button" data-act="cardUp" data-id="' + esc(c.id) + '"' + (i === 0 ? " disabled" : "") + ' aria-label="위로">▲</button>' +
         '<button class="ij-mini" type="button" data-act="cardDown" data-id="' + esc(c.id) + '"' + (i === n - 1 ? " disabled" : "") + ' aria-label="아래로">▼</button>' +
