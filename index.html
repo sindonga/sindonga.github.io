@@ -1137,6 +1137,126 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 .ct-feechip .am{margin-left:auto; font-weight:800; color:#0F172A; white-space:nowrap; font-variant-numeric:tabular-nums}
 .ct-feechip button{flex:none; border:0; background:#FEE2E2; color:#B91C1C; border-radius:7px; padding:4px 8px; font-size:11.5px; font-weight:800; cursor:pointer}
 
+  /* ============================ 🚗 임장안내 ============================ */
+  #view-imjang{--ij-navy:#1F3A5F; --ij-line:#DCE3EC; --ij-soft:#F5F8FC}
+  #view-imjang .ij-wrap{max-width:560px; margin:0 auto; padding:18px 16px 92px}
+  #view-imjang .ij-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+  #view-imjang .ij-top h1{font-size:19px; margin:0; color:var(--ij-navy); letter-spacing:-.4px}
+  #view-imjang .ij-top .sp{flex:1}
+  #view-imjang .ij-save{font-size:11.5px; font-weight:800; color:#64748B; background:#EEF2F7; border-radius:999px; padding:4px 10px; white-space:nowrap}
+  #view-imjang .ij-save.on{color:#166534; background:#DCFCE7}
+  #view-imjang .ij-save.err{color:#B42318; background:#FEE4E2}
+  #view-imjang .ij-btn{border:1px solid var(--ij-line); background:#fff; border-radius:9px; padding:8px 11px; font-size:12.5px; font-weight:800; color:#334155; cursor:pointer; white-space:nowrap}
+  #view-imjang .ij-btn:hover{border-color:#BFD5FE; background:#F7FAFF}
+  #view-imjang .ij-btn:active{transform:translateY(1px)}
+  #view-imjang .ij-btn.pri{background:var(--ij-navy); border-color:var(--ij-navy); color:#fff}
+  #view-imjang .ij-btn.pri:hover{background:#16304F}
+  #view-imjang .ij-btn.warn{color:#B42318; border-color:#F3C3BE}
+  #view-imjang .ij-btn.warn:hover{background:#FEF3F2; border-color:#F09A93}
+  #view-imjang .ij-tours{display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:2px 2px 6px; margin-bottom:6px}
+  #view-imjang .ij-chip{flex:0 0 auto; text-align:left; border:1px solid var(--ij-line); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; max-width:230px}
+  #view-imjang .ij-chip.on{border-color:var(--ij-navy); box-shadow:0 0 0 2px rgba(31,58,95,.13); background:#FBFDFF}
+  #view-imjang .ij-chip b{display:block; font-size:11.5px; font-weight:900; color:var(--ij-navy); font-variant-numeric:tabular-nums; white-space:nowrap}
+  #view-imjang .ij-chip span{display:block; font-size:12.5px; font-weight:800; color:#0F172A; max-width:186px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px}
+  #view-imjang .ij-chip em{font-style:normal; font-size:11px; font-weight:900; color:#475569; background:#EEF2F7; border-radius:999px; padding:1px 7px; margin-left:5px}
+  #view-imjang .ij-chip.done span{color:#94A3B8; text-decoration:line-through}
+  #view-imjang .ij-chip.done em{background:#F1F5F9; color:#94A3B8}
+  #view-imjang .ij-tour{background:#fff; border:1px solid var(--ij-line); border-radius:14px; box-shadow:var(--shadow); padding:13px 14px; margin-bottom:12px}
+  #view-imjang .ij-tour-h{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  #view-imjang .ij-tour-h .ij-tdate{font-size:17px; font-weight:900; color:var(--ij-navy); letter-spacing:-.3px; font-variant-numeric:tabular-nums}
+  #view-imjang .ij-tour-h .sp{flex:1}
+  #view-imjang .ij-tstate{font-size:11px; font-weight:900; color:#166534; background:#DCFCE7; border-radius:999px; padding:3px 9px}
+  #view-imjang .ij-tstate.done{color:#92400E; background:#FEF3C7}
+  #view-imjang .ij-tour-rows{display:grid; gap:6px; font-size:13px; color:#334155; margin-top:9px; line-height:1.5}
+  #view-imjang .ij-tour-rows .k{display:inline-block; min-width:62px; color:var(--muted); font-weight:800; font-size:11.5px; vertical-align:top}
+  #view-imjang .ij-tour-rows .v{white-space:pre-wrap; word-break:break-word}
+  #view-imjang .ij-bar{display:flex; gap:8px; margin:0 0 12px}
+  #view-imjang .ij-bar .ij-btn{flex:1; padding:11px; font-size:13px}
+  #view-imjang .ij-listhead{display:flex; align-items:baseline; gap:7px; font-size:12px; color:var(--muted); font-weight:800; margin:0 2px 8px}
+  #view-imjang .ij-listhead b{color:var(--ij-navy); font-size:13.5px}
+  #view-imjang .ij-list{display:flex; flex-direction:column; gap:12px}
+  #view-imjang .ij-card{background:#fff; border:1px solid var(--ij-line); border-radius:14px; box-shadow:0 1px 2px rgba(16,24,40,.05); overflow:hidden}
+  #view-imjang .ij-card.visited{opacity:.66}
+  #view-imjang .ij-ch{display:flex; align-items:center; gap:6px; padding:7px 9px; background:var(--ij-soft); border-bottom:1px solid #E8EDF4; flex-wrap:wrap}
+  #view-imjang .ij-no{width:23px; height:23px; border-radius:50%; background:var(--ij-navy); color:#fff; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; flex:none}
+  #view-imjang .ij-time{font-size:12.5px; font-weight:900; color:#B45309; background:#FEF3C7; border-radius:7px; padding:2px 8px; font-variant-numeric:tabular-nums}
+  #view-imjang .ij-ch .sp{flex:1}
+  #view-imjang .ij-mini{border:0; background:transparent; color:#64748B; font-size:12px; font-weight:900; padding:6px 6px; border-radius:7px; cursor:pointer; line-height:1}
+  #view-imjang .ij-mini:hover{background:#E7EDF6; color:#1F3A5F}
+  #view-imjang .ij-mini:disabled{opacity:.25; cursor:default; background:transparent}
+  #view-imjang .ij-mini.del:hover{background:#FEE4E2; color:#B42318}
+  #view-imjang .ij-cb{padding:12px 13px 13px}
+  #view-imjang .ij-apt{font-size:17.5px; font-weight:900; color:#0F172A; margin:0 0 1px; letter-spacing:-.4px; line-height:1.32}
+  #view-imjang .ij-dong{font-size:13.5px; font-weight:800; color:#475569; margin-left:5px}
+  #view-imjang .ij-price{display:flex; align-items:center; gap:7px; font-size:16.5px; font-weight:900; color:#1E3A8A; margin:5px 0 6px; letter-spacing:-.3px; font-variant-numeric:tabular-nums}
+  #view-imjang .ij-deal{font-size:11px; font-weight:900; color:#fff; background:#2563EB; border-radius:6px; padding:2px 7px; letter-spacing:0}
+  #view-imjang .ij-deal.jeonse{background:#0E7490}
+  #view-imjang .ij-deal.wolse{background:#7C3AED}
+  #view-imjang .ij-deal.etc{background:#64748B}
+  #view-imjang .ij-meta{font-size:12.5px; color:#475569; line-height:1.55; word-break:break-word}
+  #view-imjang .ij-feat{font-size:12.5px; color:#0F172A; font-weight:700; margin-top:3px; word-break:break-word}
+  #view-imjang .ij-call{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:11px; background:#0F766E; color:#fff; text-decoration:none; border-radius:11px; padding:12px 10px; font-size:15px; font-weight:900; letter-spacing:-.2px; box-shadow:0 2px 8px rgba(15,118,110,.22)}
+  #view-imjang .ij-call:active{background:#115E59}
+  #view-imjang .ij-call .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:58%}
+  #view-imjang .ij-call .tel{font-variant-numeric:tabular-nums; white-space:nowrap}
+  #view-imjang .ij-nocall{margin-top:10px; font-size:12px; color:#7C8798; background:#F8FAFC; border:1px dashed #D7DFE9; border-radius:10px; padding:9px; text-align:center; font-weight:800}
+  #view-imjang .ij-checks{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
+  #view-imjang .ij-ck{border:1px solid #D9E1EB; background:#fff; border-radius:999px; padding:6px 11px; font-size:12px; font-weight:800; color:#475569; cursor:pointer}
+  #view-imjang .ij-ck.on{background:#DCFCE7; border-color:#86EFAC; color:#166534}
+  #view-imjang .ij-memo{margin-top:9px; font-size:12.5px; color:#334155; background:#FFFBEB; border:1px solid #FDE68A; border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-word; line-height:1.55}
+  #view-imjang .ij-memo.empty{display:none}
+  #view-imjang .ij-empty{background:#fff; border:1px dashed #D7DFE9; border-radius:14px; padding:26px 18px; text-align:center; color:#7C8798; font-size:13px; line-height:1.7}
+  #view-imjang .ij-empty b{color:#1F3A5F}
+  /* --- 임장안내 모달 --- */
+  #view-imjang .ij-modal{position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center; padding:14px; background:rgba(15,23,42,.46)}
+  #view-imjang .ij-modal[hidden]{display:none}
+  #view-imjang .ij-mbox{background:#fff; border-radius:16px; width:100%; max-width:470px; min-width:0; max-height:92vh; display:flex; flex-direction:column; box-shadow:0 24px 60px rgba(15,23,42,.34)}
+  #view-imjang .ij-mh{padding:13px 16px; border-bottom:1px solid var(--ij-line); display:flex; align-items:center; gap:8px}
+  #view-imjang .ij-mh h3{margin:0; font-size:15px; color:var(--ij-navy)}
+  #view-imjang .ij-mh .sp{flex:1}
+  #view-imjang .ij-mb{padding:14px 16px; overflow-y:auto; min-width:0; display:grid; gap:10px; -webkit-overflow-scrolling:touch}
+  #view-imjang .ij-mf{padding:11px 16px; border-top:1px solid var(--ij-line); display:flex; gap:8px; justify-content:flex-end; background:#FBFCFE; border-radius:0 0 16px 16px; flex-wrap:wrap}
+  #view-imjang .ij-f{display:grid; gap:4px; min-width:0}
+  #view-imjang .ij-f > label{font-size:11.5px; font-weight:800; color:#64748B}
+  #view-imjang .ij-f > label .req{color:#B42318}
+  #view-imjang .ij-f input,#view-imjang .ij-f select,#view-imjang .ij-f textarea{border:1px solid var(--ij-line); border-radius:9px; padding:9px 10px; font-size:13.5px; background:#fff; width:100%; min-width:0}
+  #view-imjang .ij-f input:focus,#view-imjang .ij-f select:focus,#view-imjang .ij-f textarea:focus{outline:none; border-color:#93B4F8; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  #view-imjang .ij-f textarea{min-height:62px; resize:vertical; line-height:1.5}
+  #view-imjang .ij-2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  #view-imjang .ij-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px}
+  #view-imjang .ij-chk{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; color:#334155; background:#F8FAFC; border:1px solid var(--ij-line); border-radius:9px; padding:9px 10px; cursor:pointer}
+  #view-imjang .ij-chk input{width:16px; height:16px; margin:0; accent-color:#1F3A5F}
+  #view-imjang .ij-msg{font-size:12px; font-weight:800; color:#B42318; min-height:15px}
+  #view-imjang .ij-hint{font-size:11.5px; color:#7C8798; line-height:1.55; margin:0 2px}
+  #view-imjang .ij-imp-tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); font-weight:800}
+  #view-imjang .ij-imp{display:flex; flex-direction:column; gap:8px; min-width:0}
+  #view-imjang .ij-imp-row{display:flex; gap:9px; align-items:flex-start; border:1px solid var(--ij-line); border-radius:11px; padding:9px 10px; cursor:pointer; background:#fff; min-width:0; overflow:hidden}
+  #view-imjang .ij-imp-row.on{border-color:#93B4F8; background:#F7FAFF}
+  #view-imjang .ij-imp-row input{width:17px; height:17px; margin:2px 0 0; flex:none; accent-color:#1F3A5F}
+  #view-imjang .ij-imp-row .b{min-width:0; flex:1 1 0; overflow:hidden}
+  #view-imjang .ij-imp-row b{display:block; font-size:13px; color:#0F172A; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  #view-imjang .ij-imp-row .s{display:block; font-size:11.5px; color:#64748B; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  #view-imjang .ij-imp-row .p{font-size:12px; font-weight:900; color:#1E3A8A; white-space:nowrap; font-variant-numeric:tabular-nums; flex:none; max-width:40%; overflow:hidden; text-overflow:ellipsis}
+  #view-imjang .ij-imp-row .dup{font-size:10.5px; font-weight:900; color:#92400E; background:#FEF3C7; border-radius:6px; padding:1px 6px; margin-left:4px}
+  #view-imjang .ij-gateline{max-width:420px; margin:0 auto 12px; font-size:12px; color:var(--muted); text-align:center; line-height:1.6}
+  @media (max-width:520px){
+    #view-imjang .ij-wrap{padding:14px 10px 60px}
+    #view-imjang .ij-top h1{font-size:17.5px}
+    #view-imjang .ij-top .sp{flex:1 0 100%; height:0; margin:-3px 0}
+    #view-imjang .ij-top .ij-btn{flex:1 1 0; text-align:center; padding:9px 8px}
+    #view-imjang .ij-apt{font-size:16.5px}
+    #view-imjang .ij-price{font-size:15.5px}
+    #view-imjang .ij-call{font-size:14.5px; padding:12px 8px}
+    #view-imjang .ij-2{grid-template-columns:1fr}
+    #view-imjang .ij-3{grid-template-columns:1fr 1fr}
+    #view-imjang .ij-chip{max-width:200px}
+    #view-imjang .ij-chip span{max-width:158px}
+    #view-imjang .ij-imp-row{display:grid; grid-template-columns:auto 1fr; gap:2px 9px; align-items:start}
+    #view-imjang .ij-imp-row input{grid-row:1 / 3; margin-top:2px}
+    #view-imjang .ij-imp-row .b{grid-column:2}
+    #view-imjang .ij-imp-row .p{grid-column:2; max-width:none; font-size:12.5px}
+  }
+
 </style>
 <script>
 /* 손님 공유 링크(?c=·?id=)로 열리면 관리자 UI 를 첫 페인트 전에 숨깁니다 */
@@ -1159,6 +1279,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       <button class="navbtn" role="tab" data-view="cardmaker" aria-selected="true">📊 실거래가 카드 생성기</button>
       <button class="navbtn" role="tab" data-view="search" aria-selected="false">🔍 실거래 조회</button>
       <button class="navbtn" role="tab" data-view="maemul" aria-selected="false">📋 매물안내표</button>
+      <button class="navbtn" role="tab" data-view="imjang" aria-selected="false">🚗 임장안내</button>
       <button class="navbtn" role="tab" data-view="contract" aria-selected="false">📑 계약진행</button>
       <button class="navbtn" role="tab" data-view="fee" aria-selected="false">🧮 부대비용</button>
       <button class="navbtn" role="tab" data-view="coming" aria-selected="false">➕ 준비 중인 도구<span class="soon">예정</span></button>
@@ -2333,6 +2454,144 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     <div class="mm-hint">금액은 만원 단위 숫자로 입력(예 6000, 매매 85000). 관리비는 21만/없으면 -. <b>구분</b>을 [매매]·[전세]로 고르면 가격 칸이 매매가·전세금으로 바뀝니다. [자동]은 비고의 매매/전세로 판별하고, 비고가 없는데 월세가 0·비어 있으면 전세로 봅니다. 입력 내용은 이 브라우저에 자동 저장됩니다. 오른쪽 <b>부동산·부동산 전화·매물번호</b>는 <b>[🏢 우리용]</b> 양식에서만 카드에 나오고, <b>[👤 손님 안내용]</b>으로 저장·인쇄하면 표시되지 않습니다.</div>
     <div class="mm-hint mm-scroll-note">📱 표와 미리보기는 옆으로 밀어서 볼 수 있습니다.</div>
     <div class="mm-wrap"><div id="mmSheet"></div></div>
+  </div>
+</main>
+
+<main class="view" id="view-imjang">
+  <div class="ij-wrap">
+
+    <!-- 잠금 화면: PIN 통과 전에는 어떤 일정·매물 내용도 그리지 않습니다 -->
+    <div class="ct-gate" id="ijGate">
+      <h2>🔒 임장안내</h2>
+      <p>임장 일정과 매물 카드를 PC·휴대폰 어디서든 같은 내용으로 봅니다. 관리자 PIN을 넣어 주세요.</p>
+      <input type="password" id="ijPin" placeholder="관리자 PIN" autocomplete="current-password" inputmode="text">
+      <label class="ct-chk"><input type="checkbox" id="ijPinSave" checked> 이 기기에 기억하기 (다음부터 자동 열림)</label>
+      <button class="ct-btn pri" id="ijUnlock" type="button" style="width:100%; padding:11px">열기</button>
+      <div class="ct-msg" id="ijGateMsg"></div>
+      <p class="ct-small">PIN은 계약진행(?tab=contract)·부대비용과 같습니다. 이 기기 브라우저에만 저장되고, 서버에는 암호화된 해시만 있습니다.</p>
+    </div>
+
+    <div class="ct-gate" id="ijBoot" hidden>
+      <h2>여는 중…</h2>
+      <p>저장된 PIN으로 임장안내를 여는 중입니다.</p>
+    </div>
+
+    <!-- 잠금 해제 후에만 보이는 본문 -->
+    <div id="ijPanel" hidden>
+      <div class="ij-top">
+        <h1>🚗 임장안내</h1>
+        <span class="ij-save" id="ijSaveState">—</span>
+        <span class="sp"></span>
+        <button class="ij-btn pri" id="ijNewTour" type="button">＋ 일정</button>
+        <button class="ij-btn" id="ijReload" type="button" title="서버에서 다시 불러옵니다">↻</button>
+        <button class="ij-btn" id="ijLock" type="button" title="다시 잠급니다">🔒 잠금</button>
+      </div>
+
+      <div class="ij-tours" id="ijTours"></div>
+      <div id="ijTourInfo"></div>
+
+      <div class="ij-bar">
+        <button class="ij-btn pri" id="ijAddCard" type="button">＋ 매물 카드</button>
+        <button class="ij-btn" id="ijImport" type="button">📋 매물안내표에서 가져오기</button>
+      </div>
+
+      <div class="ij-listhead" id="ijListHead"></div>
+      <div class="ij-list" id="ijList"></div>
+    </div>
+
+    <!-- 일정 추가·수정 -->
+    <div class="ij-modal" id="ijTourModal" hidden>
+      <div class="ij-mbox" role="dialog" aria-modal="true" aria-labelledby="ijTourTitle">
+        <div class="ij-mh">
+          <h3 id="ijTourTitle">임장 일정</h3><span class="sp"></span>
+          <button class="ij-mini" type="button" data-close="ijTourModal" aria-label="닫기">✕</button>
+        </div>
+        <div class="ij-mb">
+          <div class="ij-f"><label for="ijtTitle">제목 / 손님명 <span class="req">*</span></label><input id="ijtTitle" placeholder="예: 홍길동님 목련·관악 임장" maxlength="60"></div>
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijtDate">날짜</label><input type="date" id="ijtDate"></div>
+            <div class="ij-f"><label for="ijtTime">시간</label><input type="time" id="ijtTime"></div>
+          </div>
+          <div class="ij-f"><label for="ijtMeet">만나는 곳 (집결지)</label><input id="ijtMeet" placeholder="예: 목련8단지 정문 / 사무소" maxlength="80"></div>
+          <div class="ij-f"><label for="ijtMemo">일정 메모</label><textarea id="ijtMemo" placeholder="예: 손님 차량 있음 · 3곳 예정" maxlength="600"></textarea></div>
+          <div class="ij-msg" id="ijtMsg"></div>
+        </div>
+        <div class="ij-mf">
+          <button class="ij-btn" type="button" data-close="ijTourModal">취소</button>
+          <button class="ij-btn pri" id="ijtSave" type="button">저장</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 매물 카드 추가·수정 -->
+    <div class="ij-modal" id="ijCardModal" hidden>
+      <div class="ij-mbox" role="dialog" aria-modal="true" aria-labelledby="ijCardTitle">
+        <div class="ij-mh">
+          <h3 id="ijCardTitle">매물 카드</h3><span class="sp"></span>
+          <button class="ij-mini" type="button" data-close="ijCardModal" aria-label="닫기">✕</button>
+        </div>
+        <div class="ij-mb">
+          <div class="ij-2">
+            <div class="ij-f" style="grid-column:1/-1"><label for="ijcApt">단지명 <span class="req">*</span></label><input id="ijcApt" placeholder="예: 관악(성원)" maxlength="60"></div>
+          </div>
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijcDong">동 / 호수</label><input id="ijcDong" placeholder="예: 307동 1201호" maxlength="60"></div>
+            <div class="ij-f"><label for="ijcTime">방문 예정 시간</label><input type="time" id="ijcTime"></div>
+          </div>
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijcDeal">거래구분</label><select id="ijcDeal"><option value="">선택</option><option>매매</option><option>전세</option><option>월세</option><option>기타</option></select></div>
+            <div class="ij-f"><label for="ijcPrice">금액</label><input id="ijcPrice" placeholder="예: 4억 5,000 / 보증금 6,000·월 130" maxlength="60"></div>
+          </div>
+          <div class="ij-3">
+            <div class="ij-f"><label for="ijcArea">면적</label><input id="ijcArea" placeholder="32평(84㎡)" maxlength="40"></div>
+            <div class="ij-f"><label for="ijcFloor">층</label><input id="ijcFloor" placeholder="중층" maxlength="40"></div>
+            <div class="ij-f"><label for="ijcFacing">향</label><input id="ijcFacing" placeholder="남향" maxlength="30"></div>
+          </div>
+          <div class="ij-f"><label for="ijcFeature">구조 · 특징</label><input id="ijcFeature" placeholder="예: 방3·욕실1 · 올수리" maxlength="120"></div>
+          <div class="ij-f" style="border-top:1px dashed var(--ij-line); padding-top:10px"><label>타 부동산 (전화 버튼)</label></div>
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijcOffice">부동산명</label><input id="ijcOffice" placeholder="예: 성원공인중개사사무소" maxlength="60"></div>
+            <div class="ij-f"><label for="ijcTel">연락처</label><input id="ijcTel" type="tel" placeholder="031-387-7889" maxlength="30" inputmode="tel"></div>
+          </div>
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijcNo">매물번호 (선택)</label><input id="ijcNo" placeholder="예: 1234" maxlength="30"></div>
+          </div>
+          <label class="ij-chk" for="ijcOur"><input type="checkbox" id="ijcOur"> 🏢 우리 매물 (전화 버튼 숨김)</label>
+          <div class="ij-f"><label for="ijcChecks">현장 체크 항목 (쉼표로 구분)</label><input id="ijcChecks" placeholder="공동현관 비번, 주차, 세입자 거주, 특이사항" maxlength="200"></div>
+          <div class="ij-f"><label for="ijcMemo">현장 메모</label><textarea id="ijcMemo" placeholder="예: 공동현관 1234# · 지하주차 2대 · 세입자 오후 3시 이후" maxlength="600"></textarea></div>
+          <div class="ij-msg" id="ijcMsg"></div>
+        </div>
+        <div class="ij-mf">
+          <button class="ij-btn" type="button" data-close="ijCardModal">취소</button>
+          <button class="ij-btn pri" id="ijcSave" type="button">저장</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 매물안내표에서 가져오기 -->
+    <div class="ij-modal" id="ijImportModal" hidden>
+      <div class="ij-mbox" role="dialog" aria-modal="true" aria-labelledby="ijImportTitle">
+        <div class="ij-mh">
+          <h3 id="ijImportTitle">📋 매물안내표에서 가져오기</h3><span class="sp"></span>
+          <button class="ij-mini" type="button" data-close="ijImportModal" aria-label="닫기">✕</button>
+        </div>
+        <div class="ij-mb">
+          <div class="ij-imp-tools">
+            <span id="ijImpCount">0건</span>
+            <span class="sp" style="flex:1"></span>
+            <button class="ij-btn" type="button" id="ijImpAll">전체 선택</button>
+          </div>
+          <div class="ij-imp" id="ijImpList"></div>
+          <div class="ij-msg" id="ijImpMsg"></div>
+          <p class="ij-hint">현재 브라우저에 저장된 📋 매물안내표 내용을 그대로 가져옵니다. 단지·동/층·가격·부동산·전화·매물번호가 카드로 들어갑니다.</p>
+        </div>
+        <div class="ij-mf">
+          <button class="ij-btn" type="button" data-close="ijImportModal">취소</button>
+          <button class="ij-btn pri" id="ijImpAdd" type="button">선택한 매물 넣기</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </main>
 
@@ -7944,6 +8203,7 @@ function switchView(name) {
     else aOnShow();
   }
   document.body.classList.toggle("mm-on", name === "maemul");
+  if (name === "imjang" && window.__ij) { try { window.__ij.onEnter(); } catch (e) { console.error(e); } }
   if (name === "contract" && window.__ct) { try { window.__ct.onEnter(); } catch (e) { console.error(e); } }
   if (name === "fee" && window.__fee) { try { window.__fee.onEnter(); } catch (e) { console.error(e); } }
   if (name === "maemul" && window.__mm) window.__mm.render();
@@ -7953,7 +8213,7 @@ function switchView(name) {
 /* ============================ 전용 주소 라우팅 (?tab= · #) ============================
    ?tab=card | asil | molit | maemul  (또는 #card | #asil | #molit | #maemul) 로 바로 진입합니다.
    탭·조회 방식을 직접 바꾸면 주소를 replaceState 로 맞춰 북마크·공유가 되게 합니다. */
-const ROUTE_TABS = ["card", "asil", "molit", "maemul", "contract", "fee"];
+const ROUTE_TABS = ["card", "asil", "molit", "maemul", "imjang", "contract", "fee"];
 let routeReady = false;   // 첫 진입(주소 해석) 중에는 주소를 건드리지 않습니다
 
 function readRouteTab() {
@@ -7976,6 +8236,7 @@ function currentRouteTab() {
   if (!v) return "";
   if (v.id === "view-cardmaker") return "card";
   if (v.id === "view-maemul") return "maemul";
+  if (v.id === "view-imjang") return "imjang";
   if (v.id === "view-contract") return "contract";
   if (v.id === "view-fee") return "fee";
   if (v.id !== "view-search") return "";   // 준비 중 화면은 주소를 바꾸지 않습니다
@@ -8002,6 +8263,8 @@ function applyRoute(tab) {
     switchView("search");
   } else if (tab === "maemul") {
     switchView("maemul");
+  } else if (tab === "imjang") {
+    switchView("imjang");
   } else if (tab === "contract") {
     switchView("contract");
   } else if (tab === "fee") {
@@ -11612,6 +11875,719 @@ document.addEventListener("DOMContentLoaded", init);
   else boot();
 })();
 
+</script>
+<script>
+/* ============================ 🚗 임장안내 (Supabase 개인 DB) ============================
+   - 저장소: 계약진행과 같은 Supabase contract_shares 의 예약 행 1개(신규 테이블·SQL 변경 없음)
+       id   = '__TPL:imjang:v1:data__'   (':' 포함 → 손님 공유 주소(?c=)와 겹치지 않고
+                                          계약 목록·건수·손님 화면·부대비용에서 '__TPL:' 로 걸러짐)
+       data = { __imjang:true, v:1, updatedAt, activeId, tours:[ { ... , cards:[ ... ] } ] }
+   - 잠금: 계약진행·부대비용과 같은 관리자 PIN(contract_admin RPC).
+     PIN 통과 전에는 서버 값도, 이 기기 localStorage 캐시도 화면에 그리지 않습니다(잠금 화면만).
+   - 이 기기 localStorage('shindonga.imjang.v1')는 오프라인 보조 캐시로만 쓰고,
+     저장·불러오기의 기준은 항상 서버입니다.
+   - 기존 탭과 섞이지 않도록 id는 ij*, 클래스는 .ij-*, 함수는 이 IIFE 안에만 둡니다.
+   ====================================================================================== */
+(function () {
+  "use strict";
+  const SB_URL = "https://rwpcljwjppygavcinwtc.supabase.co";
+  const SB_KEY = "sb_publishable_ptuVWD-SgGj_fZUrXcRkWA_nbdQl4Vy";
+  const PIN_STORE = "shindonga.contract.pin.v1";   // 계약진행·부대비용과 같은 PIN 캐시
+  const DATA_ID = "__TPL:imjang:v1:data__";
+  const LS_KEY = "shindonga.imjang.v1";
+  const MM_KEY = "sindonga.maemul.v1";
+  const OUR_OFFICE = { name: "신동아공인중개사사무소", tel: "031-388-7788" };
+  const DEF_CHECKS = ["공동현관 비번", "주차", "세입자 거주", "특이사항"];
+  const WD = ["일", "월", "화", "수", "목", "금", "토"];
+  const IDLE_MS = 60 * 60 * 1000;   // 1시간 동안 아무 것도 안 하면 다시 잠금
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function txt(v, n) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n || 120); }
+  function toastMsg(m) { if (typeof window.toast === "function") window.toast(m); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function newId(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function todayStr() { const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function hhmm(d) { const x = d || new Date(); return pad2(x.getHours()) + ":" + pad2(x.getMinutes()); }
+  function dateLabel(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return "";
+    const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (isNaN(dt.getTime())) return "";
+    return pad2(+m[2]) + "/" + pad2(+m[3]) + "(" + WD[dt.getDay()] + ")";
+  }
+  function num(v) {
+    const t = String(v == null ? "" : v).replace(/[,\s]/g, "");
+    if (!/^\d+(\.\d+)?$/.test(t)) return null;
+    return Number(t);
+  }
+  function comma(n) { return Number(n).toLocaleString("ko-KR"); }
+  function eok(n) {
+    const v = Math.round(Number(n));
+    if (!isFinite(v) || v <= 0) return "";
+    const e = Math.floor(v / 10000), rest = v % 10000;
+    return e ? e + "억" + (rest ? " " + rest.toLocaleString("ko-KR") : "") : v.toLocaleString("ko-KR");
+  }
+  function telHref(s) {
+    let d = String(s || "").replace(/[^0-9+]/g, "");
+    if (d.indexOf("+") > 0) d = d.replace(/\+/g, "");
+    return /^\+?\d{7,15}$/.test(d) ? "tel:" + d : "";
+  }
+
+  /* ---------- 서버 ---------- */
+  async function rpc(fn, body, keepalive) {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body || {}),
+      keepalive: !!keepalive
+    });
+    const t = await r.text();
+    let j = null;
+    try { j = t ? JSON.parse(t) : null; } catch (e) { /* noop */ }
+    if (!r.ok) {
+      const msg = (j && (j.message || j.hint || j.error)) || ("HTTP " + r.status);
+      throw new Error(msg);
+    }
+    return j;
+  }
+
+  /* ---------- 상태 ---------- */
+  let pin = "";
+  let unlocked = false;
+  let state = { activeId: "", tours: [] };
+  let bound = false;
+  let saving = false, queued = false, saveErr = false;
+  let tourEditId = "";
+  let cardEditId = "";
+  let importRows = [], importSel = new Set();
+  let lastLoadAt = 0;
+  let idleTimer = null;
+
+  /* ---------- 값 정리 ---------- */
+  function normChecks(c) {
+    const labels = (Array.isArray(c.checkLabels) ? c.checkLabels : DEF_CHECKS)
+      .map(x => txt(x, 40)).filter(Boolean).slice(0, 8);
+    const src = (c.checks && typeof c.checks === "object") ? c.checks : {};
+    const out = {};
+    (labels.length ? labels : DEF_CHECKS.slice()).forEach(l => { if (src[l] === true) out[l] = true; });
+    return { checkLabels: labels.length ? labels : DEF_CHECKS.slice(), checks: out };
+  }
+  function normCard(c) {
+    const o = (c && typeof c === "object") ? c : {};
+    const ck = normChecks(o);
+    const deal = ["매매", "전세", "월세", "기타"].indexOf(o.deal) >= 0 ? o.deal : "";
+    return {
+      id: txt(o.id, 40) || newId("ic"),
+      time: /^\d{1,2}:\d{2}$/.test(String(o.time || "")) ? String(o.time) : "",
+      apt: txt(o.apt, 60), dong: txt(o.dong, 60), deal: deal, price: txt(o.price, 60),
+      area: txt(o.area, 40), floor: txt(o.floor, 40), facing: txt(o.facing, 30), feature: txt(o.feature, 120),
+      office: txt(o.office, 60), tel: txt(o.tel, 30), no: txt(o.no, 30), our: !!o.our,
+      memo: String(o.memo == null ? "" : o.memo).slice(0, 600),
+      checkLabels: ck.checkLabels, checks: ck.checks
+    };
+  }
+  function normTour(t) {
+    const o = (t && typeof t === "object") ? t : {};
+    return {
+      id: txt(o.id, 40) || newId("it"),
+      title: txt(o.title, 60) || "임장",
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(o.date || "")) ? String(o.date) : "",
+      time: /^\d{1,2}:\d{2}$/.test(String(o.time || "")) ? String(o.time) : "",
+      meet: txt(o.meet, 80), memo: String(o.memo == null ? "" : o.memo).slice(0, 600),
+      done: !!o.done,
+      cards: (Array.isArray(o.cards) ? o.cards : []).slice(0, 200).map(normCard)
+    };
+  }
+  function normState(d) {
+    const o = (d && typeof d === "object") ? d : {};
+    const tours = (Array.isArray(o.tours) ? o.tours : []).slice(0, 60).map(normTour);
+    let activeId = txt(o.activeId, 40);
+    if (!tours.some(t => t.id === activeId)) activeId = tours.length ? tours[0].id : "";
+    return { activeId: activeId, tours: tours };
+  }
+
+  /* ---------- 이 기기 캐시 (오프라인 보조) ---------- */
+  function writeLocal() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify({ updatedAt: new Date().toISOString(), activeId: state.activeId, tours: state.tours })); }
+    catch (e) { /* noop */ }
+  }
+  function readLocal() {
+    try {
+      const j = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if (j && Array.isArray(j.tours)) return normState(j);
+    } catch (e) { /* noop */ }
+    return null;
+  }
+
+  /* ---------- 저장 상태 표시 ---------- */
+  function setSave(m, cls) {
+    const el = $("#ijSaveState");
+    if (!el) return;
+    el.textContent = m;
+    el.className = "ij-save" + (cls ? " " + cls : "");
+  }
+
+  /* ---------- 잠금 ---------- */
+  function scrub() {
+    ["#ijTours", "#ijTourInfo", "#ijList", "#ijListHead"].forEach(sel => { const el = $(sel); if (el) el.innerHTML = ""; });
+    $$(".ij-modal", $("#view-imjang")).forEach(m => { m.hidden = true; });
+    state = { activeId: "", tours: [] };
+    importRows = []; importSel = new Set();
+  }
+  function lockNow(msg) {
+    unlocked = false; pin = "";
+    try { localStorage.removeItem(PIN_STORE); } catch (e) { /* noop */ }
+    scrub();
+    const panel = $("#ijPanel"), gate = $("#ijGate"), boot = $("#ijBoot");
+    if (panel) panel.hidden = true;
+    if (boot) boot.hidden = true;
+    if (gate) gate.hidden = false;
+    const i = $("#ijPin"); if (i) i.value = "";
+    const m = $("#ijGateMsg"); if (m) m.textContent = msg || "";
+    setSave("—", "");
+    resetIdle();
+  }
+  function authFail(err) {
+    const code = String((err && err.message) || err || "");
+    if (code === "bad_pin") { lockNow("PIN이 바뀌었거나 세션이 만료되었습니다. 다시 넣어 주세요."); return true; }
+    return false;
+  }
+  function showGate(focus) {
+    const gate = $("#ijGate"), panel = $("#ijPanel");
+    if (panel) panel.hidden = true;
+    if (gate) gate.hidden = false;
+    if (focus) { const i = $("#ijPin"); if (i) setTimeout(() => { try { i.focus(); } catch (e) {} }, 40); }
+  }
+
+  /* ---------- 열기 / PIN ---------- */
+  async function submitPin() {
+    const i = $("#ijPin"), msg = $("#ijGateMsg");
+    const v = String((i && i.value) || "").trim();
+    if (!v) { if (msg) msg.textContent = "PIN을 넣어 주세요."; if (i) i.focus(); return; }
+    pin = v;
+    const btn = $("#ijUnlock");
+    if (btn) { btn.disabled = true; btn.textContent = "여는 중…"; }
+    const ok = await tryUnlock(false);
+    if (btn) { btn.disabled = false; btn.textContent = "열기"; }
+    if (ok && i) i.value = "";
+  }
+  async function tryUnlock(silent) {
+    const msg = $("#ijGateMsg");
+    try {
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      unlocked = true;
+      const save = $("#ijPinSave");
+      try { if (save && save.checked) localStorage.setItem(PIN_STORE, pin); else localStorage.removeItem(PIN_STORE); } catch (e) { /* noop */ }
+      const gate = $("#ijGate"), panel = $("#ijPanel"), boot = $("#ijBoot");
+      if (gate) gate.hidden = true;
+      if (boot) boot.hidden = true;
+      if (panel) panel.hidden = false;
+      if (msg) msg.textContent = "";
+      bind();
+      await loadData();
+      resetIdle();
+      return true;
+    } catch (e) {
+      unlocked = false;
+      const code = String((e && e.message) || "");
+      if (silent) return false;
+      if (msg) {
+        if (code === "bad_pin") msg.textContent = "PIN이 맞지 않습니다. 다시 확인해 주세요.";
+        else if (code === "locked") msg.textContent = "시도가 너무 많아 잠시 잠겼습니다. 10분 뒤에 다시 시도해 주세요.";
+        else if (code === "no_pin") msg.textContent = "아직 관리자 PIN이 설정되지 않았습니다.";
+        else msg.textContent = "연결하지 못했습니다: " + code;
+      }
+      return false;
+    }
+  }
+  async function loadData(quiet) {
+    if (!unlocked) return;
+    if (!quiet) setSave("불러오는 중…", "");
+    try {
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "get", p_payload: { id: DATA_ID } });
+      if (res && res.ok && res.data && res.data.__imjang) {
+        state = normState(res.data);
+        writeLocal();
+        lastLoadAt = Date.now();
+        saveErr = false;
+        setSave("서버에서 불러옴 " + hhmm(new Date(res.updated_at || Date.now())), "");
+      } else if (res && res.ok === false && res.error === "not_found") {
+        state = { activeId: "", tours: [] };
+        lastLoadAt = Date.now();
+        saveErr = false;
+        setSave("새로 시작", "");
+      } else {
+        throw new Error((res && res.error) || "fail");
+      }
+    } catch (e) {
+      if (authFail(e)) return;
+      const local = readLocal();
+      if (local) { state = local; setSave("서버 연결 실패 · 이 기기 저장본", "err"); }
+      else { state = { activeId: "", tours: [] }; setSave("서버 연결 실패", "err"); }
+    }
+    renderAll();
+  }
+
+  /* ---------- 저장 (서버가 기준) ---------- */
+  function persist() {
+    if (!unlocked) return;
+    writeLocal();
+    if (saving) { queued = true; return; }
+    saving = true; queued = false;
+    setSave("저장 중…", "");
+    const payload = {
+      __imjang: true, v: 1, updatedAt: new Date().toISOString(),
+      activeId: state.activeId, tours: state.tours
+    };
+    rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: DATA_ID, data: payload } }, true)
+      .then(res => {
+        if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+        setSave("저장됨 " + hhmm(), "on");
+        saveErr = false;
+      })
+      .catch(err => {
+        if (authFail(err)) return;
+        setSave("저장 실패 · 이 기기에만", "err");
+        saveErr = true;
+      })
+      .finally(() => {
+        saving = false;
+        if (queued) persist();
+      });
+  }
+
+  /* ---------- 1시간 무입력 시 다시 잠금 ---------- */
+  function resetIdle() {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = null;
+    if (!unlocked) return;
+    idleTimer = setTimeout(() => {
+      if (unlocked) lockNow("오래 비워 두어 다시 잠갔습니다. PIN을 넣어 주세요.");
+    }, IDLE_MS);
+  }
+
+  /* ---------- 렌더 ---------- */
+  function activeTour() {
+    if (!state.tours.length) return null;
+    let t = state.tours.find(x => x.id === state.activeId);
+    if (!t) { t = state.tours[0]; state.activeId = t.id; }
+    return t;
+  }
+  function tourCmp(a, b) {
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    const ka = (a.date || "9999-99-99") + " " + (a.time || "99:99");
+    const kb = (b.date || "9999-99-99") + " " + (b.time || "99:99");
+    return ka < kb ? -1 : ka > kb ? 1 : 0;
+  }
+  function renderTours() {
+    const box = $("#ijTours");
+    if (!box) return;
+    const list = state.tours.slice().sort(tourCmp);
+    if (!list.length) { box.innerHTML = ""; box.style.display = "none"; return; }
+    box.style.display = "flex";
+    box.innerHTML = list.map(t => {
+      const n = (t.cards || []).length;
+      return '<button type="button" class="ij-chip' + (t.id === state.activeId ? " on" : "") + (t.done ? " done" : "") + '" data-act="tourPick" data-id="' + esc(t.id) + '">' +
+        '<b>' + esc(dateLabel(t.date) || "날짜 미정") + (t.time ? " " + esc(t.time) : "") + '</b>' +
+        '<span>' + esc(t.title || "임장") + '<em>' + n + '</em></span></button>';
+    }).join("");
+  }
+  function renderTourInfo() {
+    const box = $("#ijTourInfo");
+    if (!box) return;
+    const t = activeTour();
+    if (!t) {
+      box.innerHTML = '<div class="ij-empty">아직 임장 일정이 없습니다.<br><b>＋ 일정</b>을 눌러 날짜·손님을 넣어 주세요.</div>';
+      return;
+    }
+    box.innerHTML = '<div class="ij-tour">' +
+      '<div class="ij-tour-h">' +
+        '<span class="ij-tdate">' + esc(dateLabel(t.date) || "날짜 미정") + (t.time ? " " + esc(t.time) : "") + '</span>' +
+        '<span class="ij-tstate' + (t.done ? " done" : "") + '">' + (t.done ? "임장 완료" : "예정") + '</span>' +
+        '<span class="sp"></span>' +
+        '<button class="ij-mini" type="button" data-act="tourDone" data-id="' + esc(t.id) + '">' + (t.done ? "↩ 완료 취소" : "✅ 완료") + '</button>' +
+        '<button class="ij-mini" type="button" data-act="tourEdit" data-id="' + esc(t.id) + '">✎ 수정</button>' +
+        '<button class="ij-mini del" type="button" data-act="tourDel" data-id="' + esc(t.id) + '">🗑</button>' +
+      '</div>' +
+      '<div class="ij-tour-rows">' +
+        '<div><span class="k">제목</span><span class="v">' + esc(t.title || "임장") + '</span></div>' +
+        (t.meet ? '<div><span class="k">만나는 곳</span><span class="v">' + esc(t.meet) + '</span></div>' : "") +
+        (t.memo ? '<div><span class="k">메모</span><span class="v">' + esc(t.memo) + '</span></div>' : "") +
+      '</div>' +
+    '</div>';
+  }
+  function cardHtml(c, i, n) {
+    const tel = telHref(c.tel);
+    const dealCls = c.deal === "전세" ? " jeonse" : c.deal === "월세" ? " wolse" : c.deal === "매매" ? "" : " etc";
+    const meta = [c.area, c.floor, c.facing].filter(Boolean).join(" · ");
+    const checks = (c.checkLabels && c.checkLabels.length) ? c.checkLabels : DEF_CHECKS;
+    let callBox;
+    if (c.our) callBox = '<div class="ij-nocall">🏢 우리 매물 — 타 부동산 전화 없음</div>';
+    else if (tel) callBox = '<a class="ij-call" href="' + esc(tel) + '"><span class="nm">📞 ' + esc(c.office || "부동산") + '</span><span class="tel">' + esc(c.tel) + '</span></a>';
+    else if (c.tel) callBox = '<div class="ij-nocall">☎ ' + esc(c.tel) + ' — 전화 버튼을 만들 수 없는 번호</div>';
+    else callBox = '<div class="ij-nocall">☎ 연락처 없음 — 부동산 전화를 넣으면 눌러서 바로 통화됩니다</div>';
+    return '<article class="ij-card" data-id="' + esc(c.id) + '">' +
+      '<div class="ij-ch">' +
+        '<span class="ij-no">' + (i + 1) + '</span>' +
+        (c.time ? '<span class="ij-time">' + esc(c.time) + '</span>' : "") +
+        '<span class="sp"></span>' +
+        '<button class="ij-mini" type="button" data-act="cardUp" data-id="' + esc(c.id) + '"' + (i === 0 ? " disabled" : "") + ' aria-label="위로">▲</button>' +
+        '<button class="ij-mini" type="button" data-act="cardDown" data-id="' + esc(c.id) + '"' + (i === n - 1 ? " disabled" : "") + ' aria-label="아래로">▼</button>' +
+        '<button class="ij-mini" type="button" data-act="cardEdit" data-id="' + esc(c.id) + '">✎ 수정</button>' +
+        '<button class="ij-mini del" type="button" data-act="cardDel" data-id="' + esc(c.id) + '">🗑</button>' +
+      '</div>' +
+      '<div class="ij-cb">' +
+        '<h3 class="ij-apt">' + esc(c.apt || "단지명 없음") + (c.dong ? '<span class="ij-dong">' + esc(c.dong) + '</span>' : "") + '</h3>' +
+        ((c.deal || c.price) ? '<div class="ij-price">' + (c.deal ? '<span class="ij-deal' + dealCls + '">' + esc(c.deal) + '</span>' : "") + esc(c.price || "") + '</div>' : "") +
+        (meta ? '<div class="ij-meta">' + esc(meta) + '</div>' : "") +
+        (c.feature ? '<div class="ij-feat">' + esc(c.feature) + '</div>' : "") +
+        callBox +
+        '<div class="ij-checks">' + checks.map(l => '<button class="ij-ck' + (c.checks && c.checks[l] ? " on" : "") + '" type="button" data-act="ck" data-id="' + esc(c.id) + '" data-k="' + esc(l) + '">' + (c.checks && c.checks[l] ? "✓ " : "") + esc(l) + '</button>').join("") + '</div>' +
+        '<div class="ij-memo' + (c.memo ? "" : " empty") + '">' + esc(c.memo || "") + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+  function renderList() {
+    const head = $("#ijListHead"), list = $("#ijList");
+    if (!head || !list) return;
+    const t = activeTour();
+    if (!t) { head.innerHTML = ""; list.innerHTML = ""; return; }
+    const cards = t.cards || [];
+    head.innerHTML = "매물 <b>" + cards.length + "</b>곳" + (cards.length ? " · 위에서부터 방문 순서" : "");
+    list.innerHTML = cards.length
+      ? cards.map((c, i) => cardHtml(c, i, cards.length)).join("")
+      : '<div class="ij-empty">이 일정에 매물이 없습니다.<br><b>＋ 매물 카드</b>로 한 건씩 넣거나, <b>📋 매물안내표에서 가져오기</b>로 한꺼번에 넣으세요.</div>';
+  }
+  function renderAll() { renderTours(); renderTourInfo(); renderList(); }
+
+  /* ---------- 일정 모달 ---------- */
+  function openTourModal(t) {
+    tourEditId = t ? t.id : "";
+    $("#ijTourTitle").textContent = t ? "일정 수정" : "새 임장 일정";
+    $("#ijtTitle").value = t ? t.title : "";
+    $("#ijtDate").value = t ? t.date : todayStr();
+    $("#ijtTime").value = t ? t.time : "";
+    $("#ijtMeet").value = t ? t.meet : "";
+    $("#ijtMemo").value = t ? t.memo : "";
+    $("#ijtMsg").textContent = "";
+    $("#ijTourModal").hidden = false;
+    setTimeout(() => { try { $("#ijtTitle").focus(); } catch (e) {} }, 40);
+  }
+  function saveTour() {
+    const title = String($("#ijtTitle").value || "").trim();
+    if (!title) { $("#ijtMsg").textContent = "제목(손님명)을 넣어 주세요."; $("#ijtTitle").focus(); return; }
+    const data = {
+      title: title.slice(0, 60),
+      date: $("#ijtDate").value || "",
+      time: $("#ijtTime").value || "",
+      meet: String($("#ijtMeet").value || "").trim().slice(0, 80),
+      memo: String($("#ijtMemo").value || "").trim().slice(0, 600),
+      done: false, cards: []
+    };
+    let t = tourEditId ? state.tours.find(x => x.id === tourEditId) : null;
+    const isNew = !t;
+    if (t) { const cards = t.cards; Object.assign(t, data); t.cards = cards; }
+    else { t = Object.assign({ id: newId("it") }, data); state.tours.push(t); state.activeId = t.id; }
+    closeModal("ijTourModal");
+    persist(); renderAll();
+    toastMsg(isNew ? "임장 일정을 만들었습니다" : "일정을 수정했습니다");
+  }
+
+  /* ---------- 카드 모달 ---------- */
+  function suggestTime(t) {
+    if (!t || !/^\d{1,2}:\d{2}$/.test(t.time || "")) return "";
+    const p = t.time.split(":");
+    let m = +p[0] * 60 + +p[1] + 10 * ((t.cards || []).length + 1);
+    m = ((m % 1440) + 1440) % 1440;
+    return pad2(Math.floor(m / 60)) + ":" + pad2(m % 60);
+  }
+  function openCardModal(c) {
+    const t = activeTour();
+    if (!t) { toastMsg("먼저 임장 일정(＋ 일정)을 만들어 주세요"); openTourModal(null); return; }
+    cardEditId = c ? c.id : "";
+    $("#ijCardTitle").textContent = c ? "매물 카드 수정" : "매물 카드 추가";
+    $("#ijcApt").value = c ? c.apt : "";
+    $("#ijcDong").value = c ? c.dong : "";
+    $("#ijcTime").value = c ? c.time : suggestTime(t);
+    $("#ijcDeal").value = c ? (c.deal || "") : "";
+    $("#ijcPrice").value = c ? c.price : "";
+    $("#ijcArea").value = c ? c.area : "";
+    $("#ijcFloor").value = c ? c.floor : "";
+    $("#ijcFacing").value = c ? c.facing : "";
+    $("#ijcFeature").value = c ? c.feature : "";
+    $("#ijcOffice").value = c ? c.office : "";
+    $("#ijcTel").value = c ? c.tel : "";
+    $("#ijcNo").value = c ? c.no : "";
+    $("#ijcOur").checked = !!(c && c.our);
+    $("#ijcChecks").value = ((c && c.checkLabels && c.checkLabels.length) ? c.checkLabels : DEF_CHECKS).join(", ");
+    $("#ijcMemo").value = c ? c.memo : "";
+    $("#ijcMsg").textContent = "";
+    $("#ijCardModal").hidden = false;
+    setTimeout(() => { try { $("#ijcApt").focus(); } catch (e) {} }, 40);
+  }
+  function saveCard() {
+    const t = activeTour();
+    if (!t) { closeModal("ijCardModal"); return; }
+    const apt = String($("#ijcApt").value || "").trim();
+    if (!apt) { $("#ijcMsg").textContent = "단지명을 넣어 주세요."; $("#ijcApt").focus(); return; }
+    const labels = String($("#ijcChecks").value || "").split(/[,·\n]/).map(x => txt(x, 40)).filter(Boolean).slice(0, 8);
+    const useLabels = labels.length ? labels : DEF_CHECKS.slice();
+    const data = {
+      apt: apt.slice(0, 60), dong: txt($("#ijcDong").value, 60),
+      time: $("#ijcTime").value || "", deal: $("#ijcDeal").value || "",
+      price: txt($("#ijcPrice").value, 60), area: txt($("#ijcArea").value, 40),
+      floor: txt($("#ijcFloor").value, 40), facing: txt($("#ijcFacing").value, 30),
+      feature: txt($("#ijcFeature").value, 120), office: txt($("#ijcOffice").value, 60),
+      tel: txt($("#ijcTel").value, 30), no: txt($("#ijcNo").value, 30),
+      our: $("#ijcOur").checked, memo: String($("#ijcMemo").value || "").slice(0, 600),
+      checkLabels: useLabels
+    };
+    let c = cardEditId ? (t.cards || []).find(x => x.id === cardEditId) : null;
+    const isNew = !c;
+    if (c) {
+      const old = c.checks || {};
+      Object.assign(c, data);
+      c.checks = {};
+      useLabels.forEach(l => { if (old[l]) c.checks[l] = true; });
+    } else {
+      c = Object.assign({ id: newId("ic"), checks: {} }, data);
+      t.cards.push(c);
+    }
+    closeModal("ijCardModal");
+    persist(); renderTours(); renderTourInfo(); renderList();
+    toastMsg(isNew ? "매물 카드를 넣었습니다" : "카드를 수정했습니다");
+  }
+
+  /* ---------- 매물안내표에서 가져오기 ---------- */
+  function readMaemulDeal() {
+    try { const v = localStorage.getItem(MM_KEY + ".deal"); return ["매매", "전세", "월세"].indexOf(v) >= 0 ? v : "auto"; }
+    catch (e) { return "auto"; }
+  }
+  function readMaemul() {
+    try {
+      const j = JSON.parse(localStorage.getItem(MM_KEY) || "null");
+      if (Array.isArray(j)) return j.filter(Array.isArray).map(r => { const a = r.slice(0, 15); while (a.length < 15) a.push(""); return a.map(x => x == null ? "" : String(x)); });
+    } catch (e) { /* noop */ }
+    return [];
+  }
+  function noteText(v) {
+    let t = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+    if (!t) return "";
+    if (/^(매매|전세|월세|임대|반전세)$/.test(t)) return "";
+    const m = t.match(/^(매매|전세|월세|임대|반전세)\s*[\/·,\-]\s*/);
+    if (m) t = t.slice(m[0].length).trim();
+    return t;
+  }
+  function maemulCard(r) {
+    const mode = readMaemulDeal();
+    const dep = num(r[2]), mon = num(r[3]);
+    const note = String(r[11] || "").replace(/\s+/g, "");
+    let deal = "";
+    if (note.indexOf("매매") >= 0) deal = "매매";
+    else if (note.indexOf("전세") >= 0) deal = "전세";
+    else if (note.indexOf("월세") >= 0 || note.indexOf("임대") >= 0 || note.indexOf("반전세") >= 0) deal = "월세";
+    if (mode !== "auto") deal = mode;
+    if (!deal) deal = (mon === null || mon === 0) ? (dep ? "전세" : "") : "월세";
+    let price = "";
+    if (deal === "매매" || deal === "전세") price = dep ? eok(dep) : "";
+    else if (deal === "월세") price = (dep !== null && dep > 0 ? "보증금 " + comma(dep) : "보증금 0") + (mon !== null && mon > 0 ? " / 월 " + comma(mon) : "");
+    const area = [r[6] ? "전용 " + String(r[6]).trim() + "㎡" : "", r[5] ? "공급 " + String(r[5]).trim() + "㎡" : ""].filter(Boolean).join(" · ");
+    const feature = [r[7], r[10]].map(x => String(x || "").trim()).filter(Boolean).join(" · ");
+    const memo = [r[9] ? "입주 " + String(r[9]).trim() : "", noteText(r[11])].filter(Boolean).join("\n");
+    const office = String(r[12] || "").trim();
+    return {
+      apt: String(r[0] || "").trim(), dong: String(r[1] || "").trim(),
+      deal: deal, price: price, area: area, floor: "", facing: String(r[8] || "").trim(),
+      feature: feature, office: office, tel: String(r[13] || "").trim(), no: String(r[14] || "").trim(),
+      our: /신동아/.test(office), memo: memo.slice(0, 600), checkLabels: DEF_CHECKS.slice()
+    };
+  }
+  function renderImport() {
+    const box = $("#ijImpList"), add = $("#ijImpAdd"), cnt = $("#ijImpCount");
+    if (!box) return;
+    const t = activeTour();
+    if (!importRows.length) {
+      box.innerHTML = '<div class="ij-empty">이 브라우저의 📋 매물안내표에 담긴 매물이 없습니다.<br>매물안내표 탭에서 매물을 먼저 담아 주세요.</div>';
+      if (add) add.disabled = true;
+      if (cnt) cnt.textContent = "0건";
+      return;
+    }
+    box.innerHTML = importRows.map((r, i) => {
+      const info = maemulCard(r);
+      const dup = t && info.dong && (t.cards || []).some(c => c.apt === info.apt && c.dong === info.dong);
+      return '<label class="ij-imp-row' + (importSel.has(i) ? " on" : "") + '">' +
+        '<input type="checkbox" data-imp="' + i + '"' + (importSel.has(i) ? " checked" : "") + '>' +
+        '<span class="b"><b>' + esc(info.apt || "(단지 없음)") +
+          (info.dong ? ' <span style="font-weight:700;color:#475569">' + esc(info.dong) + '</span>' : "") +
+          (dup ? '<span class="dup">이미 있음</span>' : "") + '</b>' +
+          '<span class="s">' + esc([info.area, info.facing, info.office, info.no ? "매물 " + info.no : ""].filter(Boolean).join(" · ")) + '</span></span>' +
+        '<span class="p">' + (info.deal ? esc(info.deal) + " " : "") + esc(info.price || "") + '</span></label>';
+    }).join("");
+    if (add) add.disabled = importSel.size === 0;
+    if (cnt) cnt.textContent = importRows.length + "건 중 " + importSel.size + "건 선택";
+  }
+  function openImport() {
+    const t = activeTour();
+    if (!t) { toastMsg("먼저 임장 일정(＋ 일정)을 만들어 주세요"); openTourModal(null); return; }
+    importRows = readMaemul();
+    importSel = new Set();
+    $("#ijImpMsg").textContent = "";
+    renderImport();
+    $("#ijImportModal").hidden = false;
+  }
+  function addImported() {
+    const t = activeTour();
+    if (!t || !importSel.size) return;
+    const picks = Array.from(importSel).sort((a, b) => a - b);
+    picks.forEach(i => {
+      const info = maemulCard(importRows[i]);
+      t.cards.push(Object.assign({ id: newId("ic"), checks: {} }, info));
+    });
+    closeModal("ijImportModal");
+    persist(); renderTours(); renderTourInfo(); renderList();
+    toastMsg(picks.length + "건을 임장 코스에 넣었습니다");
+  }
+
+  /* ---------- 모달 ---------- */
+  function closeModal(id) { const m = $("#" + id); if (m) m.hidden = true; }
+
+  /* ---------- 이벤트 ---------- */
+  function onPanelClick(e) {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act, id = btn.dataset.id || "";
+    const t = activeTour();
+    if (act === "tourPick") {
+      if (state.activeId === id) return;
+      state.activeId = id; persist(); renderAll(); return;
+    }
+    if (!t) return;
+    if (act === "tourDone") {
+      t.done = !t.done; persist(); renderTours(); renderTourInfo();
+      toastMsg(t.done ? "임장 완료로 표시했습니다" : "완료를 취소했습니다"); return;
+    }
+    if (act === "tourEdit") { openTourModal(t); return; }
+    if (act === "tourDel") {
+      const n = (t.cards || []).length;
+      if (!confirm('이 일정' + (n ? '과 매물 카드 ' + n + '건' : '') + '을 지울까요?')) return;
+      state.tours = state.tours.filter(x => x.id !== t.id);
+      state.activeId = state.tours.length ? state.tours[0].id : "";
+      persist(); renderAll(); toastMsg("일정을 지웠습니다"); return;
+    }
+    if (act === "cardUp" || act === "cardDown") {
+      const i = t.cards.findIndex(c => c.id === id);
+      const j = act === "cardUp" ? i - 1 : i + 1;
+      if (i < 0 || j < 0 || j >= t.cards.length) return;
+      const tmp = t.cards[i]; t.cards[i] = t.cards[j]; t.cards[j] = tmp;
+      persist(); renderList(); return;
+    }
+    if (act === "cardEdit") { const c = t.cards.find(x => x.id === id); if (c) openCardModal(c); return; }
+    if (act === "cardDel") {
+      const c = t.cards.find(x => x.id === id);
+      if (!c || !confirm('"' + (c.apt || "매물") + '" 카드를 지울까요?')) return;
+      t.cards = t.cards.filter(x => x.id !== id);
+      persist(); renderTours(); renderList(); toastMsg("카드를 지웠습니다"); return;
+    }
+    if (act === "ck") {
+      const c = t.cards.find(x => x.id === id);
+      if (!c) return;
+      const k = btn.dataset.k || "";
+      c.checks = c.checks || {};
+      if (c.checks[k]) delete c.checks[k]; else c.checks[k] = true;
+      persist(); renderList(); return;
+    }
+  }
+
+  function bind() {
+    if (bound) return;
+    bound = true;
+    $("#ijUnlock").addEventListener("click", submitPin);
+    $("#ijPin").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submitPin(); } });
+    $("#ijNewTour").addEventListener("click", () => openTourModal(null));
+    $("#ijAddCard").addEventListener("click", () => openCardModal(null));
+    $("#ijImport").addEventListener("click", openImport);
+    $("#ijReload").addEventListener("click", () => {
+      if (saving) { toastMsg("저장 중입니다. 잠시 뒤 다시 눌러 주세요"); return; }
+      if (saveErr && !confirm("이 기기에만 저장된 변경이 있습니다. 서버 내용으로 새로 불러오면 사라집니다. 계속할까요?")) return;
+      loadData();
+    });
+    $("#ijLock").addEventListener("click", () => lockNow("잠갔습니다. PIN을 넣어 다시 여세요."));
+    $("#ijtSave").addEventListener("click", saveTour);
+    $("#ijcSave").addEventListener("click", saveCard);
+    $("#ijImpAdd").addEventListener("click", addImported);
+    $("#ijImpAll").addEventListener("click", () => {
+      if (importSel.size === importRows.length) importSel = new Set();
+      else importSel = new Set(importRows.map((_, i) => i));
+      renderImport();
+    });
+    $("#ijPanel").addEventListener("click", onPanelClick);
+    $("#ijImpList").addEventListener("change", e => {
+      const cb = e.target.closest("input[data-imp]");
+      if (!cb) return;
+      const i = +cb.dataset.imp;
+      if (cb.checked) importSel.add(i); else importSel.delete(i);
+      renderImport();
+    });
+    // 우리 매물 체크 시 사무소 정보 기본값
+    $("#ijcOur").addEventListener("change", e => {
+      if (!e.target.checked) return;
+      if (!$("#ijcOffice").value.trim()) $("#ijcOffice").value = OUR_OFFICE.name;
+      if (!$("#ijcTel").value.trim()) $("#ijcTel").value = OUR_OFFICE.tel;
+    });
+    // 모달 닫기
+    $$("[data-close]", $("#view-imjang")).forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    $$(".ij-modal", $("#view-imjang")).forEach(m => m.addEventListener("click", e => { if (e.target === m) m.hidden = true; }));
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const open = $$(".ij-modal", $("#view-imjang")).filter(m => !m.hidden);
+      if (open.length) open[open.length - 1].hidden = true;
+    });
+    // 1시간 무입력 잠금 타이머 초기화
+    ["pointerdown", "keydown", "input"].forEach(ev => {
+      $("#view-imjang").addEventListener(ev, resetIdle, { passive: true });
+    });
+  }
+
+  /* ---------- 진입점 ---------- */
+  function onEnter() {
+    bind();
+    if (unlocked) {
+      const t = activeTour();
+      if (t && !saving && !queued && !saveErr && Date.now() - lastLoadAt > 20000) loadData(true);
+      else renderAll();
+      return;
+    }
+    let saved = "";
+    try { saved = localStorage.getItem(PIN_STORE) || ""; } catch (e) { /* noop */ }
+    if (saved) {
+      pin = saved;
+      const gate = $("#ijGate"), boot = $("#ijBoot"), panel = $("#ijPanel");
+      if (gate) gate.hidden = true;
+      if (panel) panel.hidden = true;
+      if (boot) boot.hidden = false;
+      tryUnlock(true).then(ok => {
+        if (!ok) { if (boot) boot.hidden = true; showGate(true); }
+      });
+      return;
+    }
+    showGate(true);
+  }
+
+  window.__ij = {
+    onEnter: onEnter,
+    lock: lockNow,
+    state: () => ({ unlocked: unlocked, tours: state.tours.length, activeId: state.activeId, saving: saving }),
+    reload: () => loadData()
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
 </script>
 </body>
 </html>
