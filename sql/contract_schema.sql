@@ -24,8 +24,9 @@ create table if not exists public.contract_shares (
 
 comment on table public.contract_shares is '손님용 계약 진행 현황 공유 건 (공유ID = 추측 불가 토큰)';
 
--- 예약 ID: '__TPL:templates:v1__'
---   앱의 '📋 챙길 것 템플릿' 1행을 이 테이블의 특수 ID 로 저장합니다(앱은 contract_admin RPC 만 사용).
+-- 예약 ID: '__TPL:templates:v1__' · '__TPL:kakaotpl:v1__'
+--   앱의 '📋 챙길 것 템플릿' 1행과 '💬 카톡 안내 문구 공용 기본값' 1행을 이 테이블의 특수 ID 로 저장합니다(앱은 contract_admin RPC 만 사용).
+--   카톡 기본값 행의 data 는 { __kakao: true, v: 1, updatedAt, text } 입니다.
 --   이 ID 는 ':' 를 포함해 손님 공유 주소 형식(?c= 영문·숫자·_- 16~40자)에 걸리지 않고,
 --   앱 화면(목록·건수·손님 화면)에서는 '__TPL:' 로 시작하는 행을 모두 걸러 표시하지 않습니다.
 --   이 테이블을 직접 조회하는 도구를 새로 만들 때도 id not like '\_\_TPL:%' 로 빼 주세요.
