@@ -1296,6 +1296,27 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
   #view-imjang .ij-prev{margin:0; background:#0F172A; color:#E2E8F0; border-radius:11px; padding:11px 12px; font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-word; font-family:inherit; max-height:300px; overflow:auto; -webkit-overflow-scrolling:touch}
   #view-imjang .ij-office{text-align:center; font-size:12px; font-weight:900; color:#64748B; letter-spacing:-.2px; padding:4px 0 0}
   #view-imjang #ijPanel.briefing .ij-top .ij-btn{flex:0 0 auto; padding:8px 12px}
+  /* 📋 손님 브리핑 — 직접 고치는 헤더 + 이미지(PNG) 카드 */
+  #view-imjang .ij-bhead{background:#fff; border:1px solid var(--ij-line); border-radius:14px; box-shadow:var(--shadow); padding:12px 13px 13px; display:grid; gap:9px; margin-bottom:12px}
+  #view-imjang .ij-bhead-h{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  #view-imjang .ij-bhead-h .sp{flex:1}
+  #view-imjang .ij-bhead-h .ij-tstate{font-size:11px; font-weight:900; color:#0E7490; background:#E0F2FE; border-radius:999px; padding:3px 9px}
+  #view-imjang .ij-bhead .ij-mini{border:1px solid var(--ij-line); padding:5px 8px; font-size:11.5px}
+  #view-imjang .ij-bhead-sum{display:grid; gap:3px}
+  #view-imjang .ij-bhead-sum b{font-size:15px; color:#0F172A; letter-spacing:-.3px; line-height:1.35; word-break:break-word}
+  #view-imjang .ij-bhead-sum span{font-size:12px; color:#475569; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.5; word-break:break-word}
+  #view-imjang .ij-imgwrap{background:#E9EEF5; border:1px solid var(--ij-line); border-radius:14px; padding:9px 9px 0}
+  #view-imjang .ij-imgwrap[hidden]{display:none}
+  #view-imjang .ij-imgcap{display:flex; align-items:baseline; gap:7px; font-size:12px; color:#475569; font-weight:800; padding:1px 3px 8px}
+  #view-imjang .ij-imgcap b{color:var(--ij-navy); font-size:13px; letter-spacing:-.2px}
+  #view-imjang .ij-imgcap span{margin-left:auto; color:#7C8798; font-weight:800; font-size:11px; font-variant-numeric:tabular-nums}
+  #view-imjang #ijImg{display:block; width:100%; height:auto; border-radius:9px; background:#fff; box-shadow:0 6px 20px rgba(15,23,42,.16)}
+  #view-imjang .ij-imgtip{font-size:11px; color:#64748B; font-weight:700; text-align:center; padding:8px 4px 9px; line-height:1.5}
+  #view-imjang .ij-bnote{margin-top:9px; font-size:12.5px; color:#1E3A8A; background:#EEF6FF; border:1px solid #D6E6FF; border-left:4px solid #2563EB; border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-word; line-height:1.55; font-weight:600}
+  #view-imjang .ij-bcard .ij-btop .ij-mini{margin-top:2px}
+  #view-imjang .ij-bcard.off .ij-bnote{opacity:.6}
+  #view-imjang .ij-brief{gap:10px; margin-top:0; margin-bottom:12px}
+  #view-imjang .ij-brief-tools .ij-btn:disabled{opacity:.45; cursor:default}
   @media (max-width:520px){
     #view-imjang .ij-wrap{padding:14px 10px 60px}
     #view-imjang .ij-top h1{font-size:17.5px}
@@ -2553,6 +2574,24 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       <div class="ij-tours" id="ijTours"></div>
       <div id="ijTourInfo"></div>
 
+      <div class="ij-brief" id="ijBrief" hidden>
+        <div class="ij-imgwrap" id="ijImgWrap" hidden>
+          <div class="ij-imgcap"><b>🖼 이미지 카드</b><span id="ijImgMeta"></span></div>
+          <img id="ijImg" alt="손님에게 보낼 임장 브리핑 이미지 카드">
+          <div class="ij-imgtip">길게 누르면(PC는 우클릭) 바로 저장·복사할 수 있습니다.</div>
+        </div>
+        <div class="ij-brief-tools">
+          <button class="ij-btn pri" id="ijBriefMake" type="button">🖼 이미지 카드 만들기·새로고침</button>
+          <button class="ij-btn" id="ijBriefPng" type="button" disabled>⬇ PNG 저장</button>
+        </div>
+        <div class="ij-brief-tools">
+          <button class="ij-btn" id="ijBriefPrev" type="button">👁 텍스트 미리보기</button>
+          <button class="ij-btn" id="ijBriefCopy" type="button">📋 텍스트 복사</button>
+        </div>
+        <pre class="ij-prev" id="ijBriefPreview" hidden></pre>
+        <div class="ij-office" id="ijOffice">신동아공인중개사사무소 · 031-388-7788</div>
+      </div>
+
       <div class="ij-bar" id="ijBar">
         <button class="ij-btn pri" id="ijAddCard" type="button">＋ 매물 카드</button>
         <button class="ij-btn" id="ijImport" type="button">📋 매물안내표에서 가져오기</button>
@@ -2560,15 +2599,6 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 
       <div class="ij-listhead" id="ijListHead"></div>
       <div class="ij-list" id="ijList"></div>
-
-      <div class="ij-brief" id="ijBrief" hidden>
-        <div class="ij-brief-tools">
-          <button class="ij-btn" id="ijBriefPrev" type="button">👁 미리보기</button>
-          <button class="ij-btn pri" id="ijBriefCopy" type="button">📋 브리핑 텍스트 복사</button>
-        </div>
-        <pre class="ij-prev" id="ijBriefPreview" hidden></pre>
-        <div class="ij-office" id="ijOffice">신동아공인중개사사무소 · 031-388-7788</div>
-      </div>
     </div>
 
     <!-- 일정 추가·수정 -->
@@ -2660,6 +2690,42 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         <div class="ij-mf">
           <button class="ij-btn" type="button" data-close="ijImportModal">취소</button>
           <button class="ij-btn pri" id="ijImpAdd" type="button">선택한 매물 넣기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 손님 브리핑 카드 문구 수정 (현장용/서버 데이터는 건드리지 않음) -->
+    <div class="ij-modal" id="ijBCardModal" hidden>
+      <div class="ij-mbox" role="dialog" aria-modal="true" aria-labelledby="ijBCardTitle">
+        <div class="ij-mh">
+          <h3 id="ijBCardTitle">브리핑 카드 문구</h3><span class="sp"></span>
+          <button class="ij-mini" type="button" data-close="ijBCardModal" aria-label="닫기">✕</button>
+        </div>
+        <div class="ij-mb">
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijbTime">방문 시간</label><input type="time" id="ijbTime"></div>
+            <div class="ij-f"><label for="ijbDeal">거래구분</label><select id="ijbDeal"><option value="">표시 안 함</option><option>매매</option><option>전세</option><option>월세</option><option>기타</option></select></div>
+          </div>
+          <div class="ij-f"><label for="ijbApt">단지명</label><input id="ijbApt" maxlength="60" placeholder="예: 관악(성원)"></div>
+          <div class="ij-2">
+            <div class="ij-f"><label for="ijbDong">동 / 호수</label><input id="ijbDong" maxlength="60" placeholder="예: 307동 1201호"></div>
+            <div class="ij-f"><label for="ijbPrice">금액</label><input id="ijbPrice" maxlength="60" placeholder="예: 보증금 6,000 / 월 120"></div>
+          </div>
+          <div class="ij-3">
+            <div class="ij-f"><label for="ijbArea">면적</label><input id="ijbArea" maxlength="40" placeholder="전용 59.4㎡"></div>
+            <div class="ij-f"><label for="ijbFloor">층</label><input id="ijbFloor" maxlength="40" placeholder="중층"></div>
+            <div class="ij-f"><label for="ijbFacing">향</label><input id="ijbFacing" maxlength="30" placeholder="남향"></div>
+          </div>
+          <div class="ij-f"><label for="ijbFeature">구조 · 특징</label><input id="ijbFeature" maxlength="160" placeholder="예: 방3, 욕실2 · 올수리, 역 도보 5분"></div>
+          <div class="ij-f"><label for="ijbMove">입주 정보</label><input id="ijbMove" maxlength="60" placeholder="예: 입주 2027년 2월 10일(협의)"></div>
+          <div class="ij-f"><label for="ijbNote">손님에게 전할 한줄 코멘트 (선택)</label><textarea id="ijbNote" maxlength="200" placeholder="예: 채광 좋고 안쪽이라 조용합니다"></textarea></div>
+          <div class="ij-msg" id="ijbMsg"></div>
+          <p class="ij-hint">여기서 고친 문구는 <b>손님 브리핑 화면과 이미지 카드에만</b> 반영됩니다. 현장용 카드·서버 저장 내용은 그대로 남습니다. 비우면 그 항목은 카드에서 빠집니다.</p>
+        </div>
+        <div class="ij-mf">
+          <button class="ij-btn" type="button" id="ijbReset">↺ 현장용 값으로</button>
+          <button class="ij-btn" type="button" data-close="ijBCardModal">취소</button>
+          <button class="ij-btn pri" type="button" id="ijbSave">적용</button>
         </div>
       </div>
     </div>
@@ -12085,6 +12151,8 @@ document.addEventListener("DOMContentLoaded", init);
   const DEF_CHECKS = ["공동현관 비번", "주차", "세입자 거주", "특이사항"];
   const WD = ["일", "월", "화", "수", "목", "금", "토"];
   const IDLE_MS = 60 * 60 * 1000;   // 1시간 동안 아무 것도 안 하면 다시 잠금
+  const BRIEF_KEY = "shindonga.imjang.brief.v1";   // 브리핑 문구 수정본(이 기기에서만)
+  const DEF_INTRO = "안내드리는 매물을 방문 순서대로 정리했습니다. 궁금한 점은 편하게 연락 주세요.";
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -12154,7 +12222,13 @@ document.addEventListener("DOMContentLoaded", init);
   let idleTimer = null;
   let view = "field";        // field(현장용) | brief(손님 브리핑)
   let briefOff = new Set();   // 손님 브리핑에서 뺄 카드 id (이 기기에서만, 서버 저장 안 함)
+  let briefHeadOpen = false;   // 브리핑 제목·인사말 입력칸 펼침 상태
   let briefPrevOpen = false;
+  let briefEditId = "";       // 브리핑 문구를 고치는 카드 id
+  let briefData = {};         // { [tourId]: { head:{...}, cards:{ [cardId]:{...} } } } — 로컬 상태
+  let briefCv = null;         // 지금 그리고 있는 이미지 카드 canvas
+  let briefImgOn = false;     // 이미지 카드를 한 번이라도 만든 상태인지
+  let imgTimer = null;
 
   /* ---------- 값 정리 ---------- */
   function normChecks(c) {
@@ -12227,6 +12301,12 @@ document.addEventListener("DOMContentLoaded", init);
     state = { activeId: "", tours: [] };
     importRows = []; importSel = new Set();
     view = "field"; briefOff = new Set(); briefPrevOpen = false;
+    briefEditId = ""; briefData = {}; briefCv = null; briefImgOn = false; briefHeadOpen = false;
+    if (imgTimer) { clearTimeout(imgTimer); imgTimer = null; }
+    const img = $("#ijImg"); if (img) { img.removeAttribute("src"); img.removeAttribute("width"); }
+    const iw = $("#ijImgWrap"); if (iw) iw.hidden = true;
+    const im = $("#ijImgMeta"); if (im) im.textContent = "";
+    const bp = $("#ijBriefPng"); if (bp) bp.disabled = true;
     const prev = $("#ijBriefPreview"); if (prev) prev.hidden = true;
     applyMode();
   }
@@ -12273,6 +12353,7 @@ document.addEventListener("DOMContentLoaded", init);
       const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
       unlocked = true;
+      loadBriefStore();
       const save = $("#ijPinSave");
       try { if (save && save.checked) localStorage.setItem(PIN_STORE, pin); else localStorage.removeItem(PIN_STORE); } catch (e) { /* noop */ }
       const gate = $("#ijGate"), panel = $("#ijPanel"), boot = $("#ijBoot");
@@ -12388,10 +12469,11 @@ document.addEventListener("DOMContentLoaded", init);
   }
   function setView(v) {
     const next = v === "brief" ? "brief" : "field";
-    if (next === view) return;
+    if (next === view) { if (next === "brief") refreshBriefImage(false); return; }
     view = next;
     applyMode();
     renderAll();
+    if (view === "brief") refreshBriefImage(false);
     resetIdle();
   }
   // 손님에게 보여 줄 입주 정보는 현장 메모의 '입주 …' 줄에서 날짜 부분만 꺼냅니다.
@@ -12413,63 +12495,482 @@ document.addEventListener("DOMContentLoaded", init);
     }
     return ("입주 " + out).replace(/\s+/g, " ").slice(0, 40);
   }
-  function briefTourHtml(t) {
-    const inc = (t.cards || []).filter(c => !briefOff.has(c.id)).length;
-    return '<div class="ij-tour">' +
-      '<div class="ij-tour-h">' +
-        '<span class="ij-tdate">' + esc(dateLabel(t.date) || "날짜 미정") + (t.time ? " " + esc(t.time) : "") + '</span>' +
-        '<span class="sp"></span>' +
+  /* ---------- 손님 브리핑 문구(이 기기 전용 편집값) ----------
+     현장용/서버 데이터(__TPL:imjang:v1:data__)는 건드리지 않고, 브리핑 화면에 보일
+     문구만 이 기기 localStorage('shindonga.imjang.brief.v1')에 겹쳐 둡니다. */
+  function loadBriefStore() {
+    try {
+      const j = JSON.parse(localStorage.getItem(BRIEF_KEY) || "{}");
+      briefData = (j && typeof j === "object" && !Array.isArray(j)) ? j : {};
+    } catch (e) { briefData = {}; }
+  }
+  function saveBriefStore() {
+    try { localStorage.setItem(BRIEF_KEY, JSON.stringify(briefData)); } catch (e) { /* noop */ }
+  }
+  function brTour(tid) {
+    const id = String(tid || "");
+    let b = briefData[id];
+    if (!b || typeof b !== "object") b = briefData[id] = {};
+    if (!b.head || typeof b.head !== "object") b.head = {};
+    if (!b.cards || typeof b.cards !== "object") b.cards = {};
+    return b;
+  }
+  function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function bPick(o, k, d) { return hasOwn(o, k) ? String(o[k] == null ? "" : o[k]) : String(d == null ? "" : d); }
+  function defBriefTitle(t) {
+    const s = txt(t.title, 60) || "임장";
+    if (/브리핑\s*$/.test(s)) return s;
+    if (/임장\s*$/.test(s)) return s + " 브리핑";
+    return s + " 임장 브리핑";
+  }
+  function briefModel() {
+    const t = activeTour();
+    if (!t) return null;
+    const b = brTour(t.id);
+    const head = {
+      title: bPick(b.head, "title", defBriefTitle(t)),
+      date: bPick(b.head, "date", t.date),
+      time: bPick(b.head, "time", t.time),
+      meet: bPick(b.head, "meet", t.meet),
+      intro: bPick(b.head, "intro", DEF_INTRO)
+    };
+    const cards = (t.cards || []).map((c, i) => {
+      const o = (b.cards[c.id] && typeof b.cards[c.id] === "object") ? b.cards[c.id] : {};
+      return {
+        idx: i + 1, id: c.id, on: !briefOff.has(c.id),
+        time: bPick(o, "time", c.time), apt: bPick(o, "apt", c.apt), dong: bPick(o, "dong", c.dong),
+        deal: bPick(o, "deal", c.deal), price: bPick(o, "price", c.price),
+        area: bPick(o, "area", c.area), floor: bPick(o, "floor", c.floor), facing: bPick(o, "facing", c.facing),
+        feature: bPick(o, "feature", c.feature), move: bPick(o, "move", briefMove(c)),
+        note: bPick(o, "note", "")
+      };
+    });
+    return { tour: t, head: head, cards: cards };
+  }
+  function fullDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return "";
+    const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (isNaN(dt.getTime())) return "";
+    return m[1] + "." + m[2] + "." + m[3] + "(" + WD[dt.getDay()] + ")";
+  }
+  function briefHeadHtml() {
+    const m = briefModel();
+    if (!m) return "";
+    const h = m.head, inc = m.cards.filter(x => x.on).length;
+    const sumMeta = [fullDate(h.date), h.time].filter(Boolean).join(" ");
+    return '<div class="ij-bhead">' +
+      '<div class="ij-bhead-h">' +
         '<span class="ij-tstate">방문 ' + inc + '곳</span>' +
+        '<span class="sp"></span>' +
+        '<button class="ij-mini" type="button" data-act="briefHeadToggle" aria-expanded="' + (briefHeadOpen ? "true" : "false") + '">' + (briefHeadOpen ? "▴ 접기" : "✎ 제목·인사말 수정") + '</button>' +
+        '<button class="ij-mini" type="button" data-act="briefReset">↺ 현장용에서</button>' +
       '</div>' +
-      '<div class="ij-tour-rows">' +
-        '<div><span class="k">일정</span><span class="v">' + esc(t.title || "임장") + '</span></div>' +
-        (t.meet ? '<div><span class="k">만나는 곳</span><span class="v">' + esc(t.meet) + '</span></div>' : "") +
-      '</div>' +
+      (briefHeadOpen
+        ? '<div class="ij-f"><label for="ijbHeadTitle">브리핑 제목</label><input id="ijbHeadTitle" maxlength="60" data-bhead="title" value="' + esc(h.title) + '"></div>' +
+          '<div class="ij-2">' +
+            '<div class="ij-f"><label for="ijbHeadDate">날짜</label><input type="date" id="ijbHeadDate" data-bhead="date" value="' + esc(h.date) + '"></div>' +
+            '<div class="ij-f"><label for="ijbHeadTime">시간</label><input type="time" id="ijbHeadTime" data-bhead="time" value="' + esc(h.time) + '"></div>' +
+          '</div>' +
+          '<div class="ij-f"><label for="ijbHeadMeet">만나는 곳</label><input id="ijbHeadMeet" maxlength="80" data-bhead="meet" value="' + esc(h.meet) + '"></div>' +
+          '<div class="ij-f"><label for="ijbHeadIntro">인사말</label><textarea id="ijbHeadIntro" maxlength="200" data-bhead="intro">' + esc(h.intro) + '</textarea></div>'
+        : '<div class="ij-bhead-sum"><b>' + esc(h.title) + '</b><span>' + esc([sumMeta, h.meet ? "만나는 곳 " + h.meet : ""].filter(Boolean).join("  ·  ")) + '</span></div>') +
     '</div>';
   }
-  function briefCardHtml(c, i) {
-    const off = briefOff.has(c.id);
+  function briefCardHtml(c) {
     const dealCls = c.deal === "전세" ? " jeonse" : c.deal === "월세" ? " wolse" : c.deal === "매매" ? "" : " etc";
     const meta = [c.area, c.floor, c.facing].filter(Boolean).join(" · ");
-    const move = briefMove(c);
-    return '<article class="ij-bcard' + (off ? " off" : "") + '" data-id="' + esc(c.id) + '">' +
+    return '<article class="ij-bcard' + (c.on ? "" : " off") + '" data-id="' + esc(c.id) + '">' +
       '<div class="ij-btop">' +
-        '<span class="ij-no">' + (i + 1) + '</span>' +
+        '<span class="ij-no">' + c.idx + '</span>' +
         '<div class="w">' +
           '<h3 class="ij-apt">' + esc(c.apt || "단지명 없음") + (c.dong ? '<span class="ij-dong">' + esc(c.dong) + '</span>' : "") + '</h3>' +
           (c.time ? '<div class="ij-btime">방문 예정 ' + esc(c.time) + '</div>' : "") +
         '</div>' +
-        '<button class="ij-btog' + (off ? " off" : "") + '" type="button" data-act="briefToggle" data-id="' + esc(c.id) + '" aria-pressed="' + (off ? "false" : "true") + '">' + (off ? "✕ 제외" : "✓ 포함") + '</button>' +
+        '<button class="ij-mini" type="button" data-act="briefEdit" data-id="' + esc(c.id) + '" aria-label="브리핑 문구 수정" title="브리핑 문구 수정">✎</button>' +
+        '<button class="ij-btog' + (c.on ? "" : " off") + '" type="button" data-act="briefToggle" data-id="' + esc(c.id) + '" aria-pressed="' + (c.on ? "true" : "false") + '">' + (c.on ? "✓ 포함" : "✕ 제외") + '</button>' +
       '</div>' +
       ((c.deal || c.price) ? '<div class="ij-price">' + (c.deal ? '<span class="ij-deal' + dealCls + '">' + esc(c.deal) + '</span>' : "") + esc(c.price || "") + '</div>' : "") +
       (meta ? '<div class="ij-meta">' + esc(meta) + '</div>' : "") +
       (c.feature ? '<div class="ij-feat">' + esc(c.feature) + '</div>' : "") +
-      (move ? '<div class="ij-meta">' + esc(move) + '</div>' : "") +
+      (c.move ? '<div class="ij-meta">' + esc(c.move) + '</div>' : "") +
+      (c.note ? '<div class="ij-bnote">' + esc(c.note) + '</div>' : "") +
     '</article>';
+  }
+
+  /* ---------- 이미지 카드(PNG) — 1080px 폭, 세로 가변 ---------- */
+  function ijFont(size, weight) {
+    return (weight || 400) + " " + size + 'px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic",sans-serif';
+  }
+  function ijRound(c, x, y, w, h, r) {
+    if (c.roundRect) { c.beginPath(); c.roundRect(x, y, w, h, r); return; }
+    c.beginPath();
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  // 캔버스 줄바꿈(한글·영문·숫자 섞여도 폭 기준으로 나눔)
+  function ijWrap(c, s, maxW) {
+    const out = [];
+    String(s == null ? "" : s).replace(/\r/g, "").split("\n").forEach(par => {
+      const words = par.split(" ").filter(w => w !== "");
+      if (!words.length) { out.push(""); return; }
+      let cur = "";
+      words.forEach(w => {
+        const test = cur ? cur + " " + w : w;
+        if (c.measureText(test).width <= maxW) { cur = test; return; }
+        if (cur) { out.push(cur); cur = ""; }
+        let t = w;
+        while (c.measureText(t).width > maxW && t.length > 1) {
+          let k = t.length - 1;
+          while (k > 1 && c.measureText(t.slice(0, k)).width > maxW) k--;
+          out.push(t.slice(0, k));
+          t = t.slice(k);
+        }
+        cur = t;
+      });
+      if (cur) out.push(cur);
+    });
+    return out.length ? out : [""];
+  }
+  function dealColor(d) {
+    return d === "전세" ? "#0E7490" : d === "월세" ? "#7C3AED" : d === "매매" ? "#2563EB" : "#64748B";
+  }
+  // paint=false 로 부르면 높이만 잽니다(같은 식으로 y를 굴려 높이를 맞춤)
+  function ijDrawBrief(ctx, W, paint) {
+    const m = briefModel();
+    if (!m) return 0;
+    const PAD = 54, innerW = W - PAD * 2;
+    const NAVY = "#1F3A5F";
+    const cards = m.cards.filter(c => c.on);
+    const F = {
+      brand: ijFont(25, 800), tag: ijFont(19, 700),
+      title: ijFont(43, 900), dt: ijFont(25, 900), meet: ijFont(22, 600), intro: ijFont(21, 400),
+      no: ijFont(23, 900), time: ijFont(21, 900),
+      apt: ijFont(33, 900), dong: ijFont(21, 700),
+      badge: ijFont(20, 900), price: ijFont(28, 900),
+      meta: ijFont(21, 600), feat: ijFont(21, 700), move: ijFont(20, 800), note: ijFont(20, 600),
+      foot: ijFont(23, 800)
+    };
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    const bandH = 116;
+    if (paint) {
+      const g = ctx.createLinearGradient(0, 0, W, bandH);
+      g.addColorStop(0, "#16294A"); g.addColorStop(1, "#22436C");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, bandH);
+      ctx.fillStyle = "#3B82F6"; ctx.fillRect(0, bandH - 6, W, 6);
+      ctx.font = F.brand; ctx.fillStyle = "#FFFFFF"; ctx.fillText(OUR_OFFICE.name, PAD, 68);
+      ctx.font = F.tag; ctx.fillStyle = "rgba(255,255,255,.62)"; ctx.textAlign = "right";
+      ctx.fillText("임장 브리핑", W - PAD, 66); ctx.textAlign = "left";
+    }
+    let y = bandH + 46;
+
+    /* 제목 */
+    ctx.font = F.title; ctx.fillStyle = "#0F172A";
+    const tl = ijWrap(ctx, m.head.title, innerW);
+    tl.forEach((ln, i) => { if (paint) ctx.fillText(ln, PAD, y + i * 55); });
+    y += tl.length * 55;
+
+    /* 날짜·시간 */
+    const dt = [fullDate(m.head.date), m.head.time].filter(Boolean).join("   ");
+    if (dt) {
+      y += 18;
+      if (paint) { ctx.font = F.dt; ctx.fillStyle = NAVY; ctx.fillText(dt, PAD, y + 20); }
+      y += 34;
+    }
+    /* 만나는 곳 */
+    if (m.head.meet) {
+      y += 8;
+      ctx.font = F.meet; ctx.fillStyle = "#475569";
+      const ml = ijWrap(ctx, "만나는 곳   " + m.head.meet, innerW);
+      ml.forEach((ln, i) => { if (paint) ctx.fillText(ln, PAD, y + 18 + i * 31); });
+      y += 18 + ml.length * 31;
+    }
+    /* 인사말 */
+    if (m.head.intro) {
+      y += 14;
+      ctx.font = F.intro; ctx.fillStyle = "#64748B";
+      const il = ijWrap(ctx, m.head.intro, innerW).slice(0, 4);
+      il.forEach((ln, i) => { if (paint) ctx.fillText(ln, PAD, y + 16 + i * 32); });
+      y += 16 + il.length * 32;
+    }
+    y += 30;
+    if (paint) {
+      ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+    }
+    y += 36;
+
+    /* 매물 카드 블록 */
+    cards.forEach((c, k) => {
+      const padIn = 26, bx = PAD + padIn, biw = innerW - padIn * 2;
+      ctx.font = F.apt;
+      const aptLines = ijWrap(ctx, c.apt || "단지명 없음", biw).slice(0, 2);
+      const aptH = aptLines.length * 44;
+      let dongInline = false, dongLines = [];
+      if (c.dong) {
+        ctx.font = F.apt;
+        const aw = aptLines.length === 1 ? ctx.measureText(aptLines[0]).width : Infinity;
+        ctx.font = F.dong;
+        dongInline = (aptLines.length === 1 && aw + 14 + ctx.measureText(c.dong).width <= biw);
+        if (!dongInline) dongLines = ijWrap(ctx, c.dong, biw);
+      }
+      const dongH = dongLines.length * 30;
+      let badgeW = 0;
+      if (c.deal) { ctx.font = F.badge; badgeW = ctx.measureText(c.deal).width + 26; }
+      ctx.font = F.price;
+      const priceLines = c.price ? ijWrap(ctx, c.price, Math.max(180, biw - badgeW - 12)) : [];
+      const priceH = (c.price || c.deal) ? Math.max(34, priceLines.length * 38) : 0;
+      const metaStr = [c.area, c.floor, c.facing].filter(Boolean).join("  ·  ");
+      ctx.font = F.meta;
+      const metaLines = metaStr ? ijWrap(ctx, metaStr, biw) : [];
+      const metaH = metaLines.length * 30;
+      ctx.font = F.feat;
+      const featLines = c.feature ? ijWrap(ctx, c.feature, biw).slice(0, 2) : [];
+      const featH = featLines.length * 30;
+      ctx.font = F.move;
+      const moveLines = c.move ? ijWrap(ctx, c.move, biw) : [];
+      const moveH = moveLines.length * 28;
+      ctx.font = F.note;
+      const noteLines = c.note ? ijWrap(ctx, c.note, biw - 40) : [];
+      const noteH = noteLines.length ? noteLines.length * 28 + 26 : 0;
+
+      const h = 28 + 46 + 12 + aptH + dongH +
+        (priceH ? 10 + priceH : 0) + (metaH ? 10 + metaH : 0) +
+        (featH ? 6 + featH : 0) + (moveH ? 8 + moveH : 0) + (noteH ? 12 + noteH : 0) + 28;
+
+      if (paint) {
+        ctx.fillStyle = "#F8FAFC"; ctx.strokeStyle = "#E6EBF3"; ctx.lineWidth = 2;
+        ijRound(ctx, PAD, y, innerW, h, 20); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(bx + 23, y + 28 + 23, 23, 0, Math.PI * 2);
+        ctx.fillStyle = NAVY; ctx.fill();
+        ctx.font = F.no; ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(k + 1), bx + 23, y + 28 + 24);
+        ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+        if (c.time) { ctx.font = F.time; ctx.fillStyle = "#B45309"; ctx.fillText("방문 " + c.time, bx + 60, y + 28 + 31); }
+      }
+      let ty = y + 28 + 46 + 12;
+      if (paint) {
+        ctx.font = F.apt; ctx.fillStyle = "#0F172A";
+        aptLines.forEach((ln, i) => ctx.fillText(ln, bx, ty + i * 44 + 33));
+        if (dongInline) {
+          ctx.font = F.apt; const aw = ctx.measureText(aptLines[0]).width;
+          ctx.font = F.dong; ctx.fillStyle = "#475569";
+          ctx.fillText(c.dong, bx + aw + 14, ty + 33);
+        }
+      }
+      ty += aptH;
+      if (dongLines.length) {
+        if (paint) { ctx.font = F.dong; ctx.fillStyle = "#475569"; dongLines.forEach((ln, i) => ctx.fillText(ln, bx, ty + i * 30 + 23)); }
+        ty += dongH;
+      }
+      if (priceH) {
+        ty += 10;
+        if (paint) {
+          let px = bx;
+          if (c.deal) {
+            ctx.font = F.badge;
+            const bw = ctx.measureText(c.deal).width + 26;
+            ctx.fillStyle = dealColor(c.deal);
+            ijRound(ctx, px, ty + 3, bw, 32, 8); ctx.fill();
+            ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.font = F.badge; ctx.fillText(c.deal, px + bw / 2, ty + 20);
+            ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+            px += bw + 12;
+          }
+          ctx.font = F.price; ctx.fillStyle = "#1E3A8A";
+          priceLines.forEach((ln, i) => ctx.fillText(ln, px, ty + 29 + i * 38));
+        }
+        ty += priceH;
+      }
+      if (metaH) {
+        ty += 10;
+        if (paint) { ctx.font = F.meta; ctx.fillStyle = "#475569"; metaLines.forEach((ln, i) => ctx.fillText(ln, bx, ty + i * 30 + 22)); }
+        ty += metaH;
+      }
+      if (featH) {
+        ty += 6;
+        if (paint) { ctx.font = F.feat; ctx.fillStyle = "#0F172A"; featLines.forEach((ln, i) => ctx.fillText(ln, bx, ty + i * 30 + 22)); }
+        ty += featH;
+      }
+      if (moveH) {
+        ty += 8;
+        if (paint) { ctx.font = F.move; ctx.fillStyle = "#0E7490"; moveLines.forEach((ln, i) => ctx.fillText(ln, bx, ty + i * 28 + 20)); }
+        ty += moveH;
+      }
+      if (noteH) {
+        ty += 12;
+        if (paint) {
+          ctx.fillStyle = "#EEF6FF"; ctx.strokeStyle = "#D6E6FF"; ctx.lineWidth = 2;
+          ijRound(ctx, bx, ty, biw, noteH, 12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#2563EB"; ctx.fillRect(bx, ty + 8, 5, noteH - 16);
+          ctx.font = F.note; ctx.fillStyle = "#1E3A8A";
+          noteLines.forEach((ln, i) => ctx.fillText(ln, bx + 20, ty + 27 + i * 28));
+        }
+        ty += noteH;
+      }
+      y += h + 22;
+    });
+
+    /* 하단 */
+    y += 12;
+    if (paint) {
+      ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+    }
+    y += 40;
+    if (paint) {
+      ctx.font = F.foot; ctx.fillStyle = NAVY; ctx.textAlign = "center";
+      ctx.fillText(OUR_OFFICE.name + "  ·  " + OUR_OFFICE.tel, W / 2, y);
+      ctx.textAlign = "left";
+    }
+    return y + 46;
+  }
+  function buildBriefCanvas() {
+    const m = briefModel();
+    if (!m || !m.cards.some(c => c.on)) return null;
+    const W = 1080;
+    const scratch = document.createElement("canvas");
+    const H = Math.ceil(ijDrawBrief(scratch.getContext("2d"), W, false));
+    if (!(H > 300)) return null;
+    let S = 2;
+    if (H * S > 9200) S = 1.5;
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(W * S); cv.height = Math.round(H * S);
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, W, H);
+    ijDrawBrief(ctx, W, true);
+    return { cv: cv, w: W, h: H, s: S, n: m.cards.filter(c => c.on).length, date: m.head.date };
+  }
+  function refreshBriefImage(scroll) {
+    if (!unlocked || !isBrief()) return;
+    const wrap = $("#ijImgWrap"), img = $("#ijImg"), meta = $("#ijImgMeta"), png = $("#ijBriefPng");
+    const out = buildBriefCanvas();
+    if (!out) {
+      briefCv = null; briefImgOn = false;
+      if (wrap) wrap.hidden = true;
+      if (img) img.removeAttribute("src");
+      if (meta) meta.textContent = "";
+      if (png) png.disabled = true;
+      return;
+    }
+    briefCv = out;
+    try { img.src = out.cv.toDataURL("image/png"); }
+    catch (e) { toastMsg("이미지 카드를 만들지 못했습니다"); return; }
+    if (meta) meta.textContent = out.w + " × " + out.h + " · " + out.n + "곳 · 저장 " + Math.round(out.w * out.s) + "px";
+    if (wrap) wrap.hidden = false;
+    if (png) png.disabled = false;
+    briefImgOn = true;
+    if (scroll && wrap) { try { wrap.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* noop */ } }
+  }
+  function scheduleBriefImage() {
+    if (!isBrief() || !briefImgOn) return;
+    if (imgTimer) clearTimeout(imgTimer);
+    imgTimer = setTimeout(() => { imgTimer = null; refreshBriefImage(false); }, 200);
+  }
+  function saveBriefPng() {
+    const out = briefCv || buildBriefCanvas();
+    if (!out) { toastMsg("먼저 이미지 카드를 만들어 주세요"); return; }
+    const m = briefModel();
+    const d = (m && /^\d{4}-\d{2}-\d{2}$/.test(m.head.date)) ? m.head.date : todayStr();
+    const name = "임장브리핑_" + d + ".png";
+    out.cv.toBlob(blob => {
+      if (!blob) { toastMsg("이미지를 저장하지 못했습니다"); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toastMsg("이미지 카드를 저장했습니다");
+    }, "image/png");
+  }
+
+  /* ---------- 브리핑 카드 문구 편집 ---------- */
+  function openBriefCardModal(c) {
+    const m = briefModel();
+    if (!m || !c) return;
+    const mc = m.cards.find(x => x.id === c.id);
+    if (!mc) return;
+    briefEditId = c.id;
+    $("#ijBCardTitle").textContent = "브리핑 문구 · " + (mc.apt || "매물");
+    $("#ijbTime").value = mc.time || "";
+    $("#ijbDeal").value = ["매매", "전세", "월세", "기타"].indexOf(mc.deal) >= 0 ? mc.deal : "";
+    $("#ijbApt").value = mc.apt || "";
+    $("#ijbDong").value = mc.dong || "";
+    $("#ijbPrice").value = mc.price || "";
+    $("#ijbArea").value = mc.area || "";
+    $("#ijbFloor").value = mc.floor || "";
+    $("#ijbFacing").value = mc.facing || "";
+    $("#ijbFeature").value = mc.feature || "";
+    $("#ijbMove").value = mc.move || "";
+    $("#ijbNote").value = mc.note || "";
+    $("#ijbMsg").textContent = "";
+    $("#ijBCardModal").hidden = false;
+    setTimeout(() => { try { $("#ijbNote").focus(); } catch (e) { /* noop */ } }, 40);
+  }
+  function paintBriefAll() {
+    if (!isBrief()) { paintPreview(); return; }
+    renderTourInfo(); renderList(); paintPreview();
+    if (briefImgOn) refreshBriefImage(false);
+  }
+  function saveBriefCard() {
+    const t = activeTour();
+    if (!t || !briefEditId) { closeModal("ijBCardModal"); return; }
+    const b = brTour(t.id);
+    const o = (b.cards[briefEditId] && typeof b.cards[briefEditId] === "object") ? b.cards[briefEditId] : (b.cards[briefEditId] = {});
+    o.time = /^\d{1,2}:\d{2}$/.test(String($("#ijbTime").value || "")) ? $("#ijbTime").value : "";
+    o.apt = txt($("#ijbApt").value, 60);
+    o.dong = txt($("#ijbDong").value, 60);
+    o.deal = $("#ijbDeal").value || "";
+    o.price = txt($("#ijbPrice").value, 60);
+    o.area = txt($("#ijbArea").value, 40);
+    o.floor = txt($("#ijbFloor").value, 40);
+    o.facing = txt($("#ijbFacing").value, 30);
+    o.feature = txt($("#ijbFeature").value, 160);
+    o.move = txt($("#ijbMove").value, 60);
+    o.note = String($("#ijbNote").value || "").replace(/[ \t]+/g, " ").trim().slice(0, 200);
+    saveBriefStore();
+    closeModal("ijBCardModal");
+    paintBriefAll();
+    toastMsg("브리핑 문구에 적용했습니다");
+  }
+  function resetBriefCard() {
+    const t = activeTour();
+    if (!t || !briefEditId) return;
+    const b = brTour(t.id);
+    if (b.cards[briefEditId]) delete b.cards[briefEditId];
+    saveBriefStore();
+    closeModal("ijBCardModal");
+    paintBriefAll();
+    toastMsg("현장용 값으로 되돌렸습니다");
   }
   /* 복사·미리보기용 평문. 필터를 통과한 필드만 새로 조립하고,
      혹시 섞여 들어간 타 부동산 상호·전화번호는 한 번 더 지웁니다. */
   function briefText() {
-    const t = activeTour();
-    if (!t) return "";
+    const m = briefModel();
+    if (!m) return "";
+    const t = m.tour;
     const lines = [];
     const cards = t.cards || [];
-    const picked = cards.map((c, i) => ({ c: c, i: i })).filter(x => !briefOff.has(x.c.id));
-    lines.push("[" + OUR_OFFICE.name + "] 임장 안내");
-    lines.push([dateLabel(t.date) || "날짜 미정", t.time, t.title || "임장"].filter(Boolean).join(" · "));
-    if (t.meet) lines.push("만나는 곳: " + t.meet);
+    const picked = m.cards.filter(c => c.on);
+    lines.push("[" + OUR_OFFICE.name + "] " + (m.head.title || "임장 브리핑"));
+    const sub = [fullDate(m.head.date) || "날짜 미정", m.head.time].filter(Boolean).join(" · ");
+    if (sub) lines.push(sub);
+    if (m.head.meet) lines.push("만나는 곳: " + m.head.meet);
+    if (m.head.intro) lines.push("", m.head.intro);
     if (!picked.length) lines.push("", "안내할 매물이 없습니다.");
-    picked.forEach(x => {
-      const c = x.c;
+    picked.forEach((c, k) => {
       lines.push("");
-      lines.push((x.i + 1) + ". " + [c.apt, c.dong].filter(Boolean).join(" ") + (c.time ? " (" + c.time + ")" : ""));
+      lines.push((k + 1) + ". " + [c.apt, c.dong].filter(Boolean).join(" ") + (c.time ? " (" + c.time + ")" : ""));
       const money = [c.deal, c.price].filter(Boolean).join(" ");
       if (money) lines.push(money);
       const meta = [c.area, c.floor, c.facing].filter(Boolean).join(" · ");
       if (meta) lines.push(meta);
       if (c.feature) lines.push(c.feature);
-      const mv = briefMove(c);
-      if (mv) lines.push(mv);
+      if (c.move) lines.push(c.move);
+      if (c.note) lines.push("→ " + c.note);
     });
     lines.push("", OUR_OFFICE.name + " · " + OUR_OFFICE.tel);
     let out = lines.join("\n");
@@ -12553,7 +13054,7 @@ document.addEventListener("DOMContentLoaded", init);
         : '<div class="ij-empty">아직 임장 일정이 없습니다.<br><b>＋ 일정</b>을 눌러 날짜·손님을 넣어 주세요.</div>';
       return;
     }
-    if (isBrief()) { box.innerHTML = briefTourHtml(t); return; }
+    if (isBrief()) { box.innerHTML = briefHeadHtml(); return; }
     box.innerHTML = '<div class="ij-tour">' +
       '<div class="ij-tour-h">' +
         '<span class="ij-tdate">' + esc(dateLabel(t.date) || "날짜 미정") + (t.time ? " " + esc(t.time) : "") + '</span>' +
@@ -12609,10 +13110,11 @@ document.addEventListener("DOMContentLoaded", init);
     if (!t) { head.innerHTML = ""; list.innerHTML = ""; paintPreview(); return; }
     const cards = t.cards || [];
     if (isBrief()) {
-      const inc = cards.filter(c => !briefOff.has(c.id)).length;
-      head.innerHTML = "브리핑 매물 <b>" + inc + "</b>곳" + (cards.length > inc ? " · " + (cards.length - inc) + "곳 뺌" : "");
-      list.innerHTML = cards.length
-        ? cards.map((c, i) => briefCardHtml(c, i)).join("")
+      const m = briefModel();
+      const inc = m.cards.filter(c => c.on).length;
+      head.innerHTML = "브리핑 매물 <b>" + inc + "</b>곳" + (m.cards.length > inc ? " · " + (m.cards.length - inc) + "곳 뺌" : "") + " · ✎ 문구 수정";
+      list.innerHTML = m.cards.length
+        ? m.cards.map(c => briefCardHtml(c)).join("")
         : '<div class="ij-empty">이 일정에 매물이 없습니다.<br><b>🚗 현장용</b>에서 매물 카드를 넣어 주세요.</div>';
       paintPreview();
       return;
@@ -12816,6 +13318,18 @@ document.addEventListener("DOMContentLoaded", init);
   function closeModal(id) { const m = $("#" + id); if (m) m.hidden = true; }
 
   /* ---------- 이벤트 ---------- */
+  function onBriefHeadEdit(e) {
+    if (!isBrief()) return;
+    const el = e.target.closest("[data-bhead]");
+    if (!el) return;
+    const t = activeTour();
+    if (!t) return;
+    const b = brTour(t.id);
+    b.head[el.dataset.bhead] = el.value;
+    saveBriefStore();
+    paintPreview();
+    scheduleBriefImage();
+  }
   function onPanelClick(e) {
     const btn = e.target.closest("[data-act]");
     if (!btn) return;
@@ -12863,7 +13377,27 @@ document.addEventListener("DOMContentLoaded", init);
     if (act === "briefToggle") {
       // 손님 브리핑에서 이 카드만 뺄지 정합니다(이 기기에서만, 서버 저장 없음).
       if (briefOff.has(id)) briefOff.delete(id); else briefOff.add(id);
-      renderList(); renderTourInfo(); return;
+      renderList(); renderTourInfo();
+      if (briefImgOn) refreshBriefImage(false);
+      return;
+    }
+    if (act === "briefEdit") {
+      const c = t.cards.find(x => x.id === id);
+      if (c) openBriefCardModal(c);
+      return;
+    }
+    if (act === "briefHeadToggle") {
+      briefHeadOpen = !briefHeadOpen;
+      renderTourInfo();
+      return;
+    }
+    if (act === "briefReset") {
+      if (!confirm("이 일정의 브리핑 문구를 모두 현장용 카드 값으로 되돌릴까요? 직접 고친 내용은 사라집니다.")) return;
+      if (briefData[t.id]) delete briefData[t.id];
+      saveBriefStore();
+      paintBriefAll();
+      toastMsg("현장용 값으로 되돌렸습니다");
+      return;
     }
   }
 
@@ -12884,6 +13418,12 @@ document.addEventListener("DOMContentLoaded", init);
     $$("#ijSeg [data-ijview]").forEach(b => b.addEventListener("click", () => setView(b.dataset.ijview)));
     $("#ijBriefCopy").addEventListener("click", copyBrief);
     $("#ijBriefPrev").addEventListener("click", () => { briefPrevOpen = !briefPrevOpen; paintPreview(); });
+    $("#ijBriefMake").addEventListener("click", () => refreshBriefImage(true));
+    $("#ijBriefPng").addEventListener("click", saveBriefPng);
+    $("#ijTourInfo").addEventListener("input", onBriefHeadEdit);
+    $("#ijTourInfo").addEventListener("change", onBriefHeadEdit);
+    $("#ijbSave").addEventListener("click", saveBriefCard);
+    $("#ijbReset").addEventListener("click", resetBriefCard);
     $("#ijtSave").addEventListener("click", saveTour);
     $("#ijcSave").addEventListener("click", saveCard);
     $("#ijImpAdd").addEventListener("click", addImported);
@@ -12956,6 +13496,7 @@ document.addEventListener("DOMContentLoaded", init);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else bind();
+  loadBriefStore();
 })();
 </script>
 </body>
