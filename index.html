@@ -12404,6 +12404,7 @@ document.addEventListener("DOMContentLoaded", init);
       else { state = { activeId: "", tours: [] }; setSave("서버 연결 실패", "err"); }
     }
     renderAll();
+    if (isBrief() && briefImgOn) refreshBriefImage(false);
   }
 
   /* ---------- 저장 (서버가 기준) ---------- */
@@ -13467,7 +13468,7 @@ document.addEventListener("DOMContentLoaded", init);
     if (unlocked) {
       const t = activeTour();
       if (t && !saving && !queued && !saveErr && Date.now() - lastLoadAt > 20000) loadData(true);
-      else renderAll();
+      else { renderAll(); if (isBrief() && briefImgOn) refreshBriefImage(false); }
       return;
     }
     let saved = "";
