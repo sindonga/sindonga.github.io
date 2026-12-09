@@ -10031,6 +10031,7 @@ document.addEventListener("DOMContentLoaded", init);
     const m = $("#ctOgModal"); if (!m) return;
     ogNewB64 = ""; ogNewInfo = null;
     const f = $("#ctOgFile"); if (f) f.value = "";
+    const tk = $("#ctOgTok"); if (tk) tk.value = "";   // 지난번에 넣다 만 토큰이 남지 않게
     const nw = $("#ctOgNewWrap"); if (nw) nw.hidden = true;
     const ni = $("#ctOgNewImg"); if (ni) ni.removeAttribute("src");
     const up = $("#ctOgUpload"); if (up) { up.disabled = true; up.textContent = "이미지 올리기"; }
@@ -10041,6 +10042,7 @@ document.addEventListener("DOMContentLoaded", init);
     renderOgTokenState();
     loadOgCurrent();
     m.hidden = false;
+    m.scrollTop = 0;   // 폰에서 다시 열었을 때 항상 맨 위부터
   }
   function closeOgModal() {
     const m = $("#ctOgModal"); if (m) m.hidden = true;
