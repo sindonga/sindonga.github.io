@@ -12394,10 +12394,24 @@ document.addEventListener("DOMContentLoaded", init);
     renderAll();
     resetIdle();
   }
-  // 손님에게 보여 줄 입주 정보는 현장 메모의 '입주 …' 줄만 꺼내 씁니다(비번 등 내부 메모 제외).
+  // 손님에게 보여 줄 입주 정보는 현장 메모의 '입주 …' 줄에서 날짜 부분만 꺼냅니다.
+  // (같은 줄에 붙은 '상태 별로'·'비쌈' 같은 내부 코멘트는 버립니다)
   function briefMove(c) {
     const line = String(c.memo || "").split(/\r?\n/).map(s => s.trim()).filter(s => /^입주/.test(s))[0] || "";
-    return line.slice(0, 80);
+    if (!line) return "";
+    const rest = line.replace(/^입주\s*/, "").replace(/\s+/g, " ").trim();
+    const core = rest.match(/^(?:즉시|바로|당장|미정|협의|[0-9]{4}\s*년(?:\s*[0-9]{1,2}\s*월(?:\s*[0-9]{1,2}\s*일)?)?|[0-9]{4}[-.\/][0-9]{1,2}(?:[-.\/][0-9]{1,2})?|[0-9]{1,2}\s*월(?:\s*[0-9]{1,2}\s*일)?|[0-9]{1,2}\s*일)/);
+    if (!core) return "";
+    let out = core[0];
+    let tail = rest.slice(out.length);
+    for (let k = 0; k < 4; k++) {
+      const t = tail.match(/^\s*(?:\((?:협의|예정|가능|조정)\)|하순|중순|초순|말|경|예정|협의)/);
+      if (!t) break;
+      const piece = t[0].trim();
+      out += piece.charAt(0) === "(" ? piece : " " + piece;
+      tail = tail.slice(t[0].length);
+    }
+    return ("입주 " + out).replace(/\s+/g, " ").slice(0, 40);
   }
   function briefTourHtml(t) {
     const inc = (t.cards || []).filter(c => !briefOff.has(c.id)).length;
