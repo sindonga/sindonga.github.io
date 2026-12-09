@@ -9,6 +9,8 @@
 <meta property="og:site_name" content="신동아공인중개사사무소">
 <meta property="og:title" content="계약 진행 일정 안내">
 <meta property="og:description" content="신동아공인중개사사무소 · 계약 진행 일정과 준비물을 확인하세요">
+<meta property="og:image" content="https://sindonga.github.io/og-image.png">
+<meta property="og:image:alt" content="신동아공인중개사사무소 · 계약 진행 일정 안내">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563EB'/%3E%3Ctext x='50' y='70' font-size='54' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3E%EC%8B%A0%3C/text%3E%3C/svg%3E">
 <style>
@@ -838,6 +840,32 @@ html.ct-customer .ct-wrap{max-width:600px; padding:0}
   .ct-kk-def-b .ct-btn{flex:0 0 auto} }
 .ct-hint.ok{color:#15803D; font-weight:800}
 .ct-hint.err{color:#B91C1C; font-weight:800}
+
+/* ---------- 🖼️ 카톡 미리보기 이미지(og-image) ---------- */
+.ct-og-sec{margin-top:12px; padding:11px 12px; border:1px solid #E2E8F0; background:#F8FAFC; border-radius:12px}
+.ct-og-h{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+.ct-og-h b{font-size:12.5px; color:#334155}
+.ct-og-h .sp{flex:1}
+.ct-og-cur{display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #E2E8F0; border-radius:10px; padding:6px; min-height:96px}
+.ct-og-cur img{display:block; max-width:100%; max-height:190px; width:auto; height:auto; border-radius:6px}
+.ct-og-file{display:block; width:100%; font-size:12px; color:#475569; background:#fff; border:1px dashed #C9D6E5; border-radius:10px; padding:9px 10px}
+.ct-og-file::file-selector-button{margin-right:10px; border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:800; color:#334155; cursor:pointer}
+.ct-og-new{margin-top:8px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #BFD3F5; border-radius:10px; padding:6px}
+.ct-og-new[hidden]{display:none}
+.ct-og-new img{display:block; max-width:100%; max-height:190px; width:auto; height:auto; border-radius:6px}
+.ct-og-meta{font-size:11.5px; color:var(--muted); line-height:1.55; margin-top:6px; word-break:break-all}
+.ct-og-meta.ok{color:#15803D; font-weight:800}
+.ct-og-meta.warn{color:#B45309; font-weight:800}
+.ct-og-meta.err{color:#B91C1C; font-weight:800}
+.ct-og-tok{display:flex; gap:6px; flex-wrap:wrap}
+.ct-og-tok input{flex:1; min-width:170px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; font-size:12.5px; font-family:inherit; background:#fff}
+.ct-og-tok input:focus{outline:none; border-color:#93B4FD; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.ct-og-help{font-size:11.5px; color:#64748B; line-height:1.6; margin-top:7px; word-break:keep-all}
+.ct-og-help a{color:var(--accent-ink); font-weight:800}
+.ct-og-note{margin-top:10px; padding:9px 11px; border:1px solid #DBEAFE; background:#EFF6FF; border-radius:10px; font-size:11.5px; line-height:1.6; color:#1E3A8A; word-break:keep-all}
+.ct-og-note[hidden]{display:none}
+.ct-og-note b{font-weight:800}
+@media (max-width:520px){ .ct-og-cur img, .ct-og-new img{max-height:150px} }
 
 .ct-ed-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:14px; border-top:1px solid var(--line)}
 .ct-ed-msg{font-size:12px; margin-top:8px; min-height:16px}
@@ -2321,6 +2349,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
           <span class="ct-hint" id="ctWho"></span>
           <span class="sp"></span>
           <button class="ct-btn" id="ctTplManage" title="자주 쓰는 챙길 것 묶음을 만들고 고칩니다">📋 템플릿 관리</button>
+          <button class="ct-btn" id="ctOg" title="카톡으로 링크를 보낼 때 뜨는 미리보기 사진(og-image)을 바꿉니다">🖼️ 미리보기 이미지</button>
           <button class="ct-btn" id="ctNew">＋ 새 계약</button>
           <button class="ct-btn" id="ctReload">↻ 새로고침</button>
           <button class="ct-btn" id="ctChangePin">PIN 변경</button>
@@ -2474,6 +2503,67 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
             <span class="sp"></span>
             <span class="ct-kk-status" id="ctKakaoStatus"></span>
             <button class="ct-btn pri" id="ctKakaoSave" type="button">문구 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 🖼️ 카톡 링크 미리보기 이미지 (모달) ============ -->
+      <div class="ct-modal" id="ctOgModal" hidden>
+        <div class="ct-modal-card" role="dialog" aria-modal="true" aria-labelledby="ctOgTitle">
+          <div class="ct-modal-h">
+            <b id="ctOgTitle">🖼️ 카톡 링크 미리보기 이미지</b>
+            <span class="ct-hint">카톡으로 링크를 보낼 때 사진으로 뜨는 그림</span>
+            <span class="sp"></span>
+            <button class="ct-btn mini" id="ctOgClose" type="button">닫기</button>
+          </div>
+          <div class="ct-kk-note">손님용 링크를 카톡·문자로 보내면 제목(<b>계약 진행 일정 안내</b>)과 함께 이 사진이 뜹니다. 모든 계약 링크에 <b>같은 사진 한 장</b>이 쓰이고, 바꾸면 저장소의 <b>og-image.png</b>가 새 사진으로 교체됩니다.</div>
+
+          <div class="ct-og-sec">
+            <div class="ct-og-h">
+              <b>지금 적용된 사진</b>
+              <span class="sp"></span>
+              <button class="ct-btn mini" id="ctOgRefresh" type="button" title="저장소에 올라간 최신 사진을 다시 불러옵니다">↻ 새로고침</button>
+            </div>
+            <div class="ct-og-cur"><img id="ctOgCurImg" alt="지금 적용된 카톡 미리보기 이미지"></div>
+            <div class="ct-og-meta" id="ctOgCurMeta"></div>
+            <div class="ct-og-meta" id="ctOgCurUrl" style="color:#94A3B8"></div>
+          </div>
+
+          <div class="ct-og-sec">
+            <div class="ct-og-h">
+              <b>새 사진 고르기</b>
+              <span class="ct-hint">권장 비율 1.91:1 · 1200×630 · PNG/JPG/WebP 무엇이든 가능</span>
+            </div>
+            <input type="file" id="ctOgFile" class="ct-og-file" accept="image/*">
+            <div class="ct-og-new" id="ctOgNewWrap" hidden><img id="ctOgNewImg" alt="올릴 사진 미리보기"></div>
+            <div class="ct-og-meta" id="ctOgNewMeta">사진을 고르면 가로 1200px에 맞춰 줄이고 PNG로 바꿔 미리 보여 줍니다.</div>
+          </div>
+
+          <div class="ct-og-sec">
+            <div class="ct-og-h">
+              <b>GitHub 토큰 <span class="ct-hint">(처음 한 번만)</span></b>
+              <span class="sp"></span>
+              <span class="ct-og-meta" id="ctOgTokState" style="margin:0"></span>
+            </div>
+            <div class="ct-og-tok">
+              <input type="password" id="ctOgTok" placeholder="ghp_… 토큰을 붙여넣으세요" autocomplete="off" spellcheck="false">
+              <button class="ct-btn" id="ctOgTokSave" type="button" title="이 기기 브라우저에만 저장합니다">저장</button>
+              <button class="ct-btn danger" id="ctOgTokDel" type="button" title="이 기기에 저장한 토큰을 지웁니다">삭제</button>
+            </div>
+            <div class="ct-og-help">
+              <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=sindonga-og-image" target="_blank" rel="noopener noreferrer">GitHub 토큰 발급 열기 ↗</a> — <b>repo</b> 권한을 체크(다른 항목은 그대로 두기)하고 만든 토큰을 위에 붙여넣으면 됩니다. 토큰은 <b>이 브라우저(이 기기)에만</b> 저장되고 코드·DB·서버에는 남지 않습니다. PC와 폰에서 각각 한 번씩 넣어 주세요.
+            </div>
+          </div>
+
+          <div class="ct-og-note" id="ctOgDone" hidden>
+            ✅ 올렸습니다. GitHub Pages 반영까지 <b>30초~1분</b>쯤 걸립니다. 이미 카톡으로 보낸 링크는 예전 사진이 남을 수 있으니, 아래 <b>카카오 캐시 새로고침</b>에 그 링크를 넣으면 사진까지 새로 뜹니다.
+          </div>
+
+          <div class="ct-modal-f">
+            <button class="ct-btn" id="ctOgKakaoDbg" type="button" title="카톡에 이미 보낸 링크의 미리보기 사진을 새로 고칩니다">카카오 캐시 새로고침 ↗</button>
+            <span class="sp"></span>
+            <span class="ct-og-meta" id="ctOgMsg" style="margin:0; max-width:280px"></span>
+            <button class="ct-btn pri" id="ctOgUpload" type="button" disabled>이미지 올리기</button>
           </div>
         </div>
       </div>
@@ -9882,6 +9972,272 @@ document.addEventListener("DOMContentLoaded", init);
     });
   }
 
+  /* ==========================================================
+     🖼️ 카톡 링크 미리보기 이미지 (og-image.png)
+     - 손님 링크를 카톡・문자로 보낼 때 뜼는 사진 한 장.
+     - 저장소(sindonga/sindonga.github.io)의 og-image.png 를 GitHub REST API 로 덮어쓴다.
+     - GitHub 토큰은 이 기기 localStorage 에만 둔다(코드・DB・서버 저장 금지).
+     ========================================================== */
+  const OG_REPO = "sindonga/sindonga.github.io";
+  const OG_PATH = "og-image.png";
+  const OG_URL = "https://sindonga.github.io/og-image.png";
+  const OG_KAKAO_DEBUGGER = "https://developers.kakao.com/tool/debugger/sharing";
+  const GH_TOKEN_STORE = "shindonga.gh.token.v1";
+  const OG_MAX_BYTES = 900 * 1024;      // GitHub contents API 한도(1MB) 아래
+  const OG_RATIO = 1200 / 630;
+  let ogNewB64 = "", ogNewInfo = null, ogBusy = false;
+
+  function ghToken() { try { return localStorage.getItem(GH_TOKEN_STORE) || ""; } catch (e) { return ""; } }
+  function setGhToken(t) {
+    try { if (t) localStorage.setItem(GH_TOKEN_STORE, t); else localStorage.removeItem(GH_TOKEN_STORE); } catch (e) { /* noop */ }
+  }
+  function ogKB(b) { return (b >= 1048576) ? (b / 1048576).toFixed(2) + "MB" : Math.max(1, Math.round(b / 1024)) + "KB"; }
+  function setOgMsg(text, kind) {
+    const st = $("#ctOgMsg"); if (!st) return;
+    st.textContent = text || "";
+    st.className = "ct-og-meta" + (kind ? " " + kind : "");
+  }
+  function renderOgTokenState() {
+    const st = $("#ctOgTokState"), inp = $("#ctOgTok"), del = $("#ctOgTokDel");
+    const t = ghToken();
+    if (st) {
+      if (t) { st.textContent = "이 기기에 저장됨 · 끝 " + t.slice(-4); st.className = "ct-og-meta ok"; }
+      else { st.textContent = "아직 없음"; st.className = "ct-og-meta warn"; }
+    }
+    if (inp) inp.placeholder = t ? "저장된 토큰 사용 중 · 바꿀 때만 새로 붙여넣기" : "ghp_… 토큰을 붙여넣으세요";
+    if (del) del.disabled = !t;
+  }
+
+  function loadOgCurrent() {
+    const img = $("#ctOgCurImg"), meta = $("#ctOgCurMeta"), urlEl = $("#ctOgCurUrl");
+    if (!img) return;
+    const url = OG_URL + "?t=" + Date.now();
+    if (meta) { meta.className = "ct-og-meta"; meta.textContent = "불러오는 중…"; }
+    if (urlEl) urlEl.textContent = url;
+    img.onload = () => {
+      if (meta) {
+        meta.className = "ct-og-meta ok";
+        meta.textContent = "og-image.png · " + img.naturalWidth + "×" + img.naturalHeight + "px" +
+          (img.naturalWidth && Math.abs(img.naturalWidth / img.naturalHeight - OG_RATIO) > 0.25 ? " · 비율이 1.91:1과 다름" : "");
+      }
+    };
+    img.onerror = () => {
+      if (meta) { meta.className = "ct-og-meta err"; meta.textContent = "사진을 불러오지 못했습니다 — 잠시 뒤 새로고침해 보세요"; }
+    };
+    img.src = url;
+  }
+
+  function openOgModal() {
+    const m = $("#ctOgModal"); if (!m) return;
+    ogNewB64 = ""; ogNewInfo = null;
+    const f = $("#ctOgFile"); if (f) f.value = "";
+    const nw = $("#ctOgNewWrap"); if (nw) nw.hidden = true;
+    const ni = $("#ctOgNewImg"); if (ni) ni.removeAttribute("src");
+    const up = $("#ctOgUpload"); if (up) { up.disabled = true; up.textContent = "이미지 올리기"; }
+    const done = $("#ctOgDone"); if (done) done.hidden = true;
+    const nm = $("#ctOgNewMeta");
+    if (nm) { nm.className = "ct-og-meta"; nm.textContent = "사진을 고르면 가로 1200px에 맞춰 줄이고 PNG로 바꿔 미리 보여 줍니다."; }
+    setOgMsg("", "");
+    renderOgTokenState();
+    loadOgCurrent();
+    m.hidden = false;
+  }
+  function closeOgModal() {
+    const m = $("#ctOgModal"); if (m) m.hidden = true;
+  }
+
+  /* 고른 사진 → 가로 최대 1200px・비율 유지 → PNG(base64).
+     1MB 를 넘을 것 같으면 조금씩 줄여 다시 굽는다(GitHub contents API 한도). */
+  function ogFileToPng(file) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onerror = () => reject(new Error("파일을 읽지 못했습니다"));
+      fr.onload = () => {
+        const im = new Image();
+        im.onerror = () => reject(new Error("이미지 형식을 읽지 못했습니다"));
+        im.onload = () => {
+          const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+          if (!w || !h) { reject(new Error("사진 크기를 알 수 없습니다")); return; }
+          const base = Math.min(1, 1200 / w);
+          const scales = [1, 0.9, 0.8, 0.7, 0.6, 0.5];
+          let out = null;
+          for (let i = 0; i < scales.length; i++) {
+            const cw = Math.max(1, Math.round(w * base * scales[i]));
+            const ch = Math.max(1, Math.round(h * base * scales[i]));
+            const cv = document.createElement("canvas");
+            cv.width = cw; cv.height = ch;
+            const cx = cv.getContext("2d");
+            cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cw, ch);   // 투명 배경이 검게 보이지 않게 흰 바탕
+            cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
+            cx.drawImage(im, 0, 0, cw, ch);
+            const url = cv.toDataURL("image/png");
+            const b64 = url.slice(url.indexOf(",") + 1);
+            out = { b64: b64, w: cw, h: ch, bytes: Math.round(b64.length * 3 / 4), origW: w, origH: h, scaledDown: scales[i] < 1 };
+            if (out.bytes <= OG_MAX_BYTES) break;
+          }
+          resolve(out);
+        };
+        im.src = String(fr.result);
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  async function ogTokenCheck(tok) {
+    const r = await fetch("https://api.github.com/repos/" + OG_REPO, {
+      headers: { "Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      cache: "no-store"
+    });
+    if (r.status === 401) { const e = new Error("토큰이 올바르지 않거나 만료됐습니다"); e.auth = true; throw e; }
+    if (r.status === 404) throw new Error("저장소를 볼 수 없습니다 — 토큰 권한(repo)과 조직(sindonga) 접근을 확인하세요");
+    if (!r.ok) throw new Error("토큰을 확인하지 못했습니다 (HTTP " + r.status + ")");
+    const j = await r.json().catch(() => ({}));
+    return { push: !!(j.permissions && j.permissions.push) };
+  }
+
+  async function ogPut(tok, b64) {
+    const api = "https://api.github.com/repos/" + OG_REPO + "/contents/" + OG_PATH;
+    const H = {
+      "Authorization": "Bearer " + tok,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let sha = "";
+      const g = await fetch(api + "?ref=main&t=" + Date.now(), { headers: H, cache: "no-store" });
+      if (g.ok) { const gj = await g.json().catch(() => ({})); sha = gj.sha || ""; }
+      else if (g.status === 401) { const e = new Error("토큰이 올바르지 않거나 만료됐습니다"); e.auth = true; throw e; }
+      else if (g.status === 403) throw new Error("권한이 없습니다 — 토큰의 repo 권한을 확인하세요");
+      else if (g.status !== 404) throw new Error("지금 사진을 확인하지 못했습니다 (HTTP " + g.status + ")");
+      const body = {
+        message: "🖼️ 카톡 미리보기 이미지(og-image.png) 교체 — 도구함 관리자 화면",
+        content: b64,
+        branch: "main"
+      };
+      if (sha) body.sha = sha;
+      const p = await fetch(api, {
+        method: "PUT",
+        headers: Object.assign({ "Content-Type": "application/json" }, H),
+        body: JSON.stringify(body)
+      });
+      const pj = await p.json().catch(() => ({}));
+      if (p.ok) return (pj.commit && pj.commit.sha) || "";
+      const m = String((pj && pj.message) || "");
+      if (p.status === 409) { lastErr = new Error("방금 저장소가 바뀌었습니다 — 다시 시도해 주세요"); continue; }
+      if (p.status === 401) { const e = new Error("토큰이 올바르지 않거나 만료됐습니다"); e.auth = true; throw e; }
+      if (p.status === 403) throw new Error("권한이 없습니다 — 토큰의 repo 권한과 조직 접근을 확인하세요");
+      if (p.status === 404) throw new Error("저장소를 찾지 못했습니다 — 토큰의 repo 권한과 조직(sindonga) 접근을 확인하세요");
+      if (p.status === 413 || p.status === 422) throw new Error("GitHub가 사진을 받지 않았습니다(용량 초과 가능) — 더 작은 사진으로 시도해 주세요" + (m ? " · " + m : ""));
+      throw new Error("올리지 못했습니다 (HTTP " + p.status + (m ? " · " + m : "") + ")");
+    }
+    throw lastErr || new Error("올리지 못했습니다");
+  }
+
+  async function uploadOg() {
+    if (ogBusy) return;
+    const up = $("#ctOgUpload");
+    if (!ogNewB64) { setOgMsg("새 사진을 먼저 고르세요.", "err"); return; }
+    const tok = ghToken();
+    if (!tok) { setOgMsg("GitHub 토큰을 먼저 저장하세요(처음 한 번만).", "err"); const i = $("#ctOgTok"); if (i) { try { i.focus(); } catch (e) { /* noop */ } } return; }
+    ogBusy = true;
+    if (up) { up.disabled = true; up.textContent = "올리는 중…"; }
+    setOgMsg("올리는 중…", "");
+    try {
+      const commit = await ogPut(tok, ogNewB64);
+      const done = $("#ctOgDone"); if (done) done.hidden = false;
+      setOgMsg("올렸습니다 · 커밋 " + String(commit).slice(0, 7) + " · 30초~1분 뒤 반영", "ok");
+      toastMsg("미리보기 사진을 올렸습니다");
+      setTimeout(loadOgCurrent, 20000);
+    } catch (e) {
+      setOgMsg((e && e.message) || "올리지 못했습니다", "err");
+      if (e && e.auth) { setGhToken(""); renderOgTokenState(); }
+    } finally {
+      ogBusy = false;
+      if (up) { up.textContent = "이미지 올리기"; up.disabled = !ogNewB64; }
+    }
+  }
+
+  function bindOgUI() {
+    const modal = $("#ctOgModal");
+    if (!modal) return;
+    const close = $("#ctOgClose"); if (close) close.addEventListener("click", closeOgModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeOgModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !modal.hidden) closeOgModal();
+    });
+    const refresh = $("#ctOgRefresh"); if (refresh) refresh.addEventListener("click", () => { loadOgCurrent(); });
+
+    /* 새 사진 고르기 → Canvas 로 줄이고 PNG 로 */
+    const file = $("#ctOgFile");
+    if (file) file.addEventListener("change", async () => {
+      const f = (file.files && file.files[0]) || null;
+      const nm = $("#ctOgNewMeta"), nw = $("#ctOgNewWrap"), ni = $("#ctOgNewImg"), up = $("#ctOgUpload");
+      ogNewB64 = ""; ogNewInfo = null;
+      if (up) up.disabled = true;
+      if (nw) nw.hidden = true;
+      setOgMsg("", "");
+      if (!f) return;
+      if (nm) { nm.className = "ct-og-meta"; nm.textContent = "사진을 처리하는 중…"; }
+      if (f.type && !/^image\//.test(f.type)) {
+        if (nm) { nm.className = "ct-og-meta err"; nm.textContent = "이미지 파일이 아닙니다(PNG·JPG·WebP)."; }
+        return;
+      }
+      try {
+        const r = await ogFileToPng(f);
+        ogNewB64 = r.b64; ogNewInfo = r;
+        if (ni) ni.src = "data:image/png;base64," + r.b64;
+        if (nw) nw.hidden = false;
+        if (up) up.disabled = false;
+        const offRatio = Math.abs(r.w / r.h - OG_RATIO) > 0.25;
+        let note = "올릴 사진: " + r.w + "×" + r.h + "px · " + ogKB(r.bytes) + " (원본 " + r.origW + "×" + r.origH + ")";
+        if (r.scaledDown) note += " · 1MB 한도에 맞춰 줄였습니다";
+        if (offRatio) note += " · 비율이 1.91:1과 달라 카톡에서 위아래가 잘릴 수 있습니다";
+        if (nm) { nm.className = "ct-og-meta " + (offRatio ? "warn" : "ok"); nm.textContent = note; }
+      } catch (e) {
+        if (nm) { nm.className = "ct-og-meta err"; nm.textContent = "사진을 바꾸지 못했습니다: " + ((e && e.message) || "오류"); }
+      }
+    });
+
+    /* GitHub 토큰 — 이 기기 localStorage 에만 */
+    const tokSave = $("#ctOgTokSave");
+    if (tokSave) tokSave.addEventListener("click", async () => {
+      const inp = $("#ctOgTok");
+      const t = ((inp && inp.value) || "").trim();
+      if (!t) { setOgMsg("토큰을 붙여넣고 저장을 누르세요.", "err"); if (inp) { try { inp.focus(); } catch (e) { /* noop */ } } return; }
+      tokSave.disabled = true; tokSave.textContent = "확인 중…";
+      try {
+        const r = await ogTokenCheck(t);
+        setGhToken(t);
+        if (inp) inp.value = "";
+        renderOgTokenState();
+        if (r.push) { setOgMsg("토큰을 저장했습니다(이 기기만) · 저장소 쓰기 권한 확인됨", "ok"); toastMsg("GitHub 토큰을 저장했습니다"); }
+        else setOgMsg("토큰은 저장했습니다. 다만 쓰기(push) 권한이 보이지 않습니다 — 발급 때 repo 권한을 체크했는지 확인하세요.", "warn");
+      } catch (e) {
+        setGhToken("");
+        renderOgTokenState();
+        setOgMsg((e && e.message) || "토큰을 확인하지 못했습니다", "err");
+      } finally {
+        tokSave.disabled = false; tokSave.textContent = "저장";
+      }
+    });
+    const tokDel = $("#ctOgTokDel");
+    if (tokDel) tokDel.addEventListener("click", () => {
+      if (!ghToken()) { setOgMsg("저장된 토큰이 없습니다.", ""); return; }
+      if (!window.confirm("이 기기에 저장한 GitHub 토큰을 지울까요? (사진을 올리려면 다시 넣어야 합니다)")) return;
+      setGhToken("");
+      renderOgTokenState();
+      setOgMsg("이 기기의 토큰을 지웠습니다.", "");
+    });
+
+    const upload = $("#ctOgUpload"); if (upload) upload.addEventListener("click", uploadOg);
+    const dbg = $("#ctOgKakaoDbg");
+    if (dbg) dbg.addEventListener("click", () => {
+      setOgMsg("열린 카카오 디버거에 손님 링크를 붙여넣고 '캐시 초기화'를 누르세요.", "");
+      window.open(OG_KAKAO_DEBUGGER, "_blank", "noopener");
+    });
+  }
+
   function lockOut() {
     unlocked = false;
     pin = "";
@@ -10294,6 +10650,7 @@ document.addEventListener("DOMContentLoaded", init);
       window.open(shareUrlOf(ed.id), "_blank");
     });
     $("#ctKakao").addEventListener("click", () => openKakaoModal());
+    $("#ctOg").addEventListener("click", () => openOgModal());
     $("#ctChangePin").addEventListener("click", async () => {
       const a = window.prompt("새 관리자 PIN (6자 이상)");
       if (!a) return;
@@ -10312,6 +10669,7 @@ document.addEventListener("DOMContentLoaded", init);
     // 대표 이벤트 위임
     bindTemplateUI();
     bindKakaoUI();
+    bindOgUI();
     $("#ctList").addEventListener("click", async e => {
       const row = e.target.closest(".ct-row"); if (!row) return;
       const actEl = e.target.closest("[data-act]");
@@ -10621,6 +10979,11 @@ document.addEventListener("DOMContentLoaded", init);
     loadKakaoDefault: loadKakaoDefault,
     persistKakaoDefault: persistKakaoDefault,
     openKakaoModal: openKakaoModal,
+    /* 🖼️ 카톡 미리보기 이미지(og-image) (검증·디버그용) */
+    openOgModal: openOgModal,
+    closeOgModal: closeOgModal,
+    ogToPng: ogFileToPng,
+    ogState: () => ({ token: !!ghToken(), hasNew: !!ogNewB64, info: ogNewInfo, url: OG_URL + "?t=" + Date.now() }),
     /* 📑 손님 화면 단계 선택 (검증·디버그용) */
     sharePaint: () => { if (share) paintShare(); },
     shareSel: () => selStage
