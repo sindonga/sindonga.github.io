@@ -577,7 +577,7 @@
   #view-maemul .mm-meta select{border:1px solid var(--mm-line); border-radius:8px; padding:6px 8px; font-size:12.5px; font-weight:800; color:var(--mm-navy); background:#fff; cursor:pointer}
   #view-maemul .mm-meta select:focus{outline:none; border-color:#9DBBFB; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
   #view-maemul .mm-editor{background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); overflow-x:auto}
-  #view-maemul table.mm-ed{border-collapse:collapse; width:100%; min-width:1442px; font-size:12.5px}
+  #view-maemul table.mm-ed{border-collapse:collapse; width:100%; min-width:1660px; font-size:12.5px}
   #view-maemul table.mm-ed th,#view-maemul table.mm-ed td{border-bottom:1px solid #EEF1F6; padding:2px 3px; text-align:left}
   #view-maemul table.mm-ed th{background:#F7F9FC; color:#475569; font-size:11.5px; font-weight:800; padding:8px 6px; white-space:nowrap}
   #view-maemul table.mm-ed tbody tr:last-child td{border-bottom:0}
@@ -587,6 +587,14 @@
   #view-maemul table.mm-ed th.mm-our{background:#EEF3FB; color:var(--mm-navy); border-left:1px solid #DDE5F1}
   #view-maemul table.mm-ed td.mm-our{background:#FBFCFE; border-left:1px solid #EDF1F7}
   #view-maemul table.mm-ed td.mm-x{width:46px; text-align:center}
+  /* X표(✕)·X 사유 열 — 켜면 카드 본문에 빨간 X가 그려지고 사유는 카드 아래 ※ 로 나옵니다. */
+  #view-maemul table.mm-ed th.mm-xc,#view-maemul table.mm-ed td.mm-xc{width:44px; min-width:44px; text-align:center; padding:2px 2px}
+  #view-maemul table.mm-ed th.mm-xr,#view-maemul table.mm-ed td.mm-xr{width:178px; min-width:162px}
+  #view-maemul table.mm-ed td.mm-xon{background:#FFF7F6}
+  #view-maemul .mm-xbtn{width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:1px solid #D7DEE9; border-radius:6px; background:#fff; color:#B9C2CF; font-size:12px; font-weight:900; line-height:1; cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none; font-family:inherit}
+  #view-maemul .mm-xbtn:hover{border-color:#E7B4B4; color:#B42318}
+  #view-maemul .mm-xbtn[aria-pressed="true"]{border-color:#D92D20; background:#FEF3F2; color:#D92D20}
+  #view-maemul table.mm-ed input::placeholder{color:#A8B1BF}
   /* 순서(▲▼) 열 — 표를 옆으로 밀어도 왼쪽에 붙어 있어 폰에서도 바로 누를 수 있습니다. */
   #view-maemul table.mm-ed th.mm-mv,#view-maemul table.mm-ed td.mm-mv{width:82px; min-width:82px; padding:2px 3px; text-align:center; position:sticky; left:0}
   #view-maemul table.mm-ed th.mm-mv{z-index:3; box-shadow:1px 0 0 #E4E9F1}
@@ -630,8 +638,11 @@
   #mmSheet .mm-card dl{margin:0; display:grid; grid-template-columns:62px 1fr; row-gap:2px; font-size:12.5px}
   #mmSheet .mm-card dt{color:#7A8594}
   #mmSheet .mm-card dd{margin:0; font-weight:500}
+  #mmSheet .mm-body{position:relative; display:flow-root}
+  #mmSheet .mm-xsvg{position:absolute; left:0; top:0; width:100%; height:100%; display:block; pointer-events:none}
   #mmSheet .mm-ft{margin-top:6px; padding-top:5px; border-top:1px dashed var(--mm-line); font-size:12.5px; line-height:1.4}
   #mmSheet .mm-warn{display:block; margin-top:3px; color:#B42318; font-weight:700}
+  #mmSheet .mm-xr{display:block; margin-top:6px; color:#D92D20; font-size:13px; font-weight:800; letter-spacing:-.2px; line-height:1.35}
   #mmSheet .mm-own{margin-top:6px; padding-top:5px; border-top:1px dashed var(--mm-line); display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 7px; font-size:11.5px; color:#3A4658; line-height:1.45}
   #mmSheet .mm-own-l{flex:none; padding:1px 5px; border-radius:3px; background:var(--mm-navy); color:#fff; font-size:10px; font-weight:800; letter-spacing:0}
   #mmSheet .mm-own b{font-size:12.5px; color:var(--mm-navy); font-weight:800; letter-spacing:-.2px}
@@ -2619,8 +2630,16 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         <tbody></tbody>
       </table>
     </div>
+    <datalist id="mmXList">
+      <option value="현재 예약중"></option>
+      <option value="날짜가 늦음"></option>
+      <option value="계약 진행중"></option>
+      <option value="임대인 사정"></option>
+      <option value="보증금 조정 필요"></option>
+      <option value="손님 조건과 다름"></option>
+    </datalist>
     <div class="mm-hint warn" id="mmCnt"></div>
-    <div class="mm-hint">금액은 만원 단위 숫자로 입력(예 6000, 매매 85000). 관리비는 21만/없으면 -. <b>구분</b>을 [매매]·[전세]로 고르면 가격 칸이 매매가·전세금으로 바뀝니다. [자동]은 비고의 매매/전세로 판별하고, 비고가 없는데 월세가 0·비어 있으면 전세로 봅니다. 입력 내용은 이 브라우저에 자동 저장됩니다. 표 맨 앞 <b>▲ ▼</b>를 누르면 매물 순서가 바뀌고 미리보기 카드 순서도 함께 바뀝니다. 오른쪽 <b>부동산·부동산 전화·매물번호</b>는 <b>[🏢 우리용]</b> 양식에서만 카드에 나오고, <b>[👤 손님 안내용]</b>으로 저장·인쇄하면 표시되지 않습니다.</div>
+    <div class="mm-hint">금액은 만원 단위 숫자로 입력(예 6000, 매매 85000). 관리비는 21만/없으면 -. <b>구분</b>을 [매매]·[전세]로 고르면 가격 칸이 매매가·전세금으로 바뀝니다. [자동]은 비고의 매매/전세로 판별하고, 비고가 없는데 월세가 0·비어 있으면 전세로 봅니다. 입력 내용은 이 브라우저에 자동 저장됩니다. 표 맨 앞 <b>▲ ▼</b>를 누르면 매물 순서가 바뀌고 미리보기 카드 순서도 함께 바뀝니다. 매물이 나갔거나 보류된 건은 행마다 있는 <b>✕</b>를 눌러 X표를 켜고 옆 <b>X 사유</b> 칸에 사유(예: 현재 예약중)를 적으면 카드 본문에 빨간 X가 그려지고 카드 아래에 <b>※ 사유</b>가 함께 나옵니다(사유만 적어도 X표가 함께 켜집니다 · 이미지·인쇄에도 그대로). 오른쪽 <b>부동산·부동산 전화·매물번호</b>는 <b>[🏢 우리용]</b> 양식에서만 카드에 나오고, <b>[👤 손님 안내용]</b>으로 저장·인쇄하면 표시되지 않습니다.</div>
     <div class="mm-hint mm-scroll-note">📱 표와 미리보기는 옆으로 밀어서 볼 수 있습니다.</div>
     <div class="mm-wrap"><div id="mmSheet"></div></div>
   </div>
@@ -2859,8 +2878,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
 (function () {
   "use strict";
   var KEY = "sindonga.maemul.v1";
-  var COLS = 15;       /* 12칸 + 우리용 3칸(부동산·부동산 전화·매물번호) */
   var COLS_BASE = 12;  /* 손님 안내용이 쓰는 기본 12칸 */
+  var X_COL = 15;      /* 16번째 칸 — X표 상태("1" 또는 빈 값) */
+  var XR_COL = 16;     /* 17번째 칸 — X 사유(카드 아래 ※) */
+  var COLS = 17;       /* 12칸 + 우리용 3칸(부동산·부동산 전화·매물번호) + X표·X 사유 2칸 */
   var META = ["mmTitle", "mmDate", "mmOffice", "mmTel"];
   var HEADS = ["단지", "동/층", "보증금", "월세", "관리비", "공급㎡", "전용㎡", "구조", "향", "입주", "특징", "비고", "부동산(중개사)", "부동산 전화", "매물번호"];
   var DEALS = ["auto", "월세", "전세", "매매"];
@@ -2896,6 +2917,24 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     a = Array.isArray(a) ? a.slice(0, COLS) : [];
     while (a.length < COLS) a.push("");
     return a.map(function (x) { return x == null ? "" : String(x); });
+  }
+  /* X표 켬/끔 — 옛 저장값·직접 입력도 "1"·"true"·"x" 같은 값을 모두 켜짐으로 본다. */
+  function xOn(r) {
+    var v = String(r && r[X_COL] != null ? r[X_COL] : "").trim().toLowerCase();
+    return !(v === "" || v === "0" || v === "false" || v === "n" || v === "no" || v === "off");
+  }
+  /* X 사유 — 앞에 붙인 ※ 는 떼어 내 카드에서 ※가 두 번 찍히지 않게 한다. */
+  function xText(r) {
+    return String(r && r[XR_COL] != null ? r[XR_COL] : "").replace(/^\s*※+\s*/, "").replace(/\s+/g, " ").trim();
+  }
+  /* 카드 본문(가격~입주) 위에 그리는 빨간 X.
+     CSS 배경·변환이 아니라 SVG 선으로 그려 html2canvas(PNG 저장·이미지 복사)와 인쇄에서도 그대로 찍히게 한다.
+     viewBox 없이 % 좌표를 쓰므로 카드 높이가 달라져도(=우리용·인쇄) X가 본문 모서리에 맞게 따라간다. */
+  function xMarkSvg() {
+    return '<svg class="mm-xsvg" width="100%" height="100%" aria-hidden="true" focusable="false">' +
+      '<line x1="1.2%" y1="3%" x2="98.8%" y2="97%" stroke="#E0352B" stroke-width="2.4" stroke-linecap="round"></line>' +
+      '<line x1="98.8%" y1="3%" x2="1.2%" y2="97%" stroke="#E0352B" stroke-width="2.4" stroke-linecap="round"></line>' +
+      "</svg>";
   }
 
   /* ---------- 거래유형과 금액 표기 ---------- */
@@ -3040,7 +3079,10 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     else if (m === "월세") hd[2] = "보증금(만원)";
     else hd[2] = "보증금/전세금/매매가";
     var table = $("mmEd");
-    table.tHead.innerHTML = "<tr><th class=\"mm-mv\">순서</th>" + hd.map(function (h, j) {
+    table.tHead.innerHTML = "<tr><th class=\"mm-mv\">순서</th>" +
+      '<th class="mm-xc" title="누르면 카드 본문에 빨간 X표가 그려집니다">X표</th>' +
+      '<th class="mm-xr" title="X 사유 — 카드 아래에 ※ 빨간 글씨로 나옵니다">X 사유</th>' +
+      hd.map(function (h, j) {
       var cls = j === 3 && off ? "mm-off" : (j >= COLS_BASE ? "mm-our" : "");
       var ttl = j === 3 && off ? ' title="' + esc(m) + ' 모드에서는 쓰지 않습니다"'
         : (j >= COLS_BASE ? ' title="🏢 우리용 양식에서만 카드에 나옵니다"' : "");
@@ -3054,9 +3096,15 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
         ' title="' + (i === 0 ? "첫번째 매물입니다" : "이 매물을 위로") + '" aria-label="' + (i + 1) + '번 매물 위로 이동">▲</button>' +
         '<button type="button" class="mm-mvb" data-mvdown="' + i + '"' + (i === n - 1 ? " disabled" : "") +
         ' title="' + (i === n - 1 ? "마지막 매물입니다" : "이 매물을 아래로") + '" aria-label="' + (i + 1) + '번 매물 아래로 이동">▼</button></div></td>';
-      return "<tr>" + mv + r.map(function (v, j) {
+      var xon = xOn(r);
+      var xc = '<td class="mm-xc' + (xon ? " mm-xon" : "") + '"><button type="button" class="mm-xbtn" data-mxx="' + i +
+        '" aria-pressed="' + (xon ? "true" : "false") + '" title="' + (xon ? "X표를 끕니다" : "X표를 켭니다(카드에 빨간 X)") +
+        '" aria-label="' + (i + 1) + '번 매물 X표">✕</button></td>';
+      var xr = '<td class="mm-xr"><input data-mi="' + i + '" data-mj="' + XR_COL + '" value="' + esc(r[XR_COL]) +
+        '" placeholder="예: 현재 예약중" aria-label="' + (i + 1) + '번 매물 X 사유" list="mmXList" autocomplete="off"></td>';
+      return "<tr>" + mv + xc + xr + HEADS.map(function (h, j) {
         var cls = j === 3 && off ? "mm-off" : (j >= COLS_BASE ? "mm-our" : "");
-        return '<td' + (cls ? ' class="' + cls + '"' : "") + '><input data-mi="' + i + '" data-mj="' + j + '" value="' + esc(v) + '" aria-label="' + esc(hd[j] || "") + '"></td>';
+        return '<td' + (cls ? ' class="' + cls + '"' : "") + '><input data-mi="' + i + '" data-mj="' + j + '" value="' + esc(r[j]) + '" aria-label="' + esc(hd[j] || "") + '"></td>';
       }).join("") + '<td class="mm-x"><button type="button" class="mm-del" data-mdel="' + i + '">삭제</button></td></tr>';
     }).join("");
   }
@@ -3074,17 +3122,22 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       var cx = r[0], dh = r[1], mf = r[4], sp = r[5], ex = r[6];
       var st = r[7], dir = r[8], mv = r[9], ft = r[10], nt = noteText(r[11]);
       var type = types[i];
+      var xon = xOn(r), xr = xText(r);
       var tag = (type !== "월세" || mixed) ? '<span class="mm-tag">' + esc(type) + "</span>" : "";
       return '<div class="mm-card"><span class="mm-no">' + (i + 1) + "</span>" +
         '<div class="mm-cx">' + esc(cx) + tag + "</div>" +
         '<div class="mm-dh">' + esc(dh) + "</div>" +
-        '<div class="mm-pr">' + priceHtml(r, type) + "</div>" +
-        "<dl><dt>관리비</dt><dd>" + (esc(mf) || "-") + "</dd>" +
-        "<dt>면적</dt><dd>공급 " + esc(sp) + " / 전용 " + esc(ex) + "㎡</dd>" +
-        "<dt>구조</dt><dd>" + esc(st) + "</dd>" +
-        "<dt>향</dt><dd>" + esc(dir) + "</dd>" +
-        "<dt>입주</dt><dd>" + esc(mv) + "</dd></dl>" +
-        ((ft || nt) ? '<div class="mm-ft">' + esc(ft) + (nt ? '<span class="mm-warn">※ ' + esc(nt) + "</span>" : "") + "</div>" : "") +
+        '<div class="mm-body">' +
+          '<div class="mm-pr">' + priceHtml(r, type) + "</div>" +
+          "<dl><dt>관리비</dt><dd>" + (esc(mf) || "-") + "</dd>" +
+          "<dt>면적</dt><dd>공급 " + esc(sp) + " / 전용 " + esc(ex) + "㎡</dd>" +
+          "<dt>구조</dt><dd>" + esc(st) + "</dd>" +
+          "<dt>향</dt><dd>" + esc(dir) + "</dd>" +
+          "<dt>입주</dt><dd>" + esc(mv) + "</dd></dl>" +
+          (xon ? xMarkSvg() : "") +
+        "</div>" +
+        ((ft || nt || (xon && xr)) ? '<div class="mm-ft">' + esc(ft) + (nt ? '<span class="mm-warn">※ ' + esc(nt) + "</span>" : "") +
+          ((xon && xr) ? '<span class="mm-xr">※ ' + esc(xr) + "</span>" : "") + "</div>" : "") +
         ownHtml(r, fm) +
         "</div>";
     }).join("");
@@ -3248,11 +3301,37 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     ed.addEventListener("input", function (e) {
       var t = e.target;
       if (!t || t.dataset == null || t.dataset.mi == null) return;
-      rows[Number(t.dataset.mi)][Number(t.dataset.mj)] = t.value;
+      var i = Number(t.dataset.mi), j = Number(t.dataset.mj);
+      rows[i][j] = t.value;
+      /* X 사유만 적어도 X표가 함께 켜지게 한다(사유는 X표의 사유이므로 따로 놀지 않게). */
+      if (j === XR_COL && String(t.value || "").trim() !== "" && !xOn(rows[i])) {
+        rows[i][X_COL] = "1";
+        var tr = t.closest ? t.closest("tr") : null;
+        var xb = tr && tr.querySelector ? tr.querySelector("[data-mxx]") : null;
+        if (xb) {
+          xb.setAttribute("aria-pressed", "true");
+          xb.title = "X표를 끕니다";
+          var xtd = xb.closest("td");
+          if (xtd) xtd.classList.add("mm-xon");
+        }
+      }
       all();
     });
     ed.addEventListener("click", function (e) {
       var t = e.target;
+      var xb = t.closest ? t.closest("[data-mxx]") : null;
+      if (xb) {
+        var xi = Number(xb.dataset.mxx);
+        if (!rows[xi]) return;
+        rows[xi][X_COL] = xOn(rows[xi]) ? "" : "1";
+        var on = xOn(rows[xi]);
+        xb.setAttribute("aria-pressed", on ? "true" : "false");
+        xb.title = on ? "X표를 끕니다" : "X표를 켭니다(카드에 빨간 X)";
+        var xtd = xb.closest("td");
+        if (xtd) xtd.classList.toggle("mm-xon", on);
+        all();
+        return;
+      }
       var up = t.closest ? t.closest("[data-mvup]") : null;
       if (up) { moveRow(Number(up.dataset.mvup), -1); return; }
       var down = t.closest ? t.closest("[data-mvdown]") : null;
@@ -3293,7 +3372,7 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     });
     $("mmSample").addEventListener("click", function () {
       if (rows.length && !confirm("현재 내용을 지우고 예시 5건을 불러올까요?")) return;
-      rows = sampleFor(mode()).map(function (r) { return r.slice(); });
+      rows = sampleFor(mode()).map(padRow);
       editor(); all();
     });
     $("mmImport").addEventListener("click", doImport);
