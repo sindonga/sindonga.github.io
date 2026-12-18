@@ -13091,6 +13091,7 @@ document.addEventListener("DOMContentLoaded", init);
     const next = v === "brief" ? "brief" : "field";
     if (next === view) { if (next === "brief") refreshBriefImage(false); return; }
     view = next;
+    if (view === "brief") { briefContracts = null; briefContractsLoading = false; }   // 계약 목록은 손님 브리핑을 열 때마다 새로 불러온다
     applyMode();
     renderAll();
     if (view === "brief") refreshBriefImage(false);
