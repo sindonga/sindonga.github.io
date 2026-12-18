@@ -1375,10 +1375,110 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
     #view-imjang .ij-imp-row .p{grid-column:2; max-width:none; font-size:12.5px}
   }
 
+/* ============================ 🔗 임장 브리핑 손님 공유 (?b=) ============================ */
+html.ijb-customer .appbar{display:none !important}
+html.ijb-customer body{background:#FFFFFF}
+html.ijb-customer .view{display:none !important}
+html.ijb-customer #view-imjang{display:block !important}
+html.ijb-customer #view-imjang .ij-wrap{max-width:640px; padding:0 0 40px}
+html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !important}
+#ijbShare{display:block; background:#fff; color:#0F172A; -webkit-text-size-adjust:100%}
+#ijbShare[hidden]{display:none}
+#ijbShare .ijb-head{padding:26px 20px 18px; text-align:center; border-bottom:1px solid #EEF1F6}
+#ijbShare .ijb-kicker{font-size:11.5px; font-weight:800; color:#7C8899; letter-spacing:.02em}
+#ijbShare .ijb-head h1{margin:9px 0 8px; font-size:22px; letter-spacing:-.6px; font-weight:800; word-break:keep-all}
+#ijbShare .ijb-sub{font-size:12.5px; color:#64748B; line-height:1.6; word-break:keep-all}
+#ijbShare .ijb-intro{margin:10px 0 0; font-size:13px; color:#475569; line-height:1.65; white-space:pre-wrap; word-break:break-word}
+#ijbShare .ijb-tabs{display:flex; gap:4px; background:#EDF1F7; border:1px solid #DCE3EC; border-radius:12px; padding:4px; margin:14px 16px 0; position:sticky; top:0; z-index:5}
+#ijbShare .ijb-tabs[hidden]{display:none}
+#ijbShare .ijb-tabs button{flex:1; border:0; background:transparent; border-radius:9px; padding:10px 6px; font-size:13.5px; font-weight:900; color:#5B6B80; cursor:pointer; letter-spacing:-.3px}
+#ijbShare .ijb-tabs button.on{background:#fff; color:#1F3A5F; box-shadow:0 1px 3px rgba(16,24,40,.16)}
+#ijbShare .ijb-tabs button.on[data-ijbtab="contract"]{color:#1D4ED8}
+#ijbShare .ijb-pad{padding:0 16px}
+#ijbShare .ijb-sec{margin-top:18px}
+#ijbShare .ijb-sec-h{display:flex; align-items:baseline; gap:7px; margin:0 2px 9px; font-size:15.5px; color:#1F3A5F; letter-spacing:-.3px}
+#ijbShare .ijb-sec-h span{font-size:12px; font-weight:800; color:#64748B}
+#ijbShare .ijb-sec-sub{margin:-3px 2px 9px; font-size:12px; color:#64748B; line-height:1.55}
+#ijbShare .ijb-sec.visited{margin-top:24px; padding-top:16px; border-top:2px dashed #D9E1EB}
+#ijbShare .ijb-sec.visited .ijb-sec-h{color:#0E7490}
+#ijbShare .ijb-card{background:#fff; border:1px solid #DCE3EC; border-radius:14px; box-shadow:0 1px 2px rgba(16,24,40,.05); padding:13px 14px; margin-bottom:12px}
+#ijbShare .ijb-ctop{display:flex; align-items:flex-start; gap:9px}
+#ijbShare .ijb-no{width:23px; height:23px; border-radius:50%; background:#1F3A5F; color:#fff; font-size:12px; font-weight:900; display:flex; align-items:center; justify-content:center; flex:none; margin-top:3px}
+#ijbShare .ijb-ctop .w{flex:1 1 0; min-width:0}
+#ijbShare .ijb-apt{margin:0; font-size:17px; font-weight:900; color:#0F172A; letter-spacing:-.4px; line-height:1.32; word-break:keep-all}
+#ijbShare .ijb-dong{font-size:13.5px; font-weight:800; color:#475569; margin-left:5px}
+#ijbShare .ijb-time{font-size:12px; font-weight:900; color:#B45309; font-variant-numeric:tabular-nums; margin-top:2px}
+#ijbShare .ijb-vtag{display:inline-block; font-size:11.5px; font-weight:900; color:#0E7490; background:#E0F2FE; border-radius:999px; padding:3px 9px; margin-top:4px}
+#ijbShare .ijb-price{display:flex; align-items:center; gap:7px; font-size:16.5px; font-weight:900; color:#1E3A8A; margin:8px 0 5px; letter-spacing:-.3px; font-variant-numeric:tabular-nums; flex-wrap:wrap}
+#ijbShare .ijb-deal{font-size:11px; font-weight:900; color:#fff; background:#2563EB; border-radius:6px; padding:2px 7px; letter-spacing:0}
+#ijbShare .ijb-deal.jeonse{background:#0E7490}
+#ijbShare .ijb-deal.wolse{background:#7C3AED}
+#ijbShare .ijb-deal.etc{background:#64748B}
+#ijbShare .ijb-meta{font-size:12.5px; color:#475569; line-height:1.55; word-break:break-word}
+#ijbShare .ijb-feat{font-size:12.5px; color:#0F172A; font-weight:700; margin-top:3px; word-break:break-word}
+#ijbShare .ijb-move{font-size:12.5px; color:#0E7490; font-weight:800; margin-top:4px}
+#ijbShare .ijb-note{margin-top:8px; font-size:12.5px; color:#1E3A8A; background:#EEF6FF; border:1px solid #D6E6FF; border-left:4px solid #2563EB; border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-word; line-height:1.55; font-weight:600}
+#ijbShare .ijb-fb{margin-top:12px; padding-top:11px; border-top:1px dashed #DCE3EC}
+#ijbShare .ijb-fb-q{font-size:12.5px; font-weight:900; color:#1F3A5F; margin-bottom:4px}
+#ijbShare .ijb-stars{display:flex; align-items:center; gap:2px; flex-wrap:wrap}
+#ijbShare .ijb-star{border:0; background:transparent; padding:0 2px; font-size:27px; line-height:1; color:#CBD5E1; cursor:pointer; -webkit-tap-highlight-color:transparent}
+#ijbShare .ijb-star.on{color:#F59E0B}
+#ijbShare .ijb-star-lb{font-size:12px; font-weight:800; color:#475569; margin-left:6px}
+#ijbShare .ijb-ta{display:block; width:100%; box-sizing:border-box; min-height:70px; margin-top:8px; border:1px solid #DCE3EC; border-radius:10px; padding:9px 10px; font-size:13.5px; line-height:1.5; color:#0F172A; background:#fff; resize:vertical; font-family:inherit}
+#ijbShare .ijb-ta:focus{outline:none; border-color:#93B4F8; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+#ijbShare .ijb-fbf{display:flex; align-items:center; gap:8px; margin-top:8px}
+#ijbShare .ijb-st{flex:1 1 0; font-size:11.5px; font-weight:800; color:#94A3B8}
+#ijbShare .ijb-st.on{color:#166534}
+#ijbShare .ijb-st.dirty{color:#B45309}
+#ijbShare .ijb-save{border:0; background:#1F3A5F; color:#fff; border-radius:9px; padding:9px 15px; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap}
+#ijbShare .ijb-save:active{background:#16304F}
+#ijbShare .ijb-save:disabled{opacity:.55; cursor:default}
+#ijbShare .ijb-save.ghost{width:100%; background:#fff; color:#1F3A5F; border:1px solid #C9D6E8; margin-top:10px}
+#ijbShare .ijb-allrow{margin-top:2px}
+#ijbShare .ijb-overall{margin-top:24px; padding:15px 14px 14px; border:1px solid #DCE3EC; border-radius:14px; background:#F8FBFF}
+#ijbShare .ijb-overall h2{margin:0 0 3px; font-size:15px; color:#1F3A5F; letter-spacing:-.3px}
+#ijbShare .ijb-office{margin:22px 16px 0; border:1px solid #E6EAF1; border-radius:14px; padding:13px 14px; display:flex; align-items:center; gap:12px}
+#ijbShare .ijb-office .of-t{flex:1; min-width:0}
+#ijbShare .ijb-office .of-n{font-size:13px; font-weight:800}
+#ijbShare .ijb-office .of-s{font-size:11.5px; color:#94A3B8; margin-top:2px}
+#ijbShare .ijb-office .of-p{font-size:13px; font-weight:800; color:#334155; margin-top:4px; letter-spacing:.02em}
+#ijbShare .ijb-tel{display:inline-flex; align-items:center; gap:6px; border:1px solid #E2E8F0; border-radius:999px; padding:9px 14px; font-size:13px; font-weight:800; color:#1D4ED8; text-decoration:none; background:#fff}
+#ijbShare .ijb-foot{padding:14px 16px 0; text-align:center; font-size:11px; color:#94A3B8; line-height:1.6}
+#ijbShare .ijb-loading{padding:80px 20px; text-align:center; color:#94A3B8; font-size:13px}
+#ijbShare .ijb-err{max-width:460px; margin:70px auto; padding:20px; text-align:center; border:1px solid #FECACA; background:#FEF2F2; border-radius:14px; color:#B91C1C; font-size:13px; line-height:1.6}
+#ijbShare .ijb-empty{background:#fff; border:1px dashed #D7DFE9; border-radius:14px; padding:26px 18px; text-align:center; color:#7C8798; font-size:13px; line-height:1.7}
+#ijbShare #ijbContractHost .ctc{max-width:none; padding:14px 0 0}
+#ijbShare .ijb-ctfallback{padding:30px 16px; text-align:center; font-size:13px; color:#475569}
+#ijbShare .ijb-ctfallback p{margin:0 0 12px}
+/* 관리자 📋 손님 브리핑 — 공유 링크 · 계약 연결 · 만족도·감상평 */
+#view-imjang .ij-bshare{margin-top:10px; background:#F8FBFF; border:1px solid #D6E6FF; border-radius:12px; padding:11px 12px; display:grid; gap:8px}
+#view-imjang .ij-bshare-h{display:flex; align-items:center; gap:7px; font-size:12.5px; color:#1F3A5F}
+#view-imjang .ij-bshare-h .sp{flex:1}
+#view-imjang .ij-bshare-h .st{font-size:11px; font-weight:900; border-radius:999px; padding:2px 8px; background:#EEF2F7; color:#64748B}
+#view-imjang .ij-bshare-h .st.on{background:#DCFCE7; color:#166534}
+#view-imjang .ij-bshare-url{font-size:11px; color:#475569; word-break:break-all; line-height:1.5}
+#view-imjang .ij-bshare-url code{font-family:ui-monospace,Menlo,Consolas,monospace; background:#fff; border:1px solid #DCE3EC; border-radius:6px; padding:2px 5px}
+#view-imjang .ij-bshare-note{font-size:11.5px; color:#1D4ED8; font-weight:800; line-height:1.5}
+#view-imjang .ij-bfb{display:grid; gap:6px; border-top:1px dashed #C9D6E8; padding-top:8px}
+#view-imjang .ij-bfb-h{display:flex; align-items:center; gap:6px; font-size:12.5px; color:#1F3A5F}
+#view-imjang .ij-bfb-h .sp{flex:1}
+#view-imjang .ij-bfbl{display:grid; gap:5px}
+#view-imjang .ij-bfbr{font-size:12px; color:#334155; line-height:1.5; background:#fff; border:1px solid #DCE3EC; border-radius:9px; padding:6px 8px}
+#view-imjang .ij-bfbr .nm{display:block; font-weight:900; color:#0F172A; font-size:11.5px}
+#view-imjang .ij-bfbr .st{color:#F59E0B; font-weight:900; margin-right:5px; letter-spacing:1px}
+#view-imjang .ij-bfbr .st b{color:#334155; letter-spacing:0}
+#view-imjang .ij-bfbr .cm{color:#334155; word-break:break-word}
+#view-imjang .ij-bfbr .at{color:#94A3B8; font-size:10.5px; font-weight:800; margin-left:5px}
+#view-imjang .ij-bfb-at{font-size:10.5px; color:#94A3B8; font-weight:800}
+#view-imjang .ij-bvis{border:1px solid #D9E1EB; background:#fff; border-radius:999px; padding:4px 8px; font-size:11px; font-weight:900; color:#64748B; cursor:pointer; white-space:nowrap}
+#view-imjang .ij-bvis.on{background:#E0F2FE; border-color:#7DD3FC; color:#0E7490}
+#view-imjang .ij-bcard.visited{border-color:#BFE5F2; background:#FAFEFF}
+#view-imjang .ij-bvisit-tag{display:inline-block; font-size:10.5px; font-weight:900; color:#0E7490; background:#E0F2FE; border-radius:999px; padding:2px 8px; margin-top:4px}
+
 </style>
 <script>
 /* 손님 공유 링크(?c=·?id=)로 열리면 관리자 UI 를 첫 페인트 전에 숨깁니다 */
-(function(){try{var p=new URLSearchParams(location.search);var c=(p.get("c")||p.get("id")||"").trim();if(c&&/^[A-Za-z0-9_-]{16,40}$/.test(c)){document.documentElement.className+=" ct-customer";}var f=(p.get("f")||"").trim();if(f&&/^[A-Za-z0-9_-]{16,40}$/.test(f)){document.documentElement.className+=" fee-customer";}}catch(e){}})();
+(function(){try{var p=new URLSearchParams(location.search);var c=(p.get("c")||p.get("id")||"").trim();if(c&&/^[A-Za-z0-9_-]{16,40}$/.test(c)){document.documentElement.className+=" ct-customer";}var f=(p.get("f")||"").trim();if(f&&/^[A-Za-z0-9_-]{16,40}$/.test(f)){document.documentElement.className+=" fee-customer";}var b=(p.get("b")||"").trim();if(b&&/^ijb_[A-Za-z0-9]{12,30}$/.test(b)){document.documentElement.className+=" ijb-customer";}}catch(e){}})();
 </script>
 </head>
 <body>
@@ -2711,6 +2811,9 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
       <div class="ij-list" id="ijList"></div>
     </div>
 
+    <!-- 🔗 손님 공유 링크(?b=) 전용 화면 — 관리자 화면과 완전히 분리 -->
+    <div id="ijbShare" hidden></div>
+
     <!-- 일정 추가·수정 -->
     <div class="ij-modal" id="ijTourModal" hidden>
       <div class="ij-mbox" role="dialog" aria-modal="true" aria-labelledby="ijTourTitle">
@@ -2836,6 +2939,25 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
           <button class="ij-btn" type="button" id="ijbReset">↺ 현장용 값으로</button>
           <button class="ij-btn" type="button" data-close="ijBCardModal">취소</button>
           <button class="ij-btn pri" type="button" id="ijbSave">적용</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ＋ 다른 일정 매물 붙이기 (다른 날 임장 매물을 ‘다녀온 매물’로 아래에 붙임) -->
+    <div class="ij-modal" id="ijBPickModal" hidden>
+      <div class="ij-mbox" role="dialog" aria-modal="true" aria-labelledby="ijBPickTitle">
+        <div class="ij-mh">
+          <h3 id="ijBPickTitle">＋ 다른 일정 매물 붙이기</h3><span class="sp"></span>
+          <button class="ij-mini" type="button" data-close="ijBPickModal" aria-label="닫기">✕</button>
+        </div>
+        <div class="ij-mb">
+          <p class="ij-hint">앞서 다녀온 다른 일정의 매물을 골라 <b>이 브리핑 아래 ‘다녀온 매물’</b>로 붙입니다. 붙인 매물은 손님 화면 아래쪽에 따로 보이고, 만족도·감상평도 계속 받을 수 있습니다.</p>
+          <div class="ij-imp" id="ijBPickList"></div>
+          <div class="ij-msg" id="ijBPickMsg"></div>
+        </div>
+        <div class="ij-mf">
+          <button class="ij-btn" type="button" data-close="ijBPickModal">취소</button>
+          <button class="ij-btn pri" type="button" id="ijBPickAdd">선택한 매물 붙이기</button>
         </div>
       </div>
     </div>
@@ -9113,7 +9235,9 @@ document.addEventListener("DOMContentLoaded", init);
     ] }
   ];
   function isTplId(id) { return String(id == null ? "" : id).indexOf("__TPL:") === 0; }
-  function filterRows(list) { return (list || []).filter(r => r && !isTplId(r.id)); }
+  /* 임장 브리핑 손님 공유(?b=, id='ijb_…') 행은 계약 진행 목록·건수에 섞지 않는다 */
+  function isBriefShareId(id) { return String(id == null ? "" : id).indexOf("ijb_") === 0; }
+  function filterRows(list) { return (list || []).filter(r => r && !isTplId(r.id) && !isBriefShareId(r.id)); }
   function tplText(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function newTplId() { return "tpl_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function normalizeTpl(list) {
@@ -9496,6 +9620,8 @@ document.addEventListener("DOMContentLoaded", init);
   let cid = "";          // 손님 화면 공유 ID
   let share = null;      // {data, checks, updated_at}
   let selStage = null;   // 손님 화면에서 손님이 눌러서 보고 있는 단계 key (없으면 현재 단계)
+  let shareRootSel = "#ctShare";   // 손님 화면을 그리는 컨테이너 (기본 ?c= 화면, ?b= 안의 계약 진행 탭은 다른 컨테이너)
+  function shareRoot() { return $(shareRootSel); }
 
   /* ==========================================================
      관리자 화면
@@ -10333,23 +10459,43 @@ document.addEventListener("DOMContentLoaded", init);
   /* ==========================================================
      손님 화면
      ========================================================== */
+  function startSharePolling() {
+    if (polling) clearInterval(polling);
+    polling = setInterval(() => { if (!document.hidden) loadShare(true); }, 30000);
+    if (!startSharePolling.bound) {
+      startSharePolling.bound = true;
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) loadShare(true); });
+    }
+  }
   async function enterShare() {
+    shareRootSel = "#ctShare";
     $("#ctAdmin").hidden = true;
-    const el = $("#ctShare");
+    const el = shareRoot();
     el.hidden = false;
     selStage = null;               // 새 링크를 열면 기본은 현재(다음) 단계
     el.innerHTML = '<div class="ctc-loading">계약 진행 현황을 불러오는 중…</div>';
     await loadShare();
-    if (polling) clearInterval(polling);
-    polling = setInterval(() => { if (!document.hidden) loadShare(true); }, 30000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadShare(true); });
+    startSharePolling();
+  }
+  /* ?b= 임장 브리핑 안의 ‘계약 진행’ 탭에 같은 손님 화면을 그대로 그립니다 (계약 모듈 재사용) */
+  async function mountShare(sel, id) {
+    const host = sel ? $(sel) : null;
+    if (!host || !id) return;
+    shareRootSel = sel;
+    cid = id;
+    share = null;
+    selStage = null;
+    host.hidden = false;
+    host.innerHTML = '<div class="ctc-loading">계약 진행 현황을 불러오는 중…</div>';
+    await loadShare();
+    startSharePolling();
   }
 
   async function loadShare(quiet) {
     try {
       const res = await rpc("contract_get", { p_id: cid });
       if (!res || !res.ok || !res.data) {
-        $("#ctShare").innerHTML = `<div class="ctc-err">계약 정보를 찾을 수 없습니다.<br>링크 주소가 정확한지 확인해 주세요.<br><br>${esc(OFFICE.name)} · ${esc(OFFICE.tel)}</div>`;
+        shareRoot().innerHTML = `<div class="ctc-err">계약 정보를 찾을 수 없습니다.<br>링크 주소가 정확한지 확인해 주세요.<br><br>${esc(OFFICE.name)} · ${esc(OFFICE.tel)}</div>`;
         return;
       }
       const prev = share && share.updated_at;
@@ -10366,7 +10512,7 @@ document.addEventListener("DOMContentLoaded", init);
       paintShare();
     } catch (e) {
       if (!share) {
-        $("#ctShare").innerHTML = '<div class="ctc-err">현황을 불러오지 못했습니다.<br>잠시 후 페이지를 새로고침해 주세요.</div>';
+        shareRoot().innerHTML = '<div class="ctc-err">현황을 불러오지 못했습니다.<br>잠시 후 페이지를 새로고침해 주세요.</div>';
       }
     }
   }
@@ -10426,11 +10572,11 @@ document.addEventListener("DOMContentLoaded", init);
   function paintShare() {
     const d = share.data || {};
     const checks = share.checks || {};
-    const el = $("#ctShare");
+    const el = shareRoot();
     const st = activeStages(d);
     const nx = nextStage(d, checks);
     const off = officeOf(d);
-    document.title = (d.name ? d.name + "님의 계약 진행" : "계약 진행") + " | " + off.name;
+    if (shareRootSel === "#ctShare") document.title = (d.name ? d.name + "님의 계약 진행" : "계약 진행") + " | " + off.name;
 
     const badgeCls = d.dealType === "매매" ? "sale" : (d.dealType === "전세" ? "jeonse" : "wolse");
     const nxi = nx ? nx.index : -1;
@@ -10609,7 +10755,7 @@ document.addEventListener("DOMContentLoaded", init);
     $$('#ctcChecks input[type="checkbox"]').forEach(cb => {
       cb.addEventListener("change", () => toggleItem(cb.dataset.item, cb.checked));
     });
-    bindFeeAcctCopy($("#ctShare"));
+    bindFeeAcctCopy(shareRoot());
   }
 
   /* 부대비용 카드의 입금 계좌 복사 버튼 (위임 1회 등록) */
@@ -11043,7 +11189,9 @@ document.addEventListener("DOMContentLoaded", init);
     /* 📋 챙길 것 템플릿 (검증·디버그용) */
     TPL_ID: TPL_ID,
     isTplId: isTplId,
+    isBriefShareId: isBriefShareId,
     filterRows: filterRows,
+    mountShare: mountShare,
     templates: () => cloneTpl(tplDraft),
     tplState: () => ({ loaded: tplLoaded, dirty: tplDirty, count: (tplDraft || []).length }),
     loadTemplates: loadTemplates,
@@ -11964,7 +12112,7 @@ document.addEventListener("DOMContentLoaded", init);
     sel.innerHTML = '<option value="">연결 안 함</option>';
     try {
       const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
-      const rows = ((res && res.rows) || []).filter(r => r && String(r.id).indexOf("__") !== 0);
+      const rows = ((res && res.rows) || []).filter(r => r && !/^(__|ijb_)/.test(String(r.id)));
       sel.innerHTML = '<option value="">연결 안 함</option>' + rows.map(r =>
         `<option value="${esc(r.id)}">${esc(r.name || "이름 없음")} · ${esc(r.property || "")} · ${esc(r.dealType || "")}</option>`
       ).join("");
@@ -12674,6 +12822,13 @@ document.addEventListener("DOMContentLoaded", init);
   let briefCv = null;         // 지금 그리고 있는 이미지 카드 canvas
   let briefImgOn = false;     // 이미지 카드를 한 번이라도 만든 상태인지
   let imgTimer = null;
+  /* 🔗 손님 브리핑 공유(?b=) 상태 */
+  let briefContracts = null;      // null = 아직 안 불러옴, [] = 불러옴 (계약 진행 목록)
+  let briefContractsLoading = false;
+  let briefShareBusy = false;
+  let briefFb = null;             // { sid, feedback, updated_at } — 손님 만족도·감상평 (관리자 표시용)
+  let briefFbTried = "";          // 마지막으로 불러오기 시도한 공유 ID (실패 시 무한 재시도 방지)
+  let briefPickRows = [], briefPickSel = new Set();
 
   /* ---------- 값 정리 ---------- */
   function normChecks(c) {
@@ -12698,6 +12853,19 @@ document.addEventListener("DOMContentLoaded", init);
       checkLabels: ck.checkLabels, checks: ck.checks
     };
   }
+  /* 손님 브리핑에 ‘다른 일정에서 붙인 매물’(다녀온 매물) 1건 — 손님에게 보여 줄 필드만 */
+  function normBriefExtra(c) {
+    const o = (c && typeof c === "object") ? c : {};
+    const deal = ["매매", "전세", "월세", "기타"].indexOf(o.deal) >= 0 ? o.deal : "";
+    return {
+      id: txt(o.id, 40) || newId("ic"),
+      time: /^\d{1,2}:\d{2}$/.test(String(o.time || "")) ? String(o.time) : "",
+      apt: txt(o.apt, 60), dong: txt(o.dong, 60), deal: deal, price: txt(o.price, 60),
+      area: txt(o.area, 40), floor: txt(o.floor, 40), facing: txt(o.facing, 30),
+      feature: txt(o.feature, 160), move: txt(o.move, 60), note: String(o.note == null ? "" : o.note).slice(0, 200),
+      srcTourId: txt(o.srcTourId, 40), srcTitle: txt(o.srcTitle, 80), srcDate: txt(o.srcDate, 10)
+    };
+  }
   function normTour(t) {
     const o = (t && typeof t === "object") ? t : {};
     return {
@@ -12707,7 +12875,12 @@ document.addEventListener("DOMContentLoaded", init);
       time: /^\d{1,2}:\d{2}$/.test(String(o.time || "")) ? String(o.time) : "",
       meet: txt(o.meet, 80), memo: String(o.memo == null ? "" : o.memo).slice(0, 600),
       done: !!o.done,
-      cards: (Array.isArray(o.cards) ? o.cards : []).slice(0, 200).map(normCard)
+      cards: (Array.isArray(o.cards) ? o.cards : []).slice(0, 200).map(normCard),
+      /* 🔗 손님 브리핑 공유(?b=) 설정 */
+      briefShareId: /^ijb_[A-Za-z0-9]{12,30}$/.test(String(o.briefShareId || "")) ? String(o.briefShareId) : "",
+      briefContractId: txt(o.briefContractId, 40),
+      briefVisited: (Array.isArray(o.briefVisited) ? o.briefVisited : []).map(x => txt(x, 40)).filter(Boolean).slice(0, 200),
+      briefExtra: (Array.isArray(o.briefExtra) ? o.briefExtra : []).slice(0, 200).map(normBriefExtra)
     };
   }
   function normState(d) {
@@ -12747,6 +12920,7 @@ document.addEventListener("DOMContentLoaded", init);
     importRows = []; importSel = new Set();
     view = "field"; briefOff = new Set(); briefPrevOpen = false;
     briefEditId = ""; briefData = {}; briefCv = null; briefImgOn = false; briefHeadOpen = false;
+    briefShareBusy = false; briefFb = null; briefFbTried = ""; briefPickRows = []; briefPickSel = new Set();
     if (imgTimer) { clearTimeout(imgTimer); imgTimer = null; }
     const img = $("#ijImg"); if (img) { img.removeAttribute("src"); img.removeAttribute("width"); }
     const iw = $("#ijImgWrap"); if (iw) iw.hidden = true;
@@ -12969,6 +13143,19 @@ document.addEventListener("DOMContentLoaded", init);
     if (/임장\s*$/.test(s)) return s + " 브리핑";
     return s + " 임장 브리핑";
   }
+  /* 현장용 카드 1건 → 손님 브리핑에 보여 줄 문구(이 기기 편집값 우선) */
+  function briefCardFields(tid, c) {
+    const b = brTour(tid);
+    const o = (b.cards[c.id] && typeof b.cards[c.id] === "object") ? b.cards[c.id] : {};
+    return {
+      time: bPick(o, "time", c.time), apt: bPick(o, "apt", c.apt), dong: bPick(o, "dong", c.dong),
+      deal: bPick(o, "deal", c.deal), price: bPick(o, "price", c.price),
+      area: bPick(o, "area", c.area), floor: bPick(o, "floor", c.floor), facing: bPick(o, "facing", c.facing),
+      feature: bPick(o, "feature", c.feature), move: bPick(o, "move", briefMove(c)),
+      note: bPick(o, "note", "")
+    };
+  }
+  /* 브리핑 매물 순서: 이번/예정 매물 먼저 → ✓ 다녀온 매물은 아래로 */
   function briefModel() {
     const t = activeTour();
     if (!t) return null;
@@ -12980,18 +13167,21 @@ document.addEventListener("DOMContentLoaded", init);
       meet: bPick(b.head, "meet", t.meet),
       intro: bPick(b.head, "intro", DEF_INTRO)
     };
-    const cards = (t.cards || []).map((c, i) => {
-      const o = (b.cards[c.id] && typeof b.cards[c.id] === "object") ? b.cards[c.id] : {};
-      return {
-        idx: i + 1, id: c.id, on: !briefOff.has(c.id),
-        time: bPick(o, "time", c.time), apt: bPick(o, "apt", c.apt), dong: bPick(o, "dong", c.dong),
-        deal: bPick(o, "deal", c.deal), price: bPick(o, "price", c.price),
-        area: bPick(o, "area", c.area), floor: bPick(o, "floor", c.floor), facing: bPick(o, "facing", c.facing),
-        feature: bPick(o, "feature", c.feature), move: bPick(o, "move", briefMove(c)),
-        note: bPick(o, "note", "")
-      };
+    const vset = new Set(Array.isArray(t.briefVisited) ? t.briefVisited : []);
+    const base = (t.cards || []).map((c) => {
+      const f = briefCardFields(t.id, c);
+      return Object.assign({ id: c.id, on: !briefOff.has(c.id), visited: vset.has(c.id), extra: false, srcDate: "", srcTitle: "" }, f);
     });
-    return { tour: t, head: head, cards: cards };
+    const extra = (t.briefExtra || []).map((x) => ({
+      id: x.id, on: !briefOff.has(x.id), visited: true, extra: true,
+      time: x.time, apt: x.apt, dong: x.dong, deal: x.deal, price: x.price, area: x.area, floor: x.floor,
+      facing: x.facing, feature: x.feature, move: x.move, note: x.note,
+      srcDate: x.srcDate || "", srcTitle: x.srcTitle || ""
+    }));
+    const all = base.concat(extra);
+    const ordered = all.filter(x => !x.visited).concat(all.filter(x => x.visited));
+    ordered.forEach((c, i) => { c.idx = i + 1; });
+    return { tour: t, head: head, cards: ordered };
   }
   function fullDate(s) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
@@ -13003,7 +13193,7 @@ document.addEventListener("DOMContentLoaded", init);
   function briefHeadHtml() {
     const m = briefModel();
     if (!m) return "";
-    const h = m.head, inc = m.cards.filter(x => x.on).length;
+    const h = m.head, t = m.tour, inc = m.cards.filter(x => x.on).length;
     const sumMeta = [fullDate(h.date), h.time].filter(Boolean).join(" ");
     return '<div class="ij-bhead">' +
       '<div class="ij-bhead-h">' +
@@ -13021,19 +13211,106 @@ document.addEventListener("DOMContentLoaded", init);
           '<div class="ij-f"><label for="ijbHeadMeet">만나는 곳</label><input id="ijbHeadMeet" maxlength="80" data-bhead="meet" value="' + esc(h.meet) + '"></div>' +
           '<div class="ij-f"><label for="ijbHeadIntro">인사말</label><textarea id="ijbHeadIntro" maxlength="200" data-bhead="intro">' + esc(h.intro) + '</textarea></div>'
         : '<div class="ij-bhead-sum"><b>' + esc(h.title) + '</b><span>' + esc([sumMeta, h.meet ? "만나는 곳 " + h.meet : ""].filter(Boolean).join("  ·  ")) + '</span></div>') +
+      briefShareHtml(m, t) +
     '</div>';
+  }
+  /* ---------- 🔗 손님 공유 링크(?b=) · 📑 계약 연결 · 💬 만족도·감상평 (관리자 표시) ---------- */
+  function briefShareUrl(t) {
+    return location.origin + location.pathname + "?b=" + encodeURIComponent((t && t.briefShareId) || "");
+  }
+  function briefNewShareId() {
+    const cs = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    let s = "";
+    try {
+      const arr = new Uint8Array(18); crypto.getRandomValues(arr);
+      for (let i = 0; i < 18; i++) s += cs[arr[i] % cs.length];
+    } catch (e) { for (let i = 0; i < 18; i++) s += cs[Math.floor(Math.random() * cs.length)]; }
+    return "ijb_" + s;
+  }
+  function briefShareHtml(m, t) {
+    const sid = t.briefShareId || "";
+    const url = sid ? briefShareUrl(t) : "";
+    const list = briefContracts || [];
+    const cid = t.briefContractId || "";
+    let opts = '<option value="">연결 안 함</option>' + list.map(r =>
+      '<option value="' + esc(r.id) + '"' + (r.id === cid ? " selected" : "") + '>' +
+      esc([r.name || "이름 없음", r.property || "", r.dealType || ""].filter(Boolean).join(" · ")) + '</option>').join("");
+    if (cid && !list.some(r => r.id === cid)) opts += '<option value="' + esc(cid) + '" selected>연결된 계약 (' + esc(cid.slice(0, 6)) + '…)</option>';
+    const nVis = m.cards.filter(c => c.visited && c.on).length;
+    return '<div class="ij-bshare">' +
+      '<div class="ij-bshare-h"><b>🔗 손님 공유 링크</b><span class="sp"></span><span class="st' + (sid ? " on" : "") + '">' + (sid ? "만들어짐" : "아직 없음") + '</span></div>' +
+      (sid
+        ? '<div class="ij-bshare-url"><code>' + esc(url) + '</code></div>'
+        : '<div class="ij-hint">‘손님 링크 만들기’를 누르면 이 일정만의 고유 주소(?b=)가 생깁니다. 이후 내용을 고쳐도 같은 주소로 갱신됩니다.</div>') +
+      '<div class="ij-brief-tools">' +
+        '<button class="ij-btn pri" type="button" data-act="briefShare"' + (briefShareBusy ? " disabled" : "") + '>' + (sid ? "🔄 링크 내용 갱신" : "🔗 손님 링크 만들기") + '</button>' +
+        (sid ? '<button class="ij-btn" type="button" data-act="briefCopy">🔗 링크 복사</button>' : '') +
+      '</div>' +
+      (sid ? '<div class="ij-hint">문구·매물·다녀온 표시를 고친 뒤에는 <b>🔄 링크 내용 갱신</b>을 눌러야 손님 화면에 반영됩니다(손님이 쓴 만족도·감상평은 그대로 보존).</div>' : '') +
+      '<div class="ij-brief-tools">' +
+        '<button class="ij-btn" type="button" data-act="briefAttach">＋ 다른 일정 매물 붙이기</button>' +
+      '</div>' +
+      (nVis ? '<div class="ij-hint">✓ 다녀온 매물 <b>' + nVis + '곳</b>은 손님 화면 아래 ‘다녀온 매물’로 따로 보입니다.</div>' : '') +
+      '<div class="ij-f"><label for="ijbContractSel">📑 계약 진행 연결 (손님 화면에 ‘계약 진행’ 탭 추가)</label>' +
+        '<select id="ijbContractSel" data-bcontract="1">' + opts + '</select></div>' +
+      (briefShareBusy ? '<div class="ij-bshare-note">서버에 저장하는 중…</div>' : '') +
+      '<div class="ij-bfb">' + briefFeedbackHtml(m, t) + '</div>' +
+    '</div>';
+  }
+  function briefStars(n) {
+    n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+  }
+  function briefShortStamp(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + hhmm(d);
+  }
+  function briefFbRow(name, e) {
+    e = (e && typeof e === "object") ? e : {};
+    const r = Math.round(Number(e.rating) || 0);
+    const c = String(e.comment || "").trim();
+    if (!r && !c) return "";
+    return '<div class="ij-bfbr"><span class="nm">' + esc(name) + '</span>' +
+      (r ? '<span class="st">' + briefStars(r) + ' <b>' + r + '점</b></span>' : "") +
+      (c ? '<span class="cm">“' + esc(c) + '”</span>' : "") +
+      (e.at ? '<span class="at">' + esc(briefShortStamp(e.at)) + '</span>' : "") + '</div>';
+  }
+  function briefFeedbackHtml(m, t) {
+    const sid = t.briefShareId || "";
+    if (!sid) return '<div class="ij-hint">손님 링크를 만들면 손님이 남긴 만족도·감상평이 여기에 보입니다.</div>';
+    const fb = (briefFb && briefFb.sid === sid) ? (briefFb.feedback || {}) : null;
+    if (!fb) return '<div class="ij-hint">손님 만족도·감상평을 불러오는 중…</div>';
+    const cards = fb.cards || {};
+    const rows = [];
+    const ov = briefFbRow("전체 만족도", fb.overall);
+    if (ov) rows.push(ov);
+    m.cards.filter(c => c.on).forEach((c, i) => {
+      const row = briefFbRow((i + 1) + ". " + (c.apt || "매물") + (c.dong ? " " + c.dong : ""), cards[c.id]);
+      if (row) rows.push(row);
+    });
+    const head = '<div class="ij-bfb-h"><b>💬 손님 만족도 · 감상평</b><span class="sp"></span><button class="ij-mini" type="button" data-act="briefFbReload">↻ 새로고침</button></div>';
+    if (!rows.length) return head + '<div class="ij-hint">아직 손님이 남긴 만족도·감상평이 없습니다.</div>';
+    return head + '<div class="ij-bfbl">' + rows.join("") + '</div>' +
+      (briefFb.updated_at ? '<div class="ij-bfb-at">손님 화면 최근 저장 ' + esc(briefShortStamp(briefFb.updated_at)) + '</div>' : "");
   }
   function briefCardHtml(c) {
     const dealCls = c.deal === "전세" ? " jeonse" : c.deal === "월세" ? " wolse" : c.deal === "매매" ? "" : " etc";
     const meta = [c.area, c.floor, c.facing].filter(Boolean).join(" · ");
-    return '<article class="ij-bcard' + (c.on ? "" : " off") + '" data-id="' + esc(c.id) + '">' +
+    const srcLb = (c.extra && c.srcDate) ? dateLabel(c.srcDate) : "";
+    return '<article class="ij-bcard' + (c.on ? "" : " off") + (c.visited ? " visited" : "") + '" data-id="' + esc(c.id) + '">' +
       '<div class="ij-btop">' +
         '<span class="ij-no">' + c.idx + '</span>' +
         '<div class="w">' +
           '<h3 class="ij-apt">' + esc(c.apt || "단지명 없음") + (c.dong ? '<span class="ij-dong">' + esc(c.dong) + '</span>' : "") + '</h3>' +
           (c.time ? '<div class="ij-btime">방문 예정 ' + esc(c.time) + '</div>' : "") +
+          (c.visited ? '<div class="ij-bvisit-tag">✓ 다녀온 매물' + (srcLb ? " · " + esc(srcLb) + " 방문" : "") + '</div>' : "") +
         '</div>' +
-        '<button class="ij-mini" type="button" data-act="briefEdit" data-id="' + esc(c.id) + '" aria-label="브리핑 문구 수정" title="브리핑 문구 수정">✎</button>' +
+        (c.extra
+          ? '<button class="ij-mini del" type="button" data-act="briefExtraDel" data-id="' + esc(c.id) + '" title="이 매물을 브리핑에서 빼기">✕ 빼기</button>'
+          : '<button class="ij-mini" type="button" data-act="briefEdit" data-id="' + esc(c.id) + '" aria-label="브리핑 문구 수정" title="브리핑 문구 수정">✎</button>' +
+            '<button class="ij-bvis' + (c.visited ? " on" : "") + '" type="button" data-act="briefVisited" data-id="' + esc(c.id) + '" aria-pressed="' + (c.visited ? "true" : "false") + '" title="다녀온 물건은 목록 아래로 내려갑니다">' + (c.visited ? "✓ 다녀온" : "✓ 다녀온 표시") + '</button>') +
         '<button class="ij-btog' + (c.on ? "" : " off") + '" type="button" data-act="briefToggle" data-id="' + esc(c.id) + '" aria-pressed="' + (c.on ? "true" : "false") + '">' + (c.on ? "✓ 포함" : "✕ 제외") + '</button>' +
       '</div>' +
       ((c.deal || c.price) ? '<div class="ij-price">' + (c.deal ? '<span class="ij-deal' + dealCls + '">' + esc(c.deal) + '</span>' : "") + esc(c.price || "") + '</div>' : "") +
@@ -13399,7 +13676,7 @@ document.addEventListener("DOMContentLoaded", init);
     if (!m) return "";
     const t = m.tour;
     const lines = [];
-    const cards = t.cards || [];
+    const cards = (t.cards || []).concat(t.briefExtra || []);
     const picked = m.cards.filter(c => c.on);
     lines.push("[" + OUR_OFFICE.name + "] " + (m.head.title || "임장 브리핑"));
     const sub = [fullDate(m.head.date) || "날짜 미정", m.head.time].filter(Boolean).join(" · ");
@@ -13407,7 +13684,9 @@ document.addEventListener("DOMContentLoaded", init);
     if (m.head.meet) lines.push("만나는 곳: " + m.head.meet);
     if (m.head.intro) lines.push("", m.head.intro);
     if (!picked.length) lines.push("", "안내할 매물이 없습니다.");
+    let vHead = false;
     picked.forEach((c, k) => {
+      if (c.visited && !vHead) { lines.push("", "✓ 다녀온 매물"); vHead = true; }
       lines.push("");
       lines.push((k + 1) + ". " + [c.apt, c.dong].filter(Boolean).join(" ") + (c.time ? " (" + c.time + ")" : ""));
       const money = [c.deal, c.price].filter(Boolean).join(" ");
@@ -13462,6 +13741,213 @@ document.addEventListener("DOMContentLoaded", init);
     } else fallbackCopy(text, done);
   }
 
+  /* ---------- 🔗 손님 공유 링크(?b=) 저장 · 계약 연결 · 만족도 조회 · 다른 일정 매물 붙이기 ---------- */
+  // 공유 payload 에는 손님에게 보여 줄 필드만 들어갑니다(타 부동산 상호·전화·매물번호·현장 체크·메모 원문 없음).
+  function briefForbidden(t) {
+    const out = [];
+    const ours = OUR_OFFICE.tel.replace(/[^0-9]/g, "");
+    const pushTel = v => {
+      const d = String(v || "").replace(/[^0-9]/g, "");
+      if (d.length >= 7 && d !== ours) { out.push(d); const raw = String(v || "").trim(); if (raw.length >= 7) out.push(raw); }
+    };
+    (t.cards || []).concat(t.briefExtra || []).forEach(c => {
+      const o = String(c.office || "").trim();
+      if (o.length >= 2 && o !== OUR_OFFICE.name) out.push(o);
+      pushTel(c.tel);
+    });
+    return out.filter((v, i, a) => v && a.indexOf(v) === i);
+  }
+  function briefScrubStr(s, bad) {
+    let out = String(s == null ? "" : s);
+    bad.forEach(b => { if (b) out = out.split(b).join(""); });
+    return out.replace(/[ \t]+/g, " ").trim();
+  }
+  function buildBriefPayload(t) {
+    const m = briefModel();
+    if (!m) return null;
+    const bad = briefForbidden(t);
+    const sc = s => briefScrubStr(s, bad);
+    return {
+      __imjangBrief: true, v: 1,
+      tourId: t.id,
+      tourTitle: sc(m.head.title || "임장 브리핑"),
+      dateLabel: [fullDate(m.head.date), m.head.time].filter(Boolean).join(" "),
+      date: m.head.date || "", time: m.head.time || "", meet: sc(m.head.meet || ""), intro: sc(m.head.intro || ""),
+      office: { name: OUR_OFFICE.name, tel: OUR_OFFICE.tel },
+      contractId: t.briefContractId || "",
+      cards: m.cards.filter(c => c.on).map((c, i) => ({
+        id: c.id, n: i + 1,
+        time: c.time || "", apt: sc(c.apt || ""), dong: sc(c.dong || ""), deal: c.deal || "", price: sc(c.price || ""),
+        area: sc(c.area || ""), floor: sc(c.floor || ""), facing: sc(c.facing || ""),
+        feature: sc(c.feature || ""), move: sc(c.move || ""), note: sc(c.note || ""),
+        visited: !!c.visited, extra: !!c.extra,
+        srcTitle: sc(c.srcTitle || ""), srcDate: c.srcDate || ""
+      })),
+      updatedAt: new Date().toISOString()
+    };
+  }
+  async function saveBriefShare(silent) {
+    const t = activeTour();
+    if (!t || briefShareBusy) return { ok: false };
+    if (!unlocked) { toastMsg("먼저 PIN으로 열어 주세요"); return { ok: false }; }
+    const created = !t.briefShareId;
+    if (!t.briefShareId) t.briefShareId = briefNewShareId();
+    const sid = t.briefShareId;
+    const payload = buildBriefPayload(t);
+    if (!payload) return { ok: false };
+    briefShareBusy = true;
+    renderTourInfo(); renderList();
+    try {
+      /* 기존 행에 손님이 남긴 만족도·감상평은 읽어서 그대로 다시 씁니다(절대 덮어써 날리지 않음) */
+      let fb = null, createdAt = "";
+      try {
+        const cur = await rpc("contract_get", { p_id: sid });
+        if (cur && cur.ok && cur.data && cur.data.__imjangBrief) {
+          fb = cur.data.feedback || null;
+          createdAt = cur.data.createdAt || "";
+        }
+      } catch (e) { /* 첫 링크면 기존 행이 없습니다 */ }
+      payload.feedback = fb || { overall: { rating: 0, comment: "", at: null }, cards: {} };
+      payload.createdAt = createdAt || new Date().toISOString();
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: sid, data: payload } });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      briefFb = { sid: sid, feedback: payload.feedback, updated_at: new Date().toISOString() };
+      briefFbTried = sid;
+      briefShareBusy = false;
+      persist();
+      renderAll();
+      if (!silent) toastMsg(created ? "손님 링크를 만들었습니다" : "링크 내용을 갱신했습니다");
+      return { ok: true, created: created, id: sid };
+    } catch (err) {
+      briefShareBusy = false;
+      if (!authFail(err)) {
+        renderTourInfo();
+        toastMsg("링크를 저장하지 못했습니다: " + ((err && err.message) || "오류"));
+      }
+      return { ok: false };
+    }
+  }
+  async function copyBriefLink() {
+    const t = activeTour();
+    if (!t) return;
+    if (!t.briefShareId) { toastMsg("먼저 손님 링크를 만들어 주세요"); return; }
+    const url = briefShareUrl(t);
+    try {
+      if (typeof window.copyText === "function") await window.copyText(url, "손님 링크를 복사했습니다");
+      else if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(url); toastMsg("손님 링크를 복사했습니다"); }
+      else fallbackCopy(url, () => toastMsg("손님 링크를 복사했습니다"));
+    } catch (e) { fallbackCopy(url, () => toastMsg("손님 링크를 복사했습니다")); }
+  }
+  async function loadBriefContracts() {
+    if (briefContracts || briefContractsLoading) return;
+    briefContractsLoading = true;
+    try {
+      const res = await rpc("contract_admin", { p_pin: pin, p_action: "list", p_payload: {} });
+      briefContracts = ((res && res.rows) || []).filter(r => r && !/^(__|ijb_)/.test(String(r.id)));
+    } catch (e) { briefContracts = briefContracts || []; }
+    briefContractsLoading = false;
+  }
+  async function loadBriefFeedback(sid) {
+    if (!sid) return;
+    try {
+      const res = await rpc("contract_get", { p_id: sid });
+      if (res && res.ok && res.data && res.data.__imjangBrief) {
+        briefFb = { sid: sid, feedback: res.data.feedback || null, updated_at: res.updated_at || null };
+      } else briefFb = { sid: sid, feedback: null, updated_at: null };
+    } catch (e) { /* 실패 시에는 다시 시도하지 않음(새로고침 버튼으로 재시도) */ }
+  }
+  function ensureBriefExtras() {
+    const t = activeTour();
+    if (!t) return;
+    if (!briefContracts && !briefContractsLoading) {
+      loadBriefContracts().then(() => { if (isBrief()) renderTourInfo(); });
+    }
+    if (t.briefShareId && briefFbTried !== t.briefShareId) {
+      briefFbTried = t.briefShareId;
+      loadBriefFeedback(t.briefShareId).then(() => { if (isBrief()) renderTourInfo(); });
+    }
+  }
+  function onBriefContractChange(e) {
+    const el = e.target && e.target.closest ? e.target.closest("[data-bcontract]") : null;
+    if (!el) return;
+    const t = activeTour();
+    if (!t) return;
+    t.briefContractId = String(el.value || "").trim().slice(0, 40);
+    persist();
+    if (t.briefShareId) {
+      saveBriefShare(true).then(r => { if (r && r.ok) toastMsg(t.briefContractId ? "계약 진행 연결을 저장했습니다" : "계약 진행 연결을 해제했습니다"); });
+    } else {
+      toastMsg(t.briefContractId ? "계약을 연결했습니다. 손님 링크를 만들면 ‘계약 진행’ 탭이 함께 열립니다" : "계약 연결을 해제했습니다");
+    }
+  }
+  /* ＋ 다른 일정 매물 붙이기 */
+  function briefPickCandidates() {
+    const cur = activeTour();
+    if (!cur) return [];
+    const out = [];
+    state.tours.forEach(ot => {
+      if (ot.id === cur.id) return;
+      (ot.cards || []).forEach((c) => {
+        out.push({ key: ot.id + "::" + c.id, tour: ot, card: c, fields: briefCardFields(ot.id, c) });
+      });
+    });
+    return out;
+  }
+  function openBriefPick() {
+    const t = activeTour();
+    if (!t) return;
+    briefPickRows = briefPickCandidates();
+    briefPickSel = new Set();
+    const msg = $("#ijBPickMsg"); if (msg) msg.textContent = "";
+    renderBriefPick();
+    const m = $("#ijBPickModal"); if (m) m.hidden = false;
+  }
+  function renderBriefPick() {
+    const box = $("#ijBPickList"), add = $("#ijBPickAdd");
+    if (!box) return;
+    const cur = activeTour();
+    const have = new Set((cur && cur.briefExtra ? cur.briefExtra : []).map(x => x.id));
+    if (!briefPickRows.length) {
+      box.innerHTML = '<div class="ij-empty">붙일 수 있는 다른 일정 매물이 없습니다.<br><b>🚗 현장용</b>에서 다른 날짜의 임장 일정(매물 카드)을 먼저 만들어 주세요.</div>';
+      if (add) add.disabled = true;
+      return;
+    }
+    box.innerHTML = briefPickRows.map((r, i) => {
+      const f = r.fields, dup = have.has(r.card.id);
+      return '<label class="ij-imp-row' + (briefPickSel.has(i) ? " on" : "") + '">' +
+        '<input type="checkbox" data-bpick="' + i + '"' + (briefPickSel.has(i) ? " checked" : "") + (dup ? " disabled" : "") + '>' +
+        '<span class="b"><b>' + esc(f.apt || "(단지 없음)") + (f.dong ? ' <span style="font-weight:700;color:#475569">' + esc(f.dong) + '</span>' : "") + (dup ? '<span class="dup">이미 붙임</span>' : "") + '</b>' +
+        '<span class="s">' + esc([dateLabel(r.tour.date), r.tour.title, f.area, f.facing].filter(Boolean).join(" · ")) + '</span></span>' +
+        '<span class="p">' + (f.deal ? esc(f.deal) + " " : "") + esc(f.price || "") + '</span></label>';
+    }).join("");
+    if (add) add.disabled = briefPickSel.size === 0;
+  }
+  function addBriefPicked() {
+    const t = activeTour();
+    if (!t || !briefPickSel.size) return;
+    const extras = Array.isArray(t.briefExtra) ? t.briefExtra : (t.briefExtra = []);
+    const have = new Set(extras.map(x => x.id));
+    const picked = Array.from(briefPickSel).sort((a, b) => a - b);
+    let n = 0;
+    picked.forEach(i => {
+      const r = briefPickRows[i];
+      if (!r) return;
+      let id = r.card.id;
+      if (have.has(id) || (t.cards || []).some(c => c.id === id)) id = newId("ic");
+      const f = r.fields;
+      extras.push({
+        id: id, time: f.time || "", apt: f.apt || "", dong: f.dong || "", deal: f.deal || "", price: f.price || "",
+        area: f.area || "", floor: f.floor || "", facing: f.facing || "",
+        feature: f.feature || "", move: f.move || "", note: f.note || "",
+        srcTourId: r.tour.id, srcTitle: defBriefTitle(r.tour), srcDate: r.tour.date || ""
+      });
+      have.add(id); n++;
+    });
+    closeModal("ijBPickModal");
+    persist(); paintBriefAll();
+    toastMsg(n + "건을 ‘다녀온 매물’로 아래에 붙였습니다");
+  }
+
   /* ---------- 렌더 ---------- */
   function activeTour() {
     if (!state.tours.length) return null;
@@ -13500,7 +13986,7 @@ document.addEventListener("DOMContentLoaded", init);
         : '<div class="ij-empty">아직 임장 일정이 없습니다.<br><b>＋ 일정</b>을 눌러 날짜·손님을 넣어 주세요.</div>';
       return;
     }
-    if (isBrief()) { box.innerHTML = briefHeadHtml(); return; }
+    if (isBrief()) { box.innerHTML = briefHeadHtml(); ensureBriefExtras(); return; }
     box.innerHTML = '<div class="ij-tour">' +
       '<div class="ij-tour-h">' +
         '<span class="ij-tdate">' + esc(dateLabel(t.date) || "날짜 미정") + (t.time ? " " + esc(t.time) : "") + '</span>' +
@@ -13794,9 +14280,12 @@ document.addEventListener("DOMContentLoaded", init);
     if (act === "tourDel") {
       const n = (t.cards || []).length;
       if (!confirm('이 일정' + (n ? '과 매물 카드 ' + n + '건' : '') + '을 지울까요?')) return;
+      const sid = t.briefShareId || "";
       state.tours = state.tours.filter(x => x.id !== t.id);
       state.activeId = state.tours.length ? state.tours[0].id : "";
-      persist(); renderAll(); toastMsg("일정을 지웠습니다"); return;
+      persist(); renderAll(); toastMsg("일정을 지웠습니다");
+      if (sid) rpc("contract_admin", { p_pin: pin, p_action: "delete", p_payload: { id: sid } }).catch(() => {});
+      return;
     }
     if (act === "cardUp" || act === "cardDown") {
       const i = t.cards.findIndex(c => c.id === id);
@@ -13845,6 +14334,33 @@ document.addEventListener("DOMContentLoaded", init);
       toastMsg("현장용 값으로 되돌렸습니다");
       return;
     }
+    if (act === "briefVisited") {
+      const arr = Array.isArray(t.briefVisited) ? t.briefVisited : (t.briefVisited = []);
+      const i = arr.indexOf(id);
+      if (i >= 0) arr.splice(i, 1); else arr.push(id);
+      persist(); paintBriefAll();
+      toastMsg(i >= 0 ? "다녀온 표시를 풀어 위로 올렸습니다" : "다녀온 물건으로 아래에 내렸습니다");
+      return;
+    }
+    if (act === "briefExtraDel") {
+      t.briefExtra = (t.briefExtra || []).filter(x => x.id !== id);
+      persist(); paintBriefAll();
+      toastMsg("붙인 매물을 브리핑에서 뺐습니다");
+      return;
+    }
+    if (act === "briefShare") {
+      const wasNew = !t.briefShareId;
+      saveBriefShare(false).then(r => { if (r && r.ok && wasNew) copyBriefLink(); });
+      return;
+    }
+    if (act === "briefCopy") { copyBriefLink(); return; }
+    if (act === "briefAttach") { openBriefPick(); return; }
+    if (act === "briefFbReload") {
+      if (!t.briefShareId) return;
+      briefFbTried = ""; briefFb = null;
+      renderTourInfo();
+      return;
+    }
   }
 
   function bind() {
@@ -13868,6 +14384,15 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ijBriefPng").addEventListener("click", saveBriefPng);
     $("#ijTourInfo").addEventListener("input", onBriefHeadEdit);
     $("#ijTourInfo").addEventListener("change", onBriefHeadEdit);
+    $("#ijTourInfo").addEventListener("change", onBriefContractChange);
+    $("#ijBPickAdd").addEventListener("click", addBriefPicked);
+    $("#ijBPickList").addEventListener("change", e => {
+      const cb = e.target.closest("input[data-bpick]");
+      if (!cb) return;
+      const i = +cb.dataset.bpick;
+      if (cb.checked) briefPickSel.add(i); else briefPickSel.delete(i);
+      renderBriefPick();
+    });
     $("#ijbSave").addEventListener("click", saveBriefCard);
     $("#ijbReset").addEventListener("click", resetBriefCard);
     $("#ijtSave").addEventListener("click", saveTour);
@@ -13943,6 +14468,348 @@ document.addEventListener("DOMContentLoaded", init);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else bind();
   loadBriefStore();
+})();
+</script>
+<script>
+/* ============================ 🔗 임장 브리핑 손님 공유 (?b=) ============================
+   - 관리자 📋 손님 브리핑의 ‘🔗 손님 링크 만들기’ 로 만든 공유 행(contract_shares, id=ijb_…)을 읽어
+     손님용 세로 카드로 보여 줍니다.
+   - 매물별·전체 만족도(별 1~5)와 감상평을 적고 저장하면 RPC imjang_feedback(p_id, p_feedback) 이
+     보낸 키만 서버에서 병합합니다. 새로고침해도 남아 있습니다.
+   - 공유 데이터에 contractId 가 있으면 위쪽 탭으로 ‘📑 계약 진행’ 을 붙이고, 계약 모듈(window.__ct.mountShare)을
+     재사용해 계약 현황·챙길 것 체크·부대비용까지 그대로 동작합니다.
+   - 기존 탭과 섞이지 않도록 id는 ijb*, 클래스는 .ijb-*, 함수는 이 IIFE 안에만 둡니다. */
+(function () {
+  "use strict";
+  const SB_URL = "https://rwpcljwjppygavcinwtc.supabase.co";
+  const SB_KEY = "sb_publishable_ptuVWD-SgGj_fZUrXcRkWA_nbdQl4Vy";
+  const BID_RE = /^ijb_[A-Za-z0-9]{12,30}$/;
+  const WD = ["일", "월", "화", "수", "목", "금", "토"];
+  const DEF_OFFICE = { name: "신동아공인중개사사무소", tel: "031-388-7788" };
+  const STAR_LB = ["눌러서 만족도를 골라 주세요", "1점 · 아쉬움", "2점 · 그저 그럼", "3점 · 괜찮음", "4점 · 좋음", "5점 · 아주 좋음"];
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function txt(v, n) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n || 160); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function toastMsg(m) { if (typeof window.toast === "function") window.toast(m); }
+  function fullDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return "";
+    const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (isNaN(dt.getTime())) return "";
+    return m[1] + "." + m[2] + "." + m[3] + "(" + WD[dt.getDay()] + ")";
+  }
+  function dLabel(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ""));
+    if (!m) return "";
+    const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (isNaN(dt.getTime())) return "";
+    return pad2(+m[2]) + "/" + pad2(+m[3]) + "(" + WD[dt.getDay()] + ")";
+  }
+  function stamp(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function telHref(s) {
+    let d = String(s || "").replace(/[^0-9+]/g, "");
+    if (d.indexOf("+") > 0) d = d.replace(/\+/g, "");
+    return /^\+?\d{7,15}$/.test(d) ? "tel:" + d : "";
+  }
+
+  async function rpc(fn, body) {
+    const r = await fetch(SB_URL + "/rest/v1/rpc/" + fn, {
+      method: "POST",
+      headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    });
+    const t = await r.text();
+    let j = null;
+    try { j = t ? JSON.parse(t) : null; } catch (e) { /* noop */ }
+    if (!r.ok) throw new Error((j && (j.message || j.hint || j.error)) || ("HTTP " + r.status));
+    return j;
+  }
+
+  let bid = "", data = null;
+  let fb = { overall: { rating: 0, comment: "", at: null }, cards: {} };
+  let pending = {};      // { overall: true, [cardId]: true } — 아직 저장 안 된 입력
+  let busy = {};         // 저장 중인 키
+  let activeTab = "brief", ctMounted = false;
+
+  function normEntry(e) {
+    e = (e && typeof e === "object") ? e : {};
+    const r = Math.max(0, Math.min(5, Math.round(Number(e.rating) || 0)));
+    return { rating: r, comment: String(e.comment == null ? "" : e.comment).slice(0, 1000), at: e.at || null };
+  }
+  function normFb(f) {
+    f = (f && typeof f === "object") ? f : {};
+    const cards = {};
+    if (f.cards && typeof f.cards === "object") Object.keys(f.cards).forEach(k => { cards[k] = normEntry(f.cards[k]); });
+    return { overall: normEntry(f.overall), cards: cards };
+  }
+  function entryOf(key) {
+    if (key === "overall") return fb.overall;
+    if (!fb.cards[key]) fb.cards[key] = { rating: 0, comment: "", at: null };
+    return fb.cards[key];
+  }
+  function starsHtml(key, rating) {
+    let h = '<div class="ijb-stars" role="radiogroup" aria-label="만족도">';
+    for (let i = 1; i <= 5; i++) h += '<button type="button" class="ijb-star' + (i <= rating ? " on" : "") + '" data-fbstar="' + esc(key) + '" data-v="' + i + '" aria-label="' + i + '점">★</button>';
+    h += '<span class="ijb-star-lb" data-fblb="' + esc(key) + '">' + esc(STAR_LB[rating] || STAR_LB[0]) + '</span></div>';
+    return h;
+  }
+  function statusOf(key) {
+    if (pending[key]) return { t: "아직 저장 안 됨", c: "dirty" };
+    const e = key === "overall" ? fb.overall : fb.cards[key];
+    if (e && e.at) return { t: "저장됨 " + stamp(e.at), c: "on" };
+    return { t: "", c: "" };
+  }
+  function statusHtml(key) {
+    const s = statusOf(key);
+    return '<span class="ijb-st ' + s.c + '" data-fbst="' + esc(key) + '">' + esc(s.t) + '</span>';
+  }
+  function cardHtml(c) {
+    const dealCls = c.deal === "전세" ? " jeonse" : c.deal === "월세" ? " wolse" : c.deal === "매매" ? "" : " etc";
+    const meta = [c.area, c.floor, c.facing].filter(Boolean).join(" · ");
+    const e = fb.cards[c.id] || { rating: 0, comment: "" };
+    const srcLb = c.visited ? ((c.srcDate ? dLabel(c.srcDate) : "") || (c.extra ? "지난 일정" : "")) : "";
+    return '<article class="ijb-card" data-fbid="' + esc(c.id) + '">' +
+      '<div class="ijb-ctop">' +
+        '<span class="ijb-no">' + esc(c.n || "") + '</span>' +
+        '<div class="w">' +
+          '<h3 class="ijb-apt">' + esc(c.apt || "단지명 없음") + (c.dong ? '<span class="ijb-dong">' + esc(c.dong) + '</span>' : "") + '</h3>' +
+          (c.time ? '<div class="ijb-time">방문 예정 ' + esc(c.time) + '</div>' : "") +
+          (c.visited ? '<div class="ijb-vtag">✓ 다녀온 매물' + (srcLb ? " · " + esc(srcLb) + " 방문" : "") + '</div>' : "") +
+        '</div>' +
+      '</div>' +
+      ((c.deal || c.price) ? '<div class="ijb-price">' + (c.deal ? '<span class="ijb-deal' + dealCls + '">' + esc(c.deal) + '</span>' : "") + esc(c.price || "") + '</div>' : "") +
+      (meta ? '<div class="ijb-meta">' + esc(meta) + '</div>' : "") +
+      (c.feature ? '<div class="ijb-feat">' + esc(c.feature) + '</div>' : "") +
+      (c.move ? '<div class="ijb-move">' + esc(c.move) + '</div>' : "") +
+      (c.note ? '<div class="ijb-note">' + esc(c.note) + '</div>' : "") +
+      '<div class="ijb-fb">' +
+        '<div class="ijb-fb-q">이 매물 어떠셨나요?</div>' +
+        starsHtml(c.id, e.rating) +
+        '<textarea class="ijb-ta" data-fbta="' + esc(c.id) + '" maxlength="1000" placeholder="좋았던 점, 아쉬웠던 점을 편하게 적어 주세요.">' + esc(e.comment || "") + '</textarea>' +
+        '<div class="ijb-fbf">' + statusHtml(c.id) + '<button type="button" class="ijb-save" data-fbsave="' + esc(c.id) + '">저장</button></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    const host = $("#ijbShare");
+    if (!host) return;
+    const d = data || {};
+    const off = (d.office && d.office.name) ? d.office : DEF_OFFICE;
+    const tel = (d.office && d.office.tel) || DEF_OFFICE.tel;
+    const th = telHref(tel) || telHref(DEF_OFFICE.tel);
+    const cards = Array.isArray(d.cards) ? d.cards : [];
+    const up = cards.filter(c => !c.visited), vis = cards.filter(c => c.visited);
+    document.title = (txt(d.tourTitle, 60) || "임장 브리핑") + " | " + off.name;
+
+    const sub = [fullDate(d.date), txt(d.time, 10)].filter(Boolean).join(" ");
+    const meet = txt(d.meet, 80);
+    let h = '';
+    h += '<div class="ijb-head">';
+    h += '<div class="ijb-kicker">🏠 ' + esc(off.name) + '</div>';
+    h += '<h1>' + esc(txt(d.tourTitle, 60) || "임장 브리핑") + '</h1>';
+    h += '<div class="ijb-sub">' + esc([sub, meet ? "만나는 곳 " + meet : ""].filter(Boolean).join(" · ")) + '</div>';
+    if (d.intro) h += '<p class="ijb-intro">' + esc(String(d.intro)) + '</p>';
+    h += '</div>';
+
+    if (d.contractId) {
+      h += '<div class="ijb-tabs" id="ijbTabs" role="tablist" aria-label="보기 전환">' +
+        '<button type="button" role="tab" data-ijbtab="brief" class="' + (activeTab === "brief" ? "on" : "") + '" aria-selected="' + (activeTab === "brief" ? "true" : "false") + '">🏠 임장 브리핑</button>' +
+        '<button type="button" role="tab" data-ijbtab="contract" class="' + (activeTab === "contract" ? "on" : "") + '" aria-selected="' + (activeTab === "contract" ? "true" : "false") + '">📑 계약 진행</button>' +
+      '</div>';
+    }
+
+    h += '<div id="ijbPaneBrief"' + (activeTab === "contract" ? ' hidden' : '') + '><div class="ijb-pad">';
+    if (up.length) {
+      h += '<section class="ijb-sec"><h2 class="ijb-sec-h">🏠 볼 매물 <span>' + up.length + '곳</span></h2>' + up.map(cardHtml).join("") + '</section>';
+    }
+    if (vis.length) {
+      h += '<section class="ijb-sec visited"><h2 class="ijb-sec-h">✓ 다녀온 매물 <span>' + vis.length + '곳</span></h2>' +
+        '<p class="ijb-sec-sub">앞서 둘러본 매물입니다. 기억이 생생할 때 만족도와 감상평을 남겨 주세요.</p>' +
+        vis.map(cardHtml).join("") + '</section>';
+    }
+    if (!cards.length) h += '<div class="ijb-empty">안내할 매물이 없습니다.</div>';
+
+    h += '<section class="ijb-overall">' +
+      '<h2>💬 이번 임장 전체는 어떠셨나요?</h2>' +
+      '<p class="ijb-sec-sub">전체적인 느낌이나 다음에 보고 싶은 조건을 자유롭게 적어 주세요.</p>' +
+      starsHtml("overall", fb.overall.rating) +
+      '<textarea class="ijb-ta" data-fbta="overall" maxlength="1000" placeholder="전체 감상평을 적어 주세요.">' + esc(fb.overall.comment || "") + '</textarea>' +
+      '<div class="ijb-fbf">' + statusHtml("overall") + '<button type="button" class="ijb-save" data-fbsave="overall">저장</button></div>' +
+      '<div class="ijb-allrow"><button type="button" class="ijb-save ghost" data-fbsaveall="1">💾 작성한 내용 모두 저장</button></div>' +
+    '</section>';
+
+    h += '<div class="ijb-office">' +
+      '<div class="of-t"><div class="of-n">' + esc(off.name) + '</div><div class="of-s">임장 안내 · 문의</div><div class="of-p">' + esc(tel) + '</div></div>' +
+      (th ? '<a class="ijb-tel" href="' + esc(th) + '">📞 전화</a>' : '') +
+    '</div>';
+    h += '<div class="ijb-foot">손님이 남긴 만족도·감상평은 담당 중개사에게 바로 전달됩니다.</div>';
+    h += '</div></div>';
+
+    h += '<div id="ijbPaneContract"' + (activeTab === "contract" ? '' : ' hidden') + '><div id="ijbContractHost"></div></div>';
+    host.innerHTML = h;
+    if (activeTab === "contract" && d.contractId && !ctMounted) mountContractTab();
+  }
+
+  function switchTab(name) {
+    if (!data) return;
+    if (name === "contract" && !data.contractId) name = "brief";
+    activeTab = name;
+    const pb = $("#ijbPaneBrief"), pc = $("#ijbPaneContract"), tb = $("#ijbTabs");
+    if (pb) pb.hidden = name !== "brief";
+    if (pc) pc.hidden = name !== "contract";
+    if (tb) $$("button[data-ijbtab]", tb).forEach(b => {
+      const on = b.getAttribute("data-ijbtab") === name;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (name === "contract" && !ctMounted) mountContractTab();
+    try { if (tb) window.scrollTo({ top: Math.max(0, tb.getBoundingClientRect().top + window.pageYOffset - 8), behavior: "smooth" }); } catch (e) { /* noop */ }
+  }
+  function mountContractTab() {
+    if (!data || !data.contractId || ctMounted) return;
+    ctMounted = true;
+    const run = () => {
+      try {
+        if (window.__ct && typeof window.__ct.mountShare === "function") window.__ct.mountShare("#ijbContractHost", data.contractId);
+        else fallbackContract();
+      } catch (e) { fallbackContract(); }
+    };
+    if (window.__ct) run(); else setTimeout(run, 400);
+  }
+  function fallbackContract() {
+    const host = $("#ijbContractHost");
+    if (!host) return;
+    host.innerHTML = '<div class="ijb-ctfallback"><p>계약 진행 화면을 여기서 불러오지 못했습니다.</p><a class="ijb-tel" href="?c=' + encodeURIComponent(data.contractId) + '">📑 계약 진행 페이지 열기</a></div>';
+  }
+
+  function refreshEntryDom(key) {
+    const root = $("#ijbShare");
+    if (!root) return;
+    const e = key === "overall" ? fb.overall : (fb.cards[key] || { rating: 0, comment: "" });
+    $$("[data-fbstar]", root).filter(el => el.getAttribute("data-fbstar") === key).forEach(el => {
+      el.classList.toggle("on", Number(el.getAttribute("data-v")) <= (e.rating || 0));
+    });
+    $$("[data-fblb]", root).filter(el => el.getAttribute("data-fblb") === key).forEach(el => {
+      el.textContent = STAR_LB[e.rating || 0] || STAR_LB[0];
+    });
+    const st = statusOf(key);
+    $$("[data-fbst]", root).filter(el => el.getAttribute("data-fbst") === key).forEach(el => {
+      el.textContent = st.t;
+      el.className = "ijb-st " + st.c;
+    });
+    $$("[data-fbsave]", root).filter(el => el.getAttribute("data-fbsave") === key).forEach(el => {
+      el.disabled = !!busy[key];
+      el.textContent = busy[key] ? "저장 중…" : "저장";
+    });
+  }
+
+  async function saveEntry(key) {
+    if (!bid || !data) return;
+    const keys = key === "all" ? Object.keys(pending).filter(k => pending[k]) : [key];
+    if (!keys.length) { if (key === "all") toastMsg("저장할 내용이 없습니다"); return; }
+    keys.forEach(k => { busy[k] = true; refreshEntryDom(k); });
+    const patch = { cards: {} };
+    const nowIso = new Date().toISOString();
+    keys.forEach(k => {
+      const en = entryOf(k);
+      const body = { rating: en.rating || 0, comment: String(en.comment || "").slice(0, 1000), at: nowIso };
+      if (k === "overall") patch.overall = body; else patch.cards[k] = body;
+    });
+    try {
+      const res = await rpc("imjang_feedback", { p_id: bid, p_feedback: patch });
+      if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+      const merged = normFb(res.feedback || {});
+      keys.forEach(k => {
+        if (k === "overall") fb.overall = merged.overall;
+        else if (merged.cards[k]) fb.cards[k] = merged.cards[k];
+        delete pending[k]; delete busy[k];
+        refreshEntryDom(k);
+      });
+      toastMsg("저장되었습니다");
+    } catch (err) {
+      keys.forEach(k => { delete busy[k]; refreshEntryDom(k); });
+      toastMsg("저장하지 못했습니다. 잠시 후 다시 시도해 주세요");
+    }
+  }
+
+  function onShareClick(e) {
+    const tab = e.target.closest("[data-ijbtab]");
+    if (tab) { switchTab(tab.getAttribute("data-ijbtab")); return; }
+    const star = e.target.closest("[data-fbstar]");
+    if (star) {
+      const key = star.getAttribute("data-fbstar");
+      const v = Number(star.getAttribute("data-v")) || 0;
+      const en = entryOf(key);
+      en.rating = (en.rating === v) ? 0 : v;
+      pending[key] = true;
+      refreshEntryDom(key);
+      return;
+    }
+    const sv = e.target.closest("[data-fbsave]");
+    if (sv) { saveEntry(sv.getAttribute("data-fbsave")); return; }
+    const all = e.target.closest("[data-fbsaveall]");
+    if (all) { saveEntry("all"); return; }
+  }
+  function onShareInput(e) {
+    const ta = e.target.closest("[data-fbta]");
+    if (!ta) return;
+    const key = ta.getAttribute("data-fbta");
+    entryOf(key).comment = String(ta.value || "").slice(0, 1000);
+    pending[key] = true;
+    const st = statusOf(key);
+    $$("[data-fbst]").filter(el => el.getAttribute("data-fbst") === key).forEach(el => { el.textContent = st.t; el.className = "ijb-st " + st.c; });
+  }
+
+  async function load() {
+    const host = $("#ijbShare");
+    if (!host) return;
+    host.innerHTML = '<div class="ijb-loading">임장 브리핑을 불러오는 중…</div>';
+    try {
+      const res = await rpc("contract_get", { p_id: bid });
+      if (!res || !res.ok || !res.data || res.data.__imjangBrief !== true) {
+        renderErr("임장 브리핑을 찾을 수 없습니다.<br>링크 주소가 정확한지 확인해 주세요.");
+        return;
+      }
+      data = res.data;
+      fb = normFb(data.feedback);
+      pending = {};
+      if (!Array.isArray(data.cards)) data.cards = [];
+      render();
+    } catch (e) {
+      renderErr("브리핑을 불러오지 못했습니다.<br>잠시 후 페이지를 새로고침해 주세요.");
+    }
+  }
+  function renderErr(msg) {
+    const host = $("#ijbShare");
+    if (!host) return;
+    host.innerHTML = '<div class="ijb-err">' + msg + '<br><br>' + esc(DEF_OFFICE.name) + ' · ' + esc(DEF_OFFICE.tel) + '</div>';
+  }
+
+  function boot() {
+    let p = "";
+    try { p = (new URLSearchParams(location.search).get("b") || "").trim(); } catch (e) { /* noop */ }
+    if (!BID_RE.test(p)) return;
+    bid = p;
+    document.documentElement.classList.add("ijb-customer");
+    const host = $("#ijbShare");
+    if (host) host.hidden = false;
+    document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#ijbShare")) onShareClick(e); });
+    document.addEventListener("input", function (e) { if (e.target && e.target.closest && e.target.closest("#ijbShare")) onShareInput(e); });
+    load();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 </script>
 </body>
