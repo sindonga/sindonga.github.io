@@ -1355,6 +1355,12 @@ html.fee-customer .fee-wrap{max-width:none; padding:0}
   #view-imjang .ij-bnote{margin-top:9px; font-size:12.5px; color:#1E3A8A; background:#EEF6FF; border:1px solid #D6E6FF; border-left:4px solid #2563EB; border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-word; line-height:1.55; font-weight:600}
   #view-imjang .ij-bcard .ij-btop .ij-mini{margin-top:2px}
   #view-imjang .ij-bcard.off .ij-bnote{opacity:.6}
+  #view-imjang .ij-memo-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px}
+  #view-imjang .ij-memo-bar .ij-btn{padding:6px 10px; font-size:11.5px}
+  #view-imjang .ij-memo-bar .ij-hint{flex:1 1 150px; margin:0}
+  #view-imjang .ij-memo-ref{margin-top:2px; padding:8px 10px; border:1px dashed #E5CB84; background:#FFFBEB; border-radius:9px; font-size:12px; color:#475569; white-space:pre-wrap; word-break:break-word; line-height:1.5; max-height:128px; overflow-y:auto}
+  #view-imjang .ij-memo-ref[hidden]{display:none}
+  #view-imjang .ij-memo-ref b{display:block; font-size:11px; color:#8A6A16; margin-bottom:3px}
   #view-imjang .ij-brief{gap:10px; margin-top:0; margin-bottom:12px}
   #view-imjang .ij-brief-tools .ij-btn:disabled{opacity:.45; cursor:default}
   @media (max-width:520px){
@@ -1420,11 +1426,7 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
 #ijbShare .ijb-note{margin-top:8px; font-size:12.5px; color:#1E3A8A; background:#EEF6FF; border:1px solid #D6E6FF; border-left:4px solid #2563EB; border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-word; line-height:1.55; font-weight:600}
 #ijbShare .ijb-fb{margin-top:12px; padding-top:11px; border-top:1px dashed #DCE3EC}
 #ijbShare .ijb-fb-q{font-size:12.5px; font-weight:900; color:#1F3A5F; margin-bottom:4px}
-#ijbShare .ijb-stars{display:flex; align-items:center; gap:2px; flex-wrap:wrap}
-#ijbShare .ijb-star{border:0; background:transparent; padding:0 2px; font-size:27px; line-height:1; color:#CBD5E1; cursor:pointer; -webkit-tap-highlight-color:transparent}
-#ijbShare .ijb-star.on{color:#F59E0B}
-#ijbShare .ijb-star-lb{font-size:12px; font-weight:800; color:#475569; margin-left:6px}
-#ijbShare .ijb-ta{display:block; width:100%; box-sizing:border-box; min-height:70px; margin-top:8px; border:1px solid #DCE3EC; border-radius:10px; padding:9px 10px; font-size:13.5px; line-height:1.5; color:#0F172A; background:#fff; resize:vertical; font-family:inherit}
+#ijbShare .ijb-ta{display:block; width:100%; box-sizing:border-box; min-height:70px; margin-top:4px; border:1px solid #DCE3EC; border-radius:10px; padding:9px 10px; font-size:13.5px; line-height:1.5; color:#0F172A; background:#fff; resize:vertical; font-family:inherit}
 #ijbShare .ijb-ta:focus{outline:none; border-color:#93B4F8; box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 #ijbShare .ijb-fbf{display:flex; align-items:center; gap:8px; margin-top:8px}
 #ijbShare .ijb-st{flex:1 1 0; font-size:11.5px; font-weight:800; color:#94A3B8}
@@ -1465,9 +1467,7 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
 #view-imjang .ij-bfbl{display:grid; gap:5px}
 #view-imjang .ij-bfbr{font-size:12px; color:#334155; line-height:1.5; background:#fff; border:1px solid #DCE3EC; border-radius:9px; padding:6px 8px}
 #view-imjang .ij-bfbr .nm{display:block; font-weight:900; color:#0F172A; font-size:11.5px}
-#view-imjang .ij-bfbr .st{color:#F59E0B; font-weight:900; margin-right:5px; letter-spacing:1px}
-#view-imjang .ij-bfbr .st b{color:#334155; letter-spacing:0}
-#view-imjang .ij-bfbr .cm{color:#334155; word-break:break-word}
+#view-imjang .ij-bfbr .cm{color:#334155; word-break:break-word; white-space:pre-wrap; line-height:1.55}
 #view-imjang .ij-bfbr .at{color:#94A3B8; font-size:10.5px; font-weight:800; margin-left:5px}
 #view-imjang .ij-bfb-at{font-size:10.5px; color:#94A3B8; font-weight:800}
 #view-imjang .ij-bvis{border:1px solid #D9E1EB; background:#fff; border-radius:999px; padding:4px 8px; font-size:11px; font-weight:900; color:#64748B; cursor:pointer; white-space:nowrap}
@@ -2873,7 +2873,7 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
           </div>
           <label class="ij-chk" for="ijcOur"><input type="checkbox" id="ijcOur"> 🏢 우리 매물 (전화 버튼 숨김)</label>
           <div class="ij-f"><label for="ijcChecks">현장 체크 항목 (쉼표로 구분)</label><input id="ijcChecks" placeholder="공동현관 비번, 주차, 세입자 거주, 특이사항" maxlength="200"></div>
-          <div class="ij-f"><label for="ijcMemo">현장 메모</label><textarea id="ijcMemo" placeholder="예: 공동현관 1234# · 지하주차 2대 · 세입자 오후 3시 이후" maxlength="600"></textarea></div>
+          <div class="ij-f"><label for="ijcMemo">현장 메모</label><textarea id="ijcMemo" placeholder="예: 공동현관 1234# · 지하주차 2대 · 세입자 오후 3시 이후" maxlength="2000"></textarea></div>
           <div class="ij-msg" id="ijcMsg"></div>
         </div>
         <div class="ij-mf">
@@ -2931,7 +2931,13 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
           </div>
           <div class="ij-f"><label for="ijbFeature">구조 · 특징</label><input id="ijbFeature" maxlength="160" placeholder="예: 방3, 욕실2 · 올수리, 역 도보 5분"></div>
           <div class="ij-f"><label for="ijbMove">입주 정보</label><input id="ijbMove" maxlength="60" placeholder="예: 입주 2027년 2월 10일(협의)"></div>
-          <div class="ij-f"><label for="ijbNote">손님에게 전할 한줄 코멘트 (선택)</label><textarea id="ijbNote" maxlength="200" placeholder="예: 채광 좋고 안쪽이라 조용합니다"></textarea></div>
+          <div class="ij-f"><label for="ijbNote">손님에게 전할 한줄 코멘트 (선택)</label><textarea id="ijbNote" maxlength="2000" placeholder="예: 채광 좋고 안쪽이라 조용합니다"></textarea>
+            <div class="ij-memo-bar">
+              <button class="ij-btn" type="button" id="ijbMemoBtn">📋 현장 메모 가져오기</button>
+              <span class="ij-hint">현장 메모(녹음 정리)를 이 칸으로 불러옵니다. 비번·내부 사정은 지우고 저장하세요.</span>
+            </div>
+            <div class="ij-memo-ref" id="ijbMemoPrev" hidden></div>
+          </div>
           <div class="ij-msg" id="ijbMsg"></div>
           <p class="ij-hint">여기서 고친 문구는 <b>손님 브리핑 화면과 이미지 카드에만</b> 반영됩니다. 현장용 카드·서버 저장 내용은 그대로 남습니다. 비우면 그 항목은 카드에서 빠집니다.</p>
         </div>
@@ -2951,7 +2957,7 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
           <button class="ij-mini" type="button" data-close="ijBPickModal" aria-label="닫기">✕</button>
         </div>
         <div class="ij-mb">
-          <p class="ij-hint">앞서 다녀온 다른 일정의 매물을 골라 <b>이 브리핑 아래 ‘다녀온 매물’</b>로 붙입니다. 붙인 매물은 손님 화면 아래쪽에 따로 보이고, 만족도·감상평도 계속 받을 수 있습니다.</p>
+          <p class="ij-hint">앞서 다녀온 다른 일정의 매물을 골라 <b>이 브리핑 아래 ‘다녀온 매물’</b>로 붙입니다. 붙인 매물은 손님 화면 아래쪽에 따로 보이고, 메모도 계속 받을 수 있습니다.</p>
           <div class="ij-imp" id="ijBPickList"></div>
           <div class="ij-msg" id="ijBPickMsg"></div>
         </div>
@@ -12826,7 +12832,7 @@ document.addEventListener("DOMContentLoaded", init);
   let briefContracts = null;      // null = 아직 안 불러옴, [] = 불러옴 (계약 진행 목록)
   let briefContractsLoading = false;
   let briefShareBusy = false;
-  let briefFb = null;             // { sid, feedback, updated_at } — 손님 만족도·감상평 (관리자 표시용)
+  let briefFb = null;             // { sid, feedback, updated_at } — 손님 메모 (관리자 표시용)
   let briefFbTried = "";          // 마지막으로 불러오기 시도한 공유 ID (실패 시 무한 재시도 방지)
   let briefPickRows = [], briefPickSel = new Set();
 
@@ -12849,7 +12855,7 @@ document.addEventListener("DOMContentLoaded", init);
       apt: txt(o.apt, 60), dong: txt(o.dong, 60), deal: deal, price: txt(o.price, 60),
       area: txt(o.area, 40), floor: txt(o.floor, 40), facing: txt(o.facing, 30), feature: txt(o.feature, 120),
       office: txt(o.office, 60), tel: txt(o.tel, 30), no: txt(o.no, 30), our: !!o.our,
-      memo: String(o.memo == null ? "" : o.memo).slice(0, 600),
+      memo: String(o.memo == null ? "" : o.memo).slice(0, 2000),
       checkLabels: ck.checkLabels, checks: ck.checks
     };
   }
@@ -12862,7 +12868,7 @@ document.addEventListener("DOMContentLoaded", init);
       time: /^\d{1,2}:\d{2}$/.test(String(o.time || "")) ? String(o.time) : "",
       apt: txt(o.apt, 60), dong: txt(o.dong, 60), deal: deal, price: txt(o.price, 60),
       area: txt(o.area, 40), floor: txt(o.floor, 40), facing: txt(o.facing, 30),
-      feature: txt(o.feature, 160), move: txt(o.move, 60), note: String(o.note == null ? "" : o.note).slice(0, 200),
+      feature: txt(o.feature, 160), move: txt(o.move, 60), note: String(o.note == null ? "" : o.note).slice(0, 2000),
       srcTourId: txt(o.srcTourId, 40), srcTitle: txt(o.srcTitle, 80), srcDate: txt(o.srcDate, 10)
     };
   }
@@ -13215,7 +13221,7 @@ document.addEventListener("DOMContentLoaded", init);
       briefShareHtml(m, t) +
     '</div>';
   }
-  /* ---------- 🔗 손님 공유 링크(?b=) · 📑 계약 연결 · 💬 만족도·감상평 (관리자 표시) ---------- */
+  /* ---------- 🔗 손님 공유 링크(?b=) · 📑 계약 연결 · 💬 손님 메모 (관리자 표시) ---------- */
   function briefShareUrl(t) {
     return location.origin + location.pathname + "?b=" + encodeURIComponent((t && t.briefShareId) || "");
   }
@@ -13247,7 +13253,7 @@ document.addEventListener("DOMContentLoaded", init);
         '<button class="ij-btn pri" type="button" data-act="briefShare"' + (briefShareBusy ? " disabled" : "") + '>' + (sid ? "🔄 링크 내용 갱신" : "🔗 손님 링크 만들기") + '</button>' +
         (sid ? '<button class="ij-btn" type="button" data-act="briefCopy">🔗 링크 복사</button>' : '') +
       '</div>' +
-      (sid ? '<div class="ij-hint">문구·매물·다녀온 표시를 고친 뒤에는 <b>🔄 링크 내용 갱신</b>을 눌러야 손님 화면에 반영됩니다(손님이 쓴 만족도·감상평은 그대로 보존).</div>' : '') +
+      (sid ? '<div class="ij-hint">문구·매물·다녀온 표시를 고친 뒤에는 <b>🔄 링크 내용 갱신</b>을 눌러야 손님 화면에 반영됩니다(손님이 쓴 메모는 그대로 보존).</div>' : '') +
       '<div class="ij-brief-tools">' +
         '<button class="ij-btn" type="button" data-act="briefAttach">＋ 다른 일정 매물 붙이기</button>' +
       '</div>' +
@@ -13258,41 +13264,36 @@ document.addEventListener("DOMContentLoaded", init);
       '<div class="ij-bfb">' + briefFeedbackHtml(m, t) + '</div>' +
     '</div>';
   }
-  function briefStars(n) {
-    n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
-    return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
-  }
   function briefShortStamp(iso) {
     if (!iso) return "";
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
     return pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + hhmm(d);
   }
+  /* 손님 메모만 표시합니다(예전 데이터에 rating 값이 남아 있어도 화면에는 내보내지 않음) */
   function briefFbRow(name, e) {
     e = (e && typeof e === "object") ? e : {};
-    const r = Math.round(Number(e.rating) || 0);
     const c = String(e.comment || "").trim();
-    if (!r && !c) return "";
+    if (!c) return "";
     return '<div class="ij-bfbr"><span class="nm">' + esc(name) + '</span>' +
-      (r ? '<span class="st">' + briefStars(r) + ' <b>' + r + '점</b></span>' : "") +
-      (c ? '<span class="cm">“' + esc(c) + '”</span>' : "") +
+      '<span class="cm">' + esc(c) + '</span>' +
       (e.at ? '<span class="at">' + esc(briefShortStamp(e.at)) + '</span>' : "") + '</div>';
   }
   function briefFeedbackHtml(m, t) {
     const sid = t.briefShareId || "";
-    if (!sid) return '<div class="ij-hint">손님 링크를 만들면 손님이 남긴 만족도·감상평이 여기에 보입니다.</div>';
+    if (!sid) return '<div class="ij-hint">손님 링크를 만들면 손님이 남긴 메모가 여기에 보입니다.</div>';
     const fb = (briefFb && briefFb.sid === sid) ? (briefFb.feedback || {}) : null;
-    if (!fb) return '<div class="ij-hint">손님 만족도·감상평을 불러오는 중…</div>';
+    if (!fb) return '<div class="ij-hint">손님 메모를 불러오는 중…</div>';
     const cards = fb.cards || {};
     const rows = [];
-    const ov = briefFbRow("전체 만족도", fb.overall);
+    const ov = briefFbRow("전체 메모", fb.overall);
     if (ov) rows.push(ov);
     m.cards.filter(c => c.on).forEach((c, i) => {
       const row = briefFbRow((i + 1) + ". " + (c.apt || "매물") + (c.dong ? " " + c.dong : ""), cards[c.id]);
       if (row) rows.push(row);
     });
-    const head = '<div class="ij-bfb-h"><b>💬 손님 만족도 · 감상평</b><span class="sp"></span><button class="ij-mini" type="button" data-act="briefFbReload">↻ 새로고침</button></div>';
-    if (!rows.length) return head + '<div class="ij-hint">아직 손님이 남긴 만족도·감상평이 없습니다.</div>';
+    const head = '<div class="ij-bfb-h"><b>💬 손님 메모</b><span class="sp"></span><button class="ij-mini" type="button" data-act="briefFbReload">↻ 새로고침</button></div>';
+    if (!rows.length) return head + '<div class="ij-hint">아직 손님이 남긴 메모가 없습니다.</div>';
     return head + '<div class="ij-bfbl">' + rows.join("") + '</div>' +
       (briefFb.updated_at ? '<div class="ij-bfb-at">손님 화면 최근 저장 ' + esc(briefShortStamp(briefFb.updated_at)) + '</div>' : "");
   }
@@ -13631,8 +13632,56 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ijbMove").value = mc.move || "";
     $("#ijbNote").value = mc.note || "";
     $("#ijbMsg").textContent = "";
+    /* 참고용 현장 메모(card.memo) 미리보기 — 손님에게는 나가지 않고 ‘가져오기’ 버튼으로만 코멘트에 들어감 */
+    const memoPrev = $("#ijbMemoPrev"), memoNow = briefMemoFor(c.id);
+    if (memoPrev) {
+      if (memoNow) { memoPrev.innerHTML = '<b>현장 메모 (참고 · 손님에게는 안 보임)</b><span>' + esc(memoNow) + '</span>'; memoPrev.hidden = false; }
+      else { memoPrev.innerHTML = ""; memoPrev.hidden = true; }
+    }
     $("#ijBCardModal").hidden = false;
     setTimeout(() => { try { $("#ijbNote").focus(); } catch (e) { /* noop */ } }, 40);
+  }
+  /* 브리핑 카드 id → 현장용 카드의 현장 메모(card.memo). 다른 일정에서 붙인 매물은 원래 일정에서 찾습니다. */
+  function briefMemoFor(id) {
+    const t = activeTour();
+    if (!t || !id) return "";
+    const c = (t.cards || []).find(x => x.id === id);
+    if (c) return String(c.memo || "").replace(/\r\n?/g, "\n");
+    const x = (t.briefExtra || []).find(y => y.id === id);
+    if (x && x.srcTourId) {
+      const st = state.tours.find(y => y.id === x.srcTourId);
+      const sc = st ? (st.cards || []).find(y => y.id === id) : null;
+      if (sc) return String(sc.memo || "").replace(/\r\n?/g, "\n");
+    }
+    return "";
+  }
+  /* 📋 현장 메모 가져오기 — 손님 한줄 코멘트 칸에 불러오기(이미 쓴 내용은 줄바꿈해 뒤에 이어 붙임) */
+  function importBriefMemo() {
+    const ta = $("#ijbNote"), msg = $("#ijbMsg");
+    if (!ta) return;
+    const memo = briefMemoFor(briefEditId).replace(/\r\n?/g, "\n").trim();
+    if (!memo) {
+      if (msg) msg.textContent = "불러올 현장 메모가 없습니다";
+      toastMsg("불러올 현장 메모가 없습니다");
+      return;
+    }
+    const cur = String(ta.value || "").replace(/\r\n?/g, "\n").replace(/\s+$/, "");
+    if (cur && cur.indexOf(memo) >= 0) {
+      if (msg) msg.textContent = "이미 손님 코멘트에 현장 메모가 들어가 있습니다";
+      toastMsg("이미 현장 메모가 들어가 있습니다");
+      try { ta.focus(); } catch (e) { /* noop */ }
+      return;
+    }
+    const max = ta.maxLength > 0 ? ta.maxLength : 2000;
+    let next = cur ? cur + "\n" + memo : memo;
+    let cut = false;
+    if (next.length > max) { next = next.slice(0, max); cut = true; }
+    ta.value = next;
+    if (msg) msg.textContent = cut
+      ? "현장 메모를 불러왔지만 " + max + "자에서 잘렸습니다. 비번·내부 정보는 지우고 저장하세요."
+      : "현장 메모를 불러왔습니다. 비번·내부 정보는 지우고 저장하세요.";
+    toastMsg("현장 메모를 불러왔습니다");
+    try { ta.focus(); ta.setSelectionRange(next.length, next.length); ta.scrollTop = ta.scrollHeight; } catch (e) { /* noop */ }
   }
   function paintBriefAll() {
     if (!isBrief()) { paintPreview(); return; }
@@ -13654,7 +13703,7 @@ document.addEventListener("DOMContentLoaded", init);
     o.facing = txt($("#ijbFacing").value, 30);
     o.feature = txt($("#ijbFeature").value, 160);
     o.move = txt($("#ijbMove").value, 60);
-    o.note = String($("#ijbNote").value || "").replace(/[ \t]+/g, " ").trim().slice(0, 200);
+    o.note = String($("#ijbNote").value || "").replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").split("\n").map(l => l.replace(/\s+$/, "")).join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 2000);
     saveBriefStore();
     closeModal("ijBCardModal");
     paintBriefAll();
@@ -13742,7 +13791,7 @@ document.addEventListener("DOMContentLoaded", init);
     } else fallbackCopy(text, done);
   }
 
-  /* ---------- 🔗 손님 공유 링크(?b=) 저장 · 계약 연결 · 만족도 조회 · 다른 일정 매물 붙이기 ---------- */
+  /* ---------- 🔗 손님 공유 링크(?b=) 저장 · 계약 연결 · 손님 메모 조회 · 다른 일정 매물 붙이기 ---------- */
   // 공유 payload 에는 손님에게 보여 줄 필드만 들어갑니다(타 부동산 상호·전화·매물번호·현장 체크·메모 원문 없음).
   function briefForbidden(t) {
     const out = [];
@@ -13808,7 +13857,7 @@ document.addEventListener("DOMContentLoaded", init);
           createdAt = cur.data.createdAt || "";
         }
       } catch (e) { /* 첫 링크면 기존 행이 없습니다 */ }
-      payload.feedback = fb || { overall: { rating: 0, comment: "", at: null }, cards: {} };
+      payload.feedback = fb || { overall: { comment: "", at: null }, cards: {} };
       payload.createdAt = createdAt || new Date().toISOString();
       const res = await rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: sid, data: payload } });
       if (!res || !res.ok) throw new Error((res && res.error) || "fail");
@@ -14138,7 +14187,7 @@ document.addEventListener("DOMContentLoaded", init);
       floor: txt($("#ijcFloor").value, 40), facing: txt($("#ijcFacing").value, 30),
       feature: txt($("#ijcFeature").value, 120), office: txt($("#ijcOffice").value, 60),
       tel: txt($("#ijcTel").value, 30), no: txt($("#ijcNo").value, 30),
-      our: $("#ijcOur").checked, memo: String($("#ijcMemo").value || "").slice(0, 600),
+      our: $("#ijcOur").checked, memo: String($("#ijcMemo").value || "").slice(0, 2000),
       checkLabels: useLabels
     };
     let c = cardEditId ? (t.cards || []).find(x => x.id === cardEditId) : null;
@@ -14198,7 +14247,7 @@ document.addEventListener("DOMContentLoaded", init);
       apt: String(r[0] || "").trim(), dong: String(r[1] || "").trim(),
       deal: deal, price: price, area: area, floor: "", facing: String(r[8] || "").trim(),
       feature: feature, office: office, tel: String(r[13] || "").trim(), no: String(r[14] || "").trim(),
-      our: /신동아/.test(office), memo: memo.slice(0, 600), checkLabels: DEF_CHECKS.slice()
+      our: /신동아/.test(office), memo: memo.slice(0, 2000), checkLabels: DEF_CHECKS.slice()
     };
   }
   function renderImport() {
@@ -14396,6 +14445,7 @@ document.addEventListener("DOMContentLoaded", init);
     });
     $("#ijbSave").addEventListener("click", saveBriefCard);
     $("#ijbReset").addEventListener("click", resetBriefCard);
+    $("#ijbMemoBtn").addEventListener("click", importBriefMemo);
     $("#ijtSave").addEventListener("click", saveTour);
     $("#ijcSave").addEventListener("click", saveCard);
     $("#ijImpAdd").addEventListener("click", addImported);
@@ -14475,7 +14525,7 @@ document.addEventListener("DOMContentLoaded", init);
 /* ============================ 🔗 임장 브리핑 손님 공유 (?b=) ============================
    - 관리자 📋 손님 브리핑의 ‘🔗 손님 링크 만들기’ 로 만든 공유 행(contract_shares, id=ijb_…)을 읽어
      손님용 세로 카드로 보여 줍니다.
-   - 매물별·전체 만족도(별 1~5)와 감상평을 적고 저장하면 RPC imjang_feedback(p_id, p_feedback) 이
+   - 매물별·전체 메모를 적고 저장하면 RPC imjang_feedback(p_id, p_feedback) 이
      보낸 키만 서버에서 병합합니다. 새로고침해도 남아 있습니다.
    - 공유 데이터에 contractId 가 있으면 위쪽 탭으로 ‘📑 계약 진행’ 을 붙이고, 계약 모듈(window.__ct.mountShare)을
      재사용해 계약 현황·챙길 것 체크·부대비용까지 그대로 동작합니다.
@@ -14487,7 +14537,6 @@ document.addEventListener("DOMContentLoaded", init);
   const BID_RE = /^ijb_[A-Za-z0-9]{12,30}$/;
   const WD = ["일", "월", "화", "수", "목", "금", "토"];
   const DEF_OFFICE = { name: "신동아공인중개사사무소", tel: "031-388-7788" };
-  const STAR_LB = ["눌러서 만족도를 골라 주세요", "1점 · 아쉬움", "2점 · 그저 그럼", "3점 · 괜찮음", "4점 · 좋음", "5점 · 아주 좋음"];
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -14537,15 +14586,15 @@ document.addEventListener("DOMContentLoaded", init);
   }
 
   let bid = "", data = null;
-  let fb = { overall: { rating: 0, comment: "", at: null }, cards: {} };
+  let fb = { overall: { comment: "", at: null }, cards: {} };
   let pending = {};      // { overall: true, [cardId]: true } — 아직 저장 안 된 입력
   let busy = {};         // 저장 중인 키
   let activeTab = "brief", ctMounted = false;
 
+  /* 예전 데이터에 rating 이 남아 있어도 메모(comment)만 다룹니다 */
   function normEntry(e) {
     e = (e && typeof e === "object") ? e : {};
-    const r = Math.max(0, Math.min(5, Math.round(Number(e.rating) || 0)));
-    return { rating: r, comment: String(e.comment == null ? "" : e.comment).slice(0, 1000), at: e.at || null };
+    return { comment: String(e.comment == null ? "" : e.comment).slice(0, 1000), at: e.at || null };
   }
   function normFb(f) {
     f = (f && typeof f === "object") ? f : {};
@@ -14555,14 +14604,8 @@ document.addEventListener("DOMContentLoaded", init);
   }
   function entryOf(key) {
     if (key === "overall") return fb.overall;
-    if (!fb.cards[key]) fb.cards[key] = { rating: 0, comment: "", at: null };
+    if (!fb.cards[key]) fb.cards[key] = { comment: "", at: null };
     return fb.cards[key];
-  }
-  function starsHtml(key, rating) {
-    let h = '<div class="ijb-stars" role="radiogroup" aria-label="만족도">';
-    for (let i = 1; i <= 5; i++) h += '<button type="button" class="ijb-star' + (i <= rating ? " on" : "") + '" data-fbstar="' + esc(key) + '" data-v="' + i + '" aria-label="' + i + '점">★</button>';
-    h += '<span class="ijb-star-lb" data-fblb="' + esc(key) + '">' + esc(STAR_LB[rating] || STAR_LB[0]) + '</span></div>';
-    return h;
   }
   function statusOf(key) {
     if (pending[key]) return { t: "아직 저장 안 됨", c: "dirty" };
@@ -14577,7 +14620,7 @@ document.addEventListener("DOMContentLoaded", init);
   function cardHtml(c) {
     const dealCls = c.deal === "전세" ? " jeonse" : c.deal === "월세" ? " wolse" : c.deal === "매매" ? "" : " etc";
     const meta = [c.area, c.floor, c.facing].filter(Boolean).join(" · ");
-    const e = fb.cards[c.id] || { rating: 0, comment: "" };
+    const e = fb.cards[c.id] || { comment: "" };
     const srcLb = c.visited ? ((c.srcDate ? dLabel(c.srcDate) : "") || (c.extra ? "지난 일정" : "")) : "";
     return '<article class="ijb-card" data-fbid="' + esc(c.id) + '">' +
       '<div class="ijb-ctop">' +
@@ -14594,8 +14637,7 @@ document.addEventListener("DOMContentLoaded", init);
       (c.move ? '<div class="ijb-move">' + esc(c.move) + '</div>' : "") +
       (c.note ? '<div class="ijb-note">' + esc(c.note) + '</div>' : "") +
       '<div class="ijb-fb">' +
-        '<div class="ijb-fb-q">이 매물 어떠셨나요?</div>' +
-        starsHtml(c.id, e.rating) +
+        '<div class="ijb-fb-q">이 매물 메모 · 느낌</div>' +
         '<textarea class="ijb-ta" data-fbta="' + esc(c.id) + '" maxlength="1000" placeholder="좋았던 점, 아쉬웠던 점을 편하게 적어 주세요.">' + esc(e.comment || "") + '</textarea>' +
         '<div class="ijb-fbf">' + statusHtml(c.id) + '<button type="button" class="ijb-save" data-fbsave="' + esc(c.id) + '">저장</button></div>' +
       '</div>' +
@@ -14636,16 +14678,15 @@ document.addEventListener("DOMContentLoaded", init);
     }
     if (vis.length) {
       h += '<section class="ijb-sec visited"><h2 class="ijb-sec-h">✓ 다녀온 매물 <span>' + vis.length + '곳</span></h2>' +
-        '<p class="ijb-sec-sub">앞서 둘러본 매물입니다. 기억이 생생할 때 만족도와 감상평을 남겨 주세요.</p>' +
+        '<p class="ijb-sec-sub">앞서 둘러본 매물입니다. 기억이 생생할 때 메모를 남겨 주세요.</p>' +
         vis.map(cardHtml).join("") + '</section>';
     }
     if (!cards.length) h += '<div class="ijb-empty">안내할 매물이 없습니다.</div>';
 
     h += '<section class="ijb-overall">' +
-      '<h2>💬 이번 임장 전체는 어떠셨나요?</h2>' +
+      '<h2>💬 이번 임장 전체 메모</h2>' +
       '<p class="ijb-sec-sub">전체적인 느낌이나 다음에 보고 싶은 조건을 자유롭게 적어 주세요.</p>' +
-      starsHtml("overall", fb.overall.rating) +
-      '<textarea class="ijb-ta" data-fbta="overall" maxlength="1000" placeholder="전체 감상평을 적어 주세요.">' + esc(fb.overall.comment || "") + '</textarea>' +
+      '<textarea class="ijb-ta" data-fbta="overall" maxlength="1000" placeholder="전체 메모를 적어 주세요.">' + esc(fb.overall.comment || "") + '</textarea>' +
       '<div class="ijb-fbf">' + statusHtml("overall") + '<button type="button" class="ijb-save" data-fbsave="overall">저장</button></div>' +
       '<div class="ijb-allrow"><button type="button" class="ijb-save ghost" data-fbsaveall="1">💾 작성한 내용 모두 저장</button></div>' +
     '</section>';
@@ -14654,7 +14695,7 @@ document.addEventListener("DOMContentLoaded", init);
       '<div class="of-t"><div class="of-n">' + esc(off.name) + '</div><div class="of-s">임장 안내 · 문의</div><div class="of-p">' + esc(tel) + '</div></div>' +
       (th ? '<a class="ijb-tel" href="' + esc(th) + '">📞 전화</a>' : '') +
     '</div>';
-    h += '<div class="ijb-foot">손님이 남긴 만족도·감상평은 담당 중개사에게 바로 전달됩니다.</div>';
+    h += '<div class="ijb-foot">손님이 남긴 메모는 담당 중개사에게 바로 전달됩니다.</div>';
     h += '</div></div>';
 
     h += '<div id="ijbPaneContract"' + (activeTab === "contract" ? '' : ' hidden') + '><div id="ijbContractHost"></div></div>';
@@ -14697,13 +14738,6 @@ document.addEventListener("DOMContentLoaded", init);
   function refreshEntryDom(key) {
     const root = $("#ijbShare");
     if (!root) return;
-    const e = key === "overall" ? fb.overall : (fb.cards[key] || { rating: 0, comment: "" });
-    $$("[data-fbstar]", root).filter(el => el.getAttribute("data-fbstar") === key).forEach(el => {
-      el.classList.toggle("on", Number(el.getAttribute("data-v")) <= (e.rating || 0));
-    });
-    $$("[data-fblb]", root).filter(el => el.getAttribute("data-fblb") === key).forEach(el => {
-      el.textContent = STAR_LB[e.rating || 0] || STAR_LB[0];
-    });
     const st = statusOf(key);
     $$("[data-fbst]", root).filter(el => el.getAttribute("data-fbst") === key).forEach(el => {
       el.textContent = st.t;
@@ -14724,7 +14758,7 @@ document.addEventListener("DOMContentLoaded", init);
     const nowIso = new Date().toISOString();
     keys.forEach(k => {
       const en = entryOf(k);
-      const body = { rating: en.rating || 0, comment: String(en.comment || "").slice(0, 1000), at: nowIso };
+      const body = { comment: String(en.comment || "").slice(0, 1000), at: nowIso };
       if (k === "overall") patch.overall = body; else patch.cards[k] = body;
     });
     try {
@@ -14747,16 +14781,6 @@ document.addEventListener("DOMContentLoaded", init);
   function onShareClick(e) {
     const tab = e.target.closest("[data-ijbtab]");
     if (tab) { switchTab(tab.getAttribute("data-ijbtab")); return; }
-    const star = e.target.closest("[data-fbstar]");
-    if (star) {
-      const key = star.getAttribute("data-fbstar");
-      const v = Number(star.getAttribute("data-v")) || 0;
-      const en = entryOf(key);
-      en.rating = (en.rating === v) ? 0 : v;
-      pending[key] = true;
-      refreshEntryDom(key);
-      return;
-    }
     const sv = e.target.closest("[data-fbsave]");
     if (sv) { saveEntry(sv.getAttribute("data-fbsave")); return; }
     const all = e.target.closest("[data-fbsaveall]");
