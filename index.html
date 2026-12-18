@@ -1499,6 +1499,18 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
 #view-imjang .ij-bvis.on{background:#E0F2FE; border-color:#7DD3FC; color:#0E7490}
 #view-imjang .ij-bcard.visited{border-color:#BFE5F2; background:#FAFEFF}
 #view-imjang .ij-bvisit-tag{display:inline-block; font-size:10.5px; font-weight:900; color:#0E7490; background:#E0F2FE; border-radius:999px; padding:2px 8px; margin-top:4px}
+/* 💬 임장 손님 브리핑 카톡 안내 문구 (계약 진행 카톡 문구와 같은 칩·미리보기·공용 기본값 UI) */
+#view-imjang .ij-mbox.wide{max-width:560px}
+#view-imjang .ij-mf .sp{flex:1}
+#view-imjang .ij-btn.kakao{background:#FEE500; border-color:#F0D700; color:#191600}
+#view-imjang .ij-btn.kakao:hover{background:#F7DC00; border-color:#E5CE00}
+#view-imjang .ij-tbtn.kakao{background:#FEE500; border-color:#F0D700; color:#191600}
+#view-imjang .ij-tbtn.kakao:hover{background:#F7DC00; border-color:#E5CE00}
+#view-imjang .ij-kk-mb .ct-kk-tarea{min-height:200px}
+#view-imjang .ij-kk-who{font-size:11.5px; font-weight:800; color:#64748B; margin:0}
+#view-imjang .ij-kk-def-b .ij-btn{flex:0 0 auto; padding:6px 10px; font-size:11.5px}
+#view-imjang .ij-kk-mb .ct-kk-def-b .ct-hint{flex:1 1 100%; min-width:0; margin:0}
+@media (max-width:520px){ #view-imjang .ij-kk-mb .ct-kk-tarea{min-height:160px} }
 
 </style>
 <script>
@@ -2989,6 +3001,50 @@ html.ijb-customer #view-imjang .ij-wrap > *:not(#ijbShare){display:none !importa
         <div class="ij-mf">
           <button class="ij-btn" type="button" data-close="ijBPickModal">취소</button>
           <button class="ij-btn pri" type="button" id="ijBPickAdd">선택한 매물 붙이기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 💬 카톡 안내 문구 편집 (이 손님 일정 전용 · 공용 기본값) -->
+    <div class="ij-modal" id="ijKakaoModal" hidden>
+      <div class="ij-mbox wide" role="dialog" aria-modal="true" aria-labelledby="ijKakaoTitle">
+        <div class="ij-mh">
+          <h3 id="ijKakaoTitle">💬 카톡 안내 문구</h3>
+          <span class="ij-kk-who" id="ijKakaoFor"></span>
+          <span class="sp"></span>
+          <button class="ij-mini" type="button" data-close="ijKakaoModal" aria-label="닫기">✕</button>
+        </div>
+        <div class="ij-mb ij-kk-mb">
+          <div class="ct-kk-note">손님에게 카톡·문자로 보낼 문구를 직접 고쳐 쓰세요. <b>{손님}</b>·<b>{일시}</b>·<b>{매물수}</b>·<b>{링크}</b>·<b>{사무소}</b>·<b>{전화}</b>는 복사·미리보기 때 이 손님 일정의 값으로 바뀝니다. 아래 칩을 누르면 커서 위치에 들어갑니다. <b>문구 저장</b>을 눌러야 이 일정에 반영됩니다(비우고 저장하면 공용 기본값을 따릅니다).</div>
+          <textarea id="ijKakaoTarea" class="ct-kk-tarea" spellcheck="false" placeholder="카톡으로 보낼 안내 문구를 입력하세요"></textarea>
+          <div class="ct-kk-chips">
+            <span class="ct-hint">토큰 넣기:</span>
+            <button type="button" class="ct-kk-chip" data-ijkktok="{손님}">{손님}<small>일정 제목</small></button>
+            <button type="button" class="ct-kk-chip" data-ijkktok="{일시}">{일시}<small>날짜·시간</small></button>
+            <button type="button" class="ct-kk-chip" data-ijkktok="{매물수}">{매물수}<small>매물 수</small></button>
+            <button type="button" class="ct-kk-chip" data-ijkktok="{링크}">{링크}<small>손님 브리핑 주소</small></button>
+            <button type="button" class="ct-kk-chip" data-ijkktok="{사무소}">{사무소}<small>상호</small></button>
+            <button type="button" class="ct-kk-chip" data-ijkktok="{전화}">{전화}<small>전화번호</small></button>
+          </div>
+          <div class="ct-kk-prev-h"><span>미리보기</span><span class="ct-hint">손님에게 실제로 보일 문구</span><span class="sp"></span></div>
+          <div class="ct-kk-prev" id="ijKakaoPrev"></div>
+          <div class="ct-kk-def">
+            <div class="ct-kk-def-t">
+              <span>📌 공용 기본값</span>
+              <span class="ct-hint" id="ijKakaoDefNote"></span>
+            </div>
+            <div class="ct-kk-def-b">
+              <button class="ij-btn" id="ijKakaoDefSave" type="button" title="위 문구를 PC·폰 공용 기본값으로 저장합니다">📌 기본 문구로 저장</button>
+              <span class="ct-hint">위 문구를 새 손님 일정의 기본값으로 저장합니다(PC·폰 공통 · 계약 진행 기본값과는 따로). 이 일정 문구는 <b>문구 저장</b>으로 따로 저장하세요.</span>
+            </div>
+          </div>
+        </div>
+        <div class="ij-mf">
+          <button class="ij-btn" id="ijKakaoReset" type="button" title="이 일정의 문구를 지우고 서버에 저장된 PC·폰 공용 기본값으로 되돌립니다">↺ 기본값으로 초기화</button>
+          <button class="ij-btn" id="ijKakaoCopy" type="button">복사</button>
+          <span class="sp"></span>
+          <span class="ct-kk-status" id="ijKakaoStatus"></span>
+          <button class="ij-btn pri" id="ijKakaoSave" type="button">문구 저장</button>
         </div>
       </div>
     </div>
@@ -12776,6 +12832,23 @@ document.addEventListener("DOMContentLoaded", init);
   const WD = ["일", "월", "화", "수", "목", "금", "토"];
   const IDLE_MS = 60 * 60 * 1000;   // 1시간 동안 아무 것도 안 하면 다시 잠금
   const BRIEF_KEY = "shindonga.imjang.brief.v1";   // 브리핑 문구 수정본(이 기기에서만)
+  /* 💬 손님 브리핑 카톡 안내 문구: 내장 기본값(토큰 포함) · 공용 기본값은 서버(Supabase) 1행, 이 기기 localStorage 는 캐시
+     - 계약 진행의 카톡 기본값(__TPL:kakaotpl:v1__)과는 따로 저장합니다. */
+  const IJ_KAKAO_TPL_ID = "__TPL:imjang:v1:kakaotpl__";
+  const IJ_KAKAO_STORE = "shindonga.imjang.kakaoTpl.v1";
+  const IJ_KAKAO_DEFAULT = [
+    "안녕하세요, {사무소}입니다.",
+    "약속드린 임장 일정을 아래와 같이 안내드립니다.",
+    "",
+    "· 손님: {손님}",
+    "· 일시: {일시}",
+    "· 매물: {매물수}곳",
+    "",
+    "아래 링크에서 매물 정보와 위치를 미리 확인하실 수 있습니다.",
+    "{링크}",
+    "",
+    "문의: {전화}"
+  ].join("\n");
   const DEF_INTRO = "안내드리는 매물을 방문 순서대로 정리했습니다. 궁금한 점은 편하게 연락 주세요.";
 
   const $ = (s, r) => (r || document).querySelector(s);
@@ -12911,7 +12984,9 @@ document.addEventListener("DOMContentLoaded", init);
       briefShareId: /^ijb_[A-Za-z0-9]{12,30}$/.test(String(o.briefShareId || "")) ? String(o.briefShareId) : "",
       briefContractId: txt(o.briefContractId, 40),
       briefVisited: (Array.isArray(o.briefVisited) ? o.briefVisited : []).map(x => txt(x, 40)).filter(Boolean).slice(0, 200),
-      briefExtra: (Array.isArray(o.briefExtra) ? o.briefExtra : []).slice(0, 200).map(normBriefExtra)
+      briefExtra: (Array.isArray(o.briefExtra) ? o.briefExtra : []).slice(0, 200).map(normBriefExtra),
+      /* 💬 이 손님 일정의 카톡 안내 문구(비어 있으면 공용 기본값) */
+      kakaoTemplate: String(o.kakaoTemplate == null ? "" : o.kakaoTemplate).slice(0, 2000)
     };
   }
   function normState(d) {
@@ -12958,6 +13033,8 @@ document.addEventListener("DOMContentLoaded", init);
     const im = $("#ijImgMeta"); if (im) im.textContent = "";
     const bp = $("#ijBriefPng"); if (bp) bp.disabled = true;
     const prev = $("#ijBriefPreview"); if (prev) prev.hidden = true;
+    const kta = $("#ijKakaoTarea"); if (kta) kta.value = "";
+    const kpv = $("#ijKakaoPrev"); if (kpv) kpv.textContent = "";
     applyMode();
   }
   function lockNow(msg) {
@@ -13013,6 +13090,7 @@ document.addEventListener("DOMContentLoaded", init);
       if (msg) msg.textContent = "";
       bind();
       await loadData();
+      loadIjKakaoDefault().catch(() => {});   // 공용 기본 카톡 문구를 미리 받아 둡니다
       resetIdle();
       return true;
     } catch (e) {
@@ -13276,7 +13354,11 @@ document.addEventListener("DOMContentLoaded", init);
         : '<div class="ij-hint">‘손님 링크 만들기’를 누르면 이 일정만의 고유 주소(?b=)가 생깁니다. 이후 내용을 고쳐도 같은 주소로 갱신됩니다.</div>') +
       '<div class="ij-brief-tools">' +
         '<button class="ij-btn pri" type="button" data-act="briefShare"' + (briefShareBusy ? " disabled" : "") + '>' + (sid ? "🔄 링크 내용 갱신" : "🔗 손님 링크 만들기") + '</button>' +
-        (sid ? '<button class="ij-btn" type="button" data-act="briefCopy">🔗 링크 복사</button>' : '') +
+        (sid ? '<button class="ij-btn" type="button" data-act="briefCopy" title="손님 링크 주소(URL)만 복사합니다">🔗 링크만 복사</button>' : '') +
+      '</div>' +
+      '<div class="ij-brief-tools">' +
+        '<button class="ij-btn kakao" type="button" data-act="briefKakaoCopy" title="' + (sid ? "카톡에 붙여넣을 손님 안내 문구와 링크를 복사합니다" : "손님 링크를 자동으로 만들고 카톡 문구와 링크를 복사합니다") + '">💬 카톡 문구 복사</button>' +
+        '<button class="ij-btn" type="button" data-act="briefKakaoEdit" title="이 손님 일정에 보낼 카톡 안내 문구를 고칩니다">✎ 카톡 문구 수정</button>' +
       '</div>' +
       (sid ? '<div class="ij-hint">문구·매물·다녀온 표시를 고친 뒤에는 <b>🔄 링크 내용 갱신</b>을 눌러야 손님 화면에 반영됩니다(손님이 쓴 메모는 그대로 보존).</div>' : '') +
       '<div class="ij-brief-tools">' +
@@ -13960,6 +14042,263 @@ document.addEventListener("DOMContentLoaded", init);
     if (!t.briefShareId) { toastMsg("먼저 손님 링크를 만들어 주세요"); return; }
     await copyTourLink(t);
   }
+
+  /* ---------- 💬 손님 브리핑 카톡 안내 문구 ----------
+     - 이 손님 일정 문구: tour.kakaoTemplate (비어 있으면 공용 기본값)
+     - 공용 기본값: contract_shares 의 특수 ID `__TPL:imjang:v1:kakaotpl__` 1행 — 관리자 PIN RPC 재사용
+       { __kakao: true, __imjangKakao: true, v: 1, updatedAt, text } → PC·폰이 같은 기본값을 본다
+       (계약 진행의 카톡 공용 기본값 __TPL:kakaotpl:v1__ 과는 따로 저장)
+     - 읽기 순서: 서버 기본값 → 이 기기 캐시(오프라인 폴백) → 내장 IJ_KAKAO_DEFAULT
+     - 토큰: {손님} {일시} {매물수} {링크} {사무소} {전화} */
+  let ijKakaoDef = null;      // { text, updatedAt, source: "server" | "builtin" | "cache" }
+  let ijKakaoDefLoaded = false;
+  let ijKakaoDefPromise = null;
+
+  function writeIjKakaoCache(o) {
+    const t = o && typeof o.text === "string" ? o.text : "";
+    try {
+      localStorage.setItem(IJ_KAKAO_STORE, JSON.stringify({
+        v: 2, text: t, updatedAt: String((o && o.updatedAt) || ""), source: (o && o.source) || "cache"
+      }));
+    } catch (e) { /* noop */ }
+  }
+  function readIjKakaoCache() {
+    let raw = null;
+    try { raw = localStorage.getItem(IJ_KAKAO_STORE); } catch (e) { return null; }
+    if (raw == null) return null;
+    try {
+      const j = JSON.parse(String(raw));
+      if (j && typeof j.text === "string") {
+        return { text: j.text, updatedAt: String(j.updatedAt || ""), source: j.source === "server" ? "server" : "cache" };
+      }
+    } catch (e) { /* noop */ }
+    return null;
+  }
+  /* 새 손님 일정이 시작할 문구: 서버(또는 캐시) 기본값 → 없으면 내장 기본 문구 */
+  function ijKakaoDefaultText() {
+    const t = ijKakaoDef && typeof ijKakaoDef.text === "string" ? ijKakaoDef.text : "";
+    return t.trim() ? t : IJ_KAKAO_DEFAULT;
+  }
+  function ijKakaoDefNote() {
+    if (!ijKakaoDefLoaded) return "공용 기본값 확인 중…";
+    const src = ijKakaoDef ? ijKakaoDef.source : "builtin";
+    if (src === "server") {
+      return "공용 기본값" + (ijKakaoDef.updatedAt ? " · " + briefShortStamp(ijKakaoDef.updatedAt) + " 저장" : "") + " · PC·폰 공통";
+    }
+    if (src === "builtin") return "아직 서버에 기본값이 없습니다 · 내장 기본 문구로 시작합니다";
+    return "서버에 연결하지 못해 이 기기에 저장된 값(캐시)으로 시작합니다";
+  }
+  function renderIjKakaoDefNote() {
+    const el = $("#ijKakaoDefNote");
+    if (el) el.textContent = ijKakaoDefNote();
+  }
+  async function loadIjKakaoDefault(force) {
+    if (!unlocked) return ijKakaoDefaultText();
+    if (ijKakaoDefLoaded && !force) return ijKakaoDefaultText();
+    if (ijKakaoDefPromise) return ijKakaoDefPromise;
+    ijKakaoDefPromise = (async () => {
+      try {
+        const res = await rpc("contract_admin", { p_pin: pin, p_action: "get", p_payload: { id: IJ_KAKAO_TPL_ID } });
+        if (res && res.ok && res.data && typeof res.data.text === "string" && res.data.text.trim()) {
+          ijKakaoDef = { text: res.data.text, updatedAt: String(res.data.updatedAt || ""), source: "server" };
+        } else if (res && (res.ok || res.error === "not_found")) {
+          /* 아직 행이 없음 → 내장 기본값. 첫 '기본 문구로 저장' 때 행이 만들어진다. */
+          ijKakaoDef = { text: IJ_KAKAO_DEFAULT, updatedAt: "", source: "builtin" };
+        } else {
+          throw new Error((res && res.error) || "fail");
+        }
+        ijKakaoDefLoaded = true;
+        writeIjKakaoCache(ijKakaoDef);
+      } catch (e) {
+        if (String(e.message) === "bad_pin") { authFail(e); return ijKakaoDefaultText(); }
+        const c = readIjKakaoCache();
+        ijKakaoDef = c ? { text: c.text, updatedAt: c.updatedAt, source: "cache" } : { text: IJ_KAKAO_DEFAULT, updatedAt: "", source: "builtin" };
+        ijKakaoDefLoaded = true;
+      } finally {
+        renderIjKakaoDefNote();
+      }
+      return ijKakaoDefaultText();
+    })().finally(() => { ijKakaoDefPromise = null; });
+    return ijKakaoDefPromise;
+  }
+  /* 공용 기본값 저장 — 이 일정의 kakaoTemplate 은 건드리지 않는다 */
+  async function persistIjKakaoDefault(text) {
+    const val = String(text == null ? "" : text);
+    if (!val.trim()) throw new Error("empty");
+    const payload = { __kakao: true, __imjangKakao: true, v: 1, updatedAt: new Date().toISOString(), text: val };
+    const res = await rpc("contract_admin", { p_pin: pin, p_action: "save", p_payload: { id: IJ_KAKAO_TPL_ID, data: payload } });
+    if (!res || !res.ok) throw new Error((res && res.error) || "fail");
+    ijKakaoDef = { text: val, updatedAt: payload.updatedAt, source: "server" };
+    ijKakaoDefLoaded = true;
+    writeIjKakaoCache(ijKakaoDef);
+    renderIjKakaoDefNote();
+    return true;
+  }
+  /* 이 일정의 문구: 저장된 문구가 있으면 그것, 비어 있으면 공용 기본값 */
+  function ijKakaoTplOf(t) {
+    const s = t || {};
+    return (typeof s.kakaoTemplate === "string" && s.kakaoTemplate.trim()) ? s.kakaoTemplate : ijKakaoDefaultText();
+  }
+  function ijKakaoVals(t) {
+    const tt = t || activeTour() || {};
+    const m = briefModel();
+    const when = [fullDate(tt.date), tt.time].filter(Boolean).join(" ") || "날짜 미정";
+    const cnt = (m && m.tour && m.tour.id === tt.id) ? m.cards.filter(c => c.on).length : (tt.cards || []).length;
+    return {
+      "손님": String(tt.title || "").trim() || "고객",
+      "일시": when,
+      "매물수": String(cnt),
+      "링크": tt.briefShareId ? briefShareUrl(tt) : "(손님 링크를 만들면 여기에 주소가 들어갑니다)",
+      "사무소": OUR_OFFICE.name,
+      "전화": OUR_OFFICE.tel
+    };
+  }
+  /* {손님}·{일시}·{매물수}·{링크}·{사무소}·{전화}만 치환하고 모르는 중괄호는 그대로 둔다 */
+  function ijKakaoFill(tpl, t) {
+    const vals = ijKakaoVals(t);
+    return String(tpl == null ? "" : tpl).replace(/\{(손님|일시|매물수|링크|사무소|전화)\}/g, (m, k) => (vals[k] == null ? m : vals[k]));
+  }
+  function ijKakaoText(t) {
+    const tt = t || activeTour();
+    if (!tt) return "";
+    return ijKakaoFill(ijKakaoTplOf(tt), tt);
+  }
+  function paintIjKakaoPreview() {
+    const ta = $("#ijKakaoTarea"), box = $("#ijKakaoPrev");
+    if (!box) return;
+    const txt = ijKakaoFill(ta ? ta.value : "");
+    box.textContent = txt.trim() ? txt : "(문구가 비어 있습니다 · 손님에게 보낼 내용을 입력하세요)";
+    box.classList.toggle("empty", !txt.trim());
+  }
+  function insertIjKakaoToken(tok) {
+    const ta = $("#ijKakaoTarea");
+    if (!ta) return;
+    const s = typeof ta.selectionStart === "number" ? ta.selectionStart : ta.value.length;
+    const e = typeof ta.selectionEnd === "number" ? ta.selectionEnd : s;
+    ta.value = ta.value.slice(0, s) + tok + ta.value.slice(e);
+    const pos = s + tok.length;
+    try { ta.focus(); ta.setSelectionRange(pos, pos); } catch (err) { /* noop */ }
+    paintIjKakaoPreview();
+  }
+  async function openIjKakaoModal() {
+    const t = activeTour();
+    if (!t) return;
+    const ta = $("#ijKakaoTarea");
+    if (!ta) return;
+    try { await loadIjKakaoDefault(); } catch (e) { /* 기본값을 못 받아도 이 일정 문구로 열림 */ }
+    ta.value = ijKakaoTplOf(t);
+    renderIjKakaoDefNote();
+    const forEl = $("#ijKakaoFor");
+    if (forEl) forEl.textContent = (String(t.title || "").trim() || "이름 없음") + " 일정";
+    const st = $("#ijKakaoStatus");
+    if (st) { st.textContent = ""; st.className = "ct-kk-status"; }
+    paintIjKakaoPreview();
+    $("#ijKakaoModal").hidden = false;
+    setTimeout(() => { try { ta.focus(); ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch (e) { /* noop */ } }, 30);
+  }
+  function closeIjKakaoModal() {
+    const m = $("#ijKakaoModal");
+    if (m) m.hidden = true;
+  }
+  /* 💬 카톡 문구 복사 — 손님 링크가 아직 없으면 먼저 만들고, 문구+링크를 클립보드에 복사 */
+  async function copyBriefKakao() {
+    const t = activeTour();
+    if (!t) return;
+    if (!unlocked) { toastMsg("먼저 PIN으로 열어 주세요"); return; }
+    if (!t.briefShareId) {
+      toastMsg("손님 링크를 만드는 중…");
+      const r = await saveBriefShare(true);
+      if (!r || !r.ok) return;
+    }
+    try { await loadIjKakaoDefault(); } catch (e) { /* noop */ }
+    const txt = ijKakaoText(t);
+    if (!txt.trim()) { toastMsg("카톡 문구가 비어 있습니다"); return; }
+    const done = () => toastMsg("카톡 문구를 복사했습니다");
+    try {
+      if (typeof window.copyText === "function") await window.copyText(txt, "카톡 문구를 복사했습니다");
+      else if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); done(); }
+      else fallbackCopy(txt, done);
+    } catch (e) { fallbackCopy(txt, done); }
+  }
+  function bindIjKakaoUI() {
+    const modal = $("#ijKakaoModal");
+    if (!modal) return;
+    const ta = $("#ijKakaoTarea");
+    if (ta) ta.addEventListener("input", paintIjKakaoPreview);
+    $$("#ijKakaoModal [data-ijkktok]").forEach(b => b.addEventListener("click", () => insertIjKakaoToken(b.dataset.ijkktok)));
+    const copy = $("#ijKakaoCopy");
+    if (copy) copy.addEventListener("click", async () => {
+      if (!ta) return;
+      const txt = ijKakaoFill(ta.value);
+      const st = $("#ijKakaoStatus");
+      if (!txt.trim()) { if (st) { st.textContent = "문구가 비어 있습니다"; st.className = "ct-kk-status err"; } return; }
+      const ok = () => { toastMsg("카톡 문구를 복사했습니다"); if (st) { st.textContent = "복사했습니다 · 카톡에 붙여넣으세요"; st.className = "ct-kk-status"; } };
+      try {
+        if (typeof window.copyText === "function") {
+          await window.copyText(txt, "카톡 문구를 복사했습니다");
+          if (st) { st.textContent = "복사했습니다 · 카톡에 붙여넣으세요"; st.className = "ct-kk-status"; }
+        } else if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); ok(); }
+        else fallbackCopy(txt, ok);
+      } catch (e) { fallbackCopy(txt, ok); }
+    });
+    const save = $("#ijKakaoSave");
+    if (save) save.addEventListener("click", () => {
+      const t = activeTour();
+      if (!t || !ta) return;
+      const val = ta.value;
+      t.kakaoTemplate = val.trim() ? val : "";
+      persist();
+      renderAll();
+      const st = $("#ijKakaoStatus");
+      if (st) {
+        st.textContent = t.kakaoTemplate ? "저장했습니다 · 이 일정 문구에만 반영됩니다" : "저장했습니다 · 공용 기본값을 따릅니다";
+        st.className = "ct-kk-status";
+      }
+      toastMsg("카톡 안내 문구를 저장했습니다");
+    });
+    const reset = $("#ijKakaoReset");
+    if (reset) reset.addEventListener("click", async () => {
+      const t = activeTour();
+      if (!t || !ta) return;
+      const st = $("#ijKakaoStatus");
+      reset.disabled = true; reset.textContent = "불러오는 중…";
+      try {
+        const def = await loadIjKakaoDefault(true);
+        if (!unlocked) return;
+        ta.value = def || IJ_KAKAO_DEFAULT;
+        t.kakaoTemplate = "";
+        persist();
+        renderAll();
+        paintIjKakaoPreview();
+        if (st) { st.textContent = "기본값으로 되돌렸습니다 · 공용 기본값을 따릅니다"; st.className = "ct-kk-status"; }
+        toastMsg("카톡 문구를 기본값으로 되돌렸습니다");
+        try { ta.focus(); ta.setSelectionRange(0, 0); ta.scrollTop = 0; } catch (e) { /* noop */ }
+      } catch (e) {
+        if (String((e && e.message) || "") === "bad_pin") { authFail(e); return; }
+        if (st) { st.textContent = "기본값을 불러오지 못했습니다"; st.className = "ct-kk-status err"; }
+      } finally {
+        reset.disabled = false; reset.textContent = "↺ 기본값으로 초기화";
+      }
+    });
+    const defSave = $("#ijKakaoDefSave");
+    if (defSave) defSave.addEventListener("click", async () => {
+      if (!ta) return;
+      const val = ta.value;
+      const st = $("#ijKakaoStatus");
+      if (!val.trim()) { if (st) { st.textContent = "문구가 비어 있습니다"; st.className = "ct-kk-status err"; } return; }
+      defSave.disabled = true; defSave.textContent = "저장 중…";
+      try {
+        await persistIjKakaoDefault(val);
+        if (st) { st.textContent = "기본 문구를 저장했습니다 · 이제 새 손님 일정은 어느 기기에서든 이 문구로 시작합니다"; st.className = "ct-kk-status"; }
+        toastMsg("공용 기본 문구를 저장했습니다");
+      } catch (e) {
+        if (String((e && e.message) || "") === "bad_pin") { authFail(e); return; }
+        if (st) { st.textContent = "기본 문구를 저장하지 못했습니다: " + ((e && e.message) || "오류"); st.className = "ct-kk-status err"; }
+      } finally {
+        defSave.disabled = false; defSave.textContent = "📌 기본 문구로 저장";
+      }
+    });
+  }
   async function loadBriefContracts() {
     if (briefContracts || briefContractsLoading) return;
     briefContractsLoading = true;
@@ -14110,7 +14449,9 @@ document.addEventListener("DOMContentLoaded", init);
           (sid
             ? '<a class="ij-tbtn pri" href="' + esc(url) + '" target="_blank" rel="noopener">👁️ 손님 화면</a>'
             : '<button class="ij-tbtn pri" type="button" data-act="tourOpenCustomer" data-id="' + esc(t.id) + '">👁️ 손님 화면</button>') +
-          '<button class="ij-tbtn" type="button" data-act="tourCopyLink" data-id="' + esc(t.id) + '">🔗 복사</button>' +
+          '<button class="ij-tbtn kakao" type="button" data-act="tourKakaoCopy" data-id="' + esc(t.id) + '" title="카톡 안내 문구와 링크를 복사합니다">💬 카톡 문구 복사</button>' +
+          '<button class="ij-tbtn" type="button" data-act="tourKakaoEdit" data-id="' + esc(t.id) + '" title="이 손님 일정의 카톡 안내 문구를 고칩니다">✎ 카톡 문구</button>' +
+          '<button class="ij-tbtn" type="button" data-act="tourCopyLink" data-id="' + esc(t.id) + '" title="손님 링크 주소(URL)만 복사합니다">🔗 링크만 복사</button>' +
           '<button class="ij-tbtn" type="button" data-act="tourEdit" data-id="' + esc(t.id) + '">✎ 수정</button>' +
           '<button class="ij-tbtn" type="button" data-act="tourDone" data-id="' + esc(t.id) + '">' + (t.done ? "↩ 완료 취소" : "✅ 완료") + '</button>' +
           '<button class="ij-tbtn warn" type="button" data-act="tourDel" data-id="' + esc(t.id) + '">🗑 삭제</button>' +
@@ -14533,6 +14874,22 @@ document.addEventListener("DOMContentLoaded", init);
       return;
     }
     if (act === "briefCopy") { copyBriefLink(); return; }
+    if (act === "briefKakaoCopy") { copyBriefKakao(); return; }
+    if (act === "briefKakaoEdit") { openIjKakaoModal(); return; }
+    if (act === "tourKakaoCopy") {
+      const tt = rowTour(); if (!tt) return;
+      if (state.activeId !== tt.id) { state.activeId = tt.id; persist(); }
+      renderAll();
+      copyBriefKakao();
+      return;
+    }
+    if (act === "tourKakaoEdit") {
+      const tt = rowTour(); if (!tt) return;
+      if (state.activeId !== tt.id) { state.activeId = tt.id; persist(); }
+      if (!isBrief()) setView("brief"); else renderAll();
+      openIjKakaoModal();
+      return;
+    }
     if (act === "briefAttach") { openBriefPick(); return; }
     if (act === "briefFbReload") {
       if (!t.briefShareId) return;
@@ -14575,6 +14932,7 @@ document.addEventListener("DOMContentLoaded", init);
     $("#ijbSave").addEventListener("click", saveBriefCard);
     $("#ijbReset").addEventListener("click", resetBriefCard);
     $("#ijbMemoBtn").addEventListener("click", importBriefMemo);
+    bindIjKakaoUI();
     $("#ijtSave").addEventListener("click", saveTour);
     $("#ijcSave").addEventListener("click", saveCard);
     $("#ijImpAdd").addEventListener("click", addImported);
@@ -14643,7 +15001,19 @@ document.addEventListener("DOMContentLoaded", init);
     state: () => ({ unlocked: unlocked, tours: state.tours.length, activeId: state.activeId, saving: saving, view: view }),
     reload: () => loadData(),
     setView: setView,
-    brief: () => briefText()
+    brief: () => briefText(),
+    /* 💬 손님 브리핑 카톡 안내 문구 (검증·디버그용) */
+    IJ_KAKAO_TPL_ID: IJ_KAKAO_TPL_ID,
+    IJ_KAKAO_DEFAULT: IJ_KAKAO_DEFAULT,
+    kakaoText: () => ijKakaoText(activeTour()),
+    openKakaoModal: openIjKakaoModal,
+    closeKakaoModal: closeIjKakaoModal,
+    copyBriefKakao: copyBriefKakao,
+    ijKakaoDefaultText: ijKakaoDefaultText,
+    ijKakaoDef: () => (ijKakaoDef ? { text: ijKakaoDef.text, updatedAt: ijKakaoDef.updatedAt, source: ijKakaoDef.source } : null),
+    loadIjKakaoDefault: loadIjKakaoDefault,
+    persistIjKakaoDefault: persistIjKakaoDefault,
+    tourKakaoTemplate: (id) => { const t = state.tours.find(x => x.id === id) || activeTour(); return t ? String(t.kakaoTemplate || "") : ""; }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
   else bind();
