@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="신동아공인중개사사무소">
 <meta property="og:title" content="계약 진행 일정 안내">
 <meta property="og:description" content="신동아공인중개사사무소 · 계약 진행 일정과 준비물을 확인하세요">
-<meta property="og:image" content="https://sindonga.github.io/og-image.png">
+<meta property="og:image" content="https://sindonga.github.io/og-image.png?v=20261227142125">
 <meta property="og:image:alt" content="신동아공인중개사사무소 · 계약 진행 일정 안내">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563EB'/%3E%3Ctext x='50' y='70' font-size='54' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3E%EC%8B%A0%3C/text%3E%3C/svg%3E">
@@ -11290,6 +11290,69 @@ document.addEventListener("DOMContentLoaded", init);
     throw lastErr || new Error("올리지 못했습니다");
   }
 
+  /* UTF-8 안전 base64 (btoa・atob 는 Latin-1 만 다룬다) */
+  function ogB64Enc(text) {
+    const u = new TextEncoder().encode(String(text));
+    let bin = "";
+    for (let i = 0; i < u.length; i += 0x2000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x2000));
+    return btoa(bin);
+  }
+  function ogB64Dec(b64) {
+    const bin = atob(String(b64 || "").replace(/\s+/g, ""));
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(u);
+  }
+  function ogVerStamp() {
+    const d = new Date(), p = n => String(n).padStart(2, "0");
+    return String(d.getFullYear()) + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+  }
+
+  /* og-image.png 를 바꾼 뒤 index.html 의 og:image ?v= 도 새 시각으로 바꿔 함께 커밋한다.
+     (카톡・브라우저가 예전 미리보기 사진을 캐시하지 않도록 주소를 새로 만든다) */
+  async function ogBumpIndexVersion(tok) {
+    const api = "https://api.github.com/repos/" + OG_REPO + "/contents/index.html";
+    const H = {
+      "Authorization": "Bearer " + tok,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+    const re = /(<meta\s+property=["']og:image["']\s+content=["'])https:\/\/sindonga\.github\.io\/og-image\.png(?:\?v=[^"']*)?(["'])/;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const g = await fetch(api + "?ref=main&t=" + Date.now(), { headers: H, cache: "no-store" });
+      if (g.status === 401) { const e = new Error("토큰이 올바르지 않거나 만료됐습니다"); e.auth = true; throw e; }
+      if (g.status === 403) throw new Error("index.html 을 고칠 권한이 없습니다 — 토큰의 repo 권한과 조직 접근을 확인하세요");
+      if (!g.ok) throw new Error("index.html 을 읽지 못했습니다 (HTTP " + g.status + ")");
+      const gj = await g.json().catch(() => ({}));
+      if (!gj.content || !gj.sha) throw new Error("index.html 내용을 받지 못했습니다");
+      const html = ogB64Dec(gj.content);
+      if (!re.test(html)) throw new Error("index.html 에서 og:image 태그를 찾지 못했습니다");
+      const ver = ogVerStamp();
+      const next = html.replace(re, (m, a, b) => a + "https://sindonga.github.io/og-image.png?v=" + ver + b);
+      const body = {
+        message: "🖼️ og:image 버전 갱신(?v=" + ver + ") — 도구함 관리자 화면",
+        content: ogB64Enc(next),
+        sha: gj.sha,
+        branch: "main"
+      };
+      const p = await fetch(api, {
+        method: "PUT",
+        headers: Object.assign({ "Content-Type": "application/json" }, H),
+        body: JSON.stringify(body)
+      });
+      const pj = await p.json().catch(() => ({}));
+      if (p.ok) return { ver: ver, commit: (pj.commit && pj.commit.sha) || "" };
+      const m = String((pj && pj.message) || "");
+      if (p.status === 409) { lastErr = new Error("방금 저장소가 바뀌었습니다 — 다시 시도해 주세요"); continue; }
+      if (p.status === 401) { const e = new Error("토큰이 올바르지 않거나 만료됐습니다"); e.auth = true; throw e; }
+      if (p.status === 403) throw new Error("index.html 을 고칠 권한이 없습니다 — 토큰의 repo 권한을 확인하세요");
+      if (p.status === 404) throw new Error("index.html 을 찾지 못했습니다 — 토큰의 repo 권한과 조직(sindonga) 접근을 확인하세요");
+      throw new Error("버전을 갱신하지 못했습니다 (HTTP " + p.status + (m ? " · " + m : "") + ")");
+    }
+    throw lastErr || new Error("버전을 갱신하지 못했습니다");
+  }
+
   async function uploadOg() {
     if (ogBusy) return;
     const up = $("#ctOgUpload");
@@ -11302,8 +11365,20 @@ document.addEventListener("DOMContentLoaded", init);
     try {
       const commit = await ogPut(tok, ogNewB64);
       const done = $("#ctOgDone"); if (done) done.hidden = false;
-      setOgMsg("올렸습니다 · 커밋 " + String(commit).slice(0, 7) + " · 30초~1분 뒤 반영", "ok");
-      toastMsg("미리보기 사진을 올렸습니다");
+      /* 사진을 바꿨으니 index.html 의 og:image ?v= 도 새 버전으로 함께 커밋 */
+      setOgMsg("사진 올림 · 미리보기 버전(index.html) 갱신 중…", "");
+      let verNote = "", verOk = true;
+      try {
+        const bump = await ogBumpIndexVersion(tok);
+        verNote = " · 버전 갱신 완료(?v=" + bump.ver + " · 커밋 " + String(bump.commit).slice(0, 7) + ")";
+      } catch (e2) {
+        verOk = false;
+        verNote = " · ⚠️ 버전 갱신(index.html) 실패: " + ((e2 && e2.message) || "오류") + " — 다시 올리거나 GitHub에서 index.html의 og:image ?v= 를 직접 바꿔 주세요";
+        if (e2 && e2.auth) { setGhToken(""); renderOgTokenState(); }
+      }
+      if (verOk) setOgMsg("올렸습니다 · 커밋 " + String(commit).slice(0, 7) + verNote + " · 30초~1분 뒤 반영", "ok");
+      else setOgMsg("사진(og-image.png)은 올라갔습니다 · 커밋 " + String(commit).slice(0, 7) + verNote + " · 사진은 30초~1분 뒤 반영", "warn");
+      toastMsg(verOk ? "미리보기 사진과 버전을 올렸습니다" : "사진은 올렸습니다 · 버전 갱신 실패");
       setTimeout(loadOgCurrent, 20000);
     } catch (e) {
       setOgMsg((e && e.message) || "올리지 못했습니다", "err");
